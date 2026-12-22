@@ -62,74 +62,111 @@
   main{flex:1; min-height:0; display:flex; flex-direction:column}
 
   /* ===== شاشة البداية ===== */
-  #start{flex:1; overflow:auto; display:flex; flex-direction:column; align-items:center;
-    justify-content:flex-start; text-align:center; padding:24px 18px 34px; gap:6px}
+  /* شاشة واحدة من غير scroll: كل العناصر مرفوعة ومضغوطة لتملأ الشاشة */
+  #start{flex:1; min-height:0; overflow:hidden; display:flex; flex-direction:column; align-items:center;
+    justify-content:flex-start; text-align:center; padding:8px 14px 10px; gap:4px}
   #start>*{flex:0 0 auto}
-  #start .logo-big{width:100px; height:100px; margin-top:auto; filter:drop-shadow(0 12px 22px rgba(8,60,75,.28))}
-  #start h1{margin:6px 0 0; font-size:40px; letter-spacing:6px; color:var(--teal-dark)}
+  .hero{display:flex; align-items:center; gap:12px; margin-top:2px}
+  .hero-text{text-align:start}
+  #start .logo-big{width:52px; height:52px; flex:0 0 auto; filter:drop-shadow(0 8px 16px rgba(8,60,75,.28))}
+  #start h1{margin:0; font-size:27px; line-height:1.1; letter-spacing:5px; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ #start h1{color:var(--teal)} }
-  #start .sub{margin:0 0 18px; font-size:18px; font-weight:700; color:var(--muted)}
-  .big-btns{display:flex; flex-direction:column; gap:14px; width:100%; max-width:420px}
-  .big-btns button{min-height:68px; font-size:20px; border-radius:18px; box-shadow:var(--shadow)}
-  .big-btns .hint{display:block; font-size:13px; font-weight:600; opacity:.85; margin-top:2px}
-  #backBtn{min-height:52px; font-size:16px}
-  .privacy{margin:20px 0 0; font-size:15px; font-weight:700; color:var(--teal-dark);
-    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; max-width:460px}
+  #start .sub{margin:2px 0 0; font-size:14.5px; font-weight:700; color:var(--muted)}
+  .big-btns{margin-top:8px}
+  .big-btns{display:flex; flex-direction:column; gap:8px; width:100%; max-width:460px}
+  .big-btns button{min-height:54px; font-size:19px; border-radius:16px; box-shadow:var(--shadow); padding:6px 14px}
+  .big-btns .hint{display:block; font-size:12px; font-weight:600; opacity:.85; margin-top:1px}
+  #backBtn{min-height:44px; font-size:15px}
+  .privacy{margin:8px 0 0; font-size:12.5px; line-height:1.55; font-weight:700; color:var(--teal-dark);
+    background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:7px 12px; max-width:460px; width:100%}
   @media (prefers-color-scheme: dark){ .privacy{color:var(--teal)} }
-  .recent{width:100%; max-width:460px; margin-top:22px; text-align:start}
-  .recent h2{margin:0 4px 10px; font-size:19px; color:var(--teal-dark)}
+  .recent{width:100%; max-width:460px; margin-top:10px; text-align:start}
+  .recent h2{margin:0 4px 6px; font-size:16px; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ .recent h2{color:var(--teal)} }
-  .recent-list{display:flex; flex-direction:column; gap:9px}
-  .recent-item{display:flex; gap:8px; align-items:stretch}
-  .recent-open{flex:1; min-width:0; display:flex; align-items:center; gap:11px; text-align:start;
-    min-height:58px; padding:9px 12px; border-radius:15px; background:var(--surface); box-shadow:var(--shadow)}
-  .recent-icon{flex:0 0 auto; min-width:46px; height:38px; padding:0 6px; display:flex; align-items:center;
-    justify-content:center; border-radius:11px; background:var(--surface2); border:1px solid var(--line);
-    color:var(--teal-dark); font-size:12px; font-weight:900; letter-spacing:.4px; direction:ltr}
+  .recent-list{display:grid; grid-template-columns:1fr 1fr; gap:7px}
+  .recent-item{display:flex; gap:5px; align-items:stretch; min-width:0}
+  .recent-open{flex:1; min-width:0; display:flex; align-items:center; gap:7px; text-align:start;
+    min-height:46px; padding:5px 8px; border-radius:13px; background:var(--surface); box-shadow:var(--shadow)}
+  .recent-icon{flex:0 0 auto; min-width:36px; height:30px; padding:0 4px; display:flex; align-items:center;
+    justify-content:center; border-radius:9px; background:var(--surface2); border:1px solid var(--line);
+    color:var(--teal-dark); font-size:10.5px; font-weight:900; letter-spacing:.3px; direction:ltr}
   @media (prefers-color-scheme: dark){ .recent-icon{color:var(--teal)} }
   .recent-text{flex:1; min-width:0}
-  .recent-name{display:block; font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden;
+  .recent-name{display:block; font-size:13px; font-weight:800; white-space:nowrap; overflow:hidden;
     text-overflow:ellipsis; direction:ltr; text-align:start}
-  .recent-meta{display:block; margin-top:2px; font-size:12.5px; font-weight:700; color:var(--muted)}
-  .recent-remove{flex:0 0 46px; min-height:58px; padding:0; border-radius:15px; color:var(--danger);
-    background:var(--surface); font-size:21px; line-height:1}
-  #rateBtn{width:100%; max-width:460px; min-height:54px; margin-top:14px; font-size:17px;
-    border-radius:16px; box-shadow:var(--shadow)}
+  .recent-meta{display:block; margin-top:1px; font-size:11px; font-weight:700; color:var(--muted);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .recent-remove{flex:0 0 32px; min-height:46px; padding:0; border-radius:13px; color:var(--danger);
+    background:var(--surface); font-size:18px; line-height:1}
+  .rate-row{display:flex; gap:8px; width:100%; max-width:460px; margin-top:8px}
+  .rate-row button{flex:1; min-width:0; min-height:46px; font-size:15.5px;
+    border-radius:14px; box-shadow:var(--shadow); padding:6px 8px}
 
 
-  .choice{width:100%; max-width:460px; margin-top:18px; background:var(--surface);
-    border:2px solid var(--amber); border-radius:20px; padding:18px; box-shadow:var(--shadow); text-align:center}
-  .choice h2{margin:0 0 8px; font-size:20px; color:var(--teal-dark)}
+  .choice{width:100%; max-width:460px; margin-top:10px; background:var(--surface);
+    border:2px solid var(--amber); border-radius:18px; padding:12px 14px; box-shadow:var(--shadow); text-align:center}
+  .choice h2{margin:0 0 5px; font-size:18px; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ .choice h2{color:var(--teal)} }
-  .choice-file{margin:0 0 14px; font-weight:800; color:var(--muted); overflow-wrap:anywhere; direction:ltr}
-  .choice-btns{display:flex; gap:12px}
-  .choice-btns button{flex:1; min-height:60px; font-size:18px; border-radius:16px}
-  #choiceCancelBtn{margin-top:12px; min-height:46px; padding:8px 22px}
-  .convert{width:100%; max-width:460px; margin-top:22px; text-align:start; background:var(--surface);
-    border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:var(--shadow)}
-  .convert h2{margin:0 0 6px; font-size:21px; color:var(--teal-dark)}
+  .choice-file{margin:0 0 9px; font-weight:800; color:var(--muted); overflow-wrap:anywhere; direction:ltr}
+  .choice-btns{display:flex; gap:10px}
+  .choice-btns button{flex:1; min-height:50px; font-size:17px; border-radius:14px; padding:6px 10px}
+  #choiceCancelBtn{margin-top:8px; min-height:40px; padding:5px 22px}
+  .convert{width:100%; max-width:460px; margin-top:10px; text-align:start; background:var(--surface);
+    border:1px solid var(--line); border-radius:18px; padding:12px 14px; box-shadow:var(--shadow)}
+  .convert h2{margin:0 0 3px; font-size:18px; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ .convert h2{color:var(--teal)} }
-  .convert-hint{margin:0 0 14px; color:var(--muted); font-size:14px; font-weight:700; line-height:1.7}
-  #convPickBtn{width:100%; min-height:56px; font-size:17px; border-radius:16px}
-  .conv-file{margin-top:12px; padding:10px 12px; border-radius:13px; background:var(--surface2);
-    border:1px solid var(--line); font-weight:800; overflow-wrap:anywhere; direction:ltr; text-align:start}
-  .conv-row{display:flex; align-items:end; gap:10px; margin-top:14px}
-  .conv-row label{flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;
-    font-size:14px; font-weight:900; color:var(--muted)}
-  .conv-row select{width:100%; min-height:54px; border-radius:14px; border:1px solid var(--line);
-    background:var(--surface2); color:var(--ink); font-weight:900; padding:8px 10px; direction:ltr; text-align:center}
-  .conv-arrow{flex:0 0 auto; font-size:24px; font-weight:900; color:var(--amber); padding-bottom:12px}
-  #convBtn{width:100%; min-height:58px; margin-top:14px; font-size:18px; border-radius:16px}
-  #convStatus{margin:12px 0 0; font-size:14px; font-weight:800; color:var(--teal-dark); line-height:1.7}
+  .convert-hint{margin:0 0 9px; color:var(--muted); font-size:12.5px; font-weight:700; line-height:1.55}
+  #convPickBtn{width:100%; min-height:46px; font-size:16px; border-radius:14px; padding:6px 12px}
+  .conv-file{margin-top:8px; padding:7px 10px; border-radius:12px; background:var(--surface2);
+    border:1px solid var(--line); font-weight:800; font-size:14px; overflow-wrap:anywhere; direction:ltr; text-align:start}
+  .conv-row{display:flex; align-items:end; gap:10px; margin-top:9px}
+  .conv-row label{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;
+    font-size:13px; font-weight:900; color:var(--muted)}
+  .conv-row select{width:100%; min-height:46px; border-radius:13px; border:1px solid var(--line);
+    background:var(--surface2); color:var(--ink); font-weight:900; padding:6px 8px; direction:ltr; text-align:center}
+  .conv-arrow{flex:0 0 auto; font-size:22px; font-weight:900; color:var(--amber); padding-bottom:9px}
+  #convBtn{width:100%; min-height:48px; margin-top:9px; font-size:17px; border-radius:14px; padding:6px 12px}
+  #convStatus{margin:8px 0 0; font-size:13px; font-weight:800; color:var(--teal-dark); line-height:1.55}
   @media (prefers-color-scheme: dark){ #convStatus{color:var(--teal)} }
   #convStatus:empty{display:none}
-  .conv-download{display:block; margin-top:12px; min-height:56px; padding:14px 16px; border-radius:16px;
+  .conv-download{display:block; margin-top:8px; min-height:48px; padding:11px 14px; border-radius:14px;
     background:var(--amber); color:var(--amber-ink); text-decoration:none; text-align:center;
     font-size:17px; font-weight:900; overflow-wrap:anywhere}
   .formats{margin:14px 0 0; max-width:560px; color:var(--muted); font-size:13px; line-height:1.9}
   .formats .chip{display:inline-block; background:var(--surface); border:1px solid var(--line);
     border-radius:999px; padding:1px 10px; margin:2px; font-weight:700; color:var(--ink); direction:ltr}
 
+
+  /* بطاقة الاختيار أو نتيجة التحويل تاخد مكانها من غير scroll:
+     الأقسام الأقل أولوية بتختفي مؤقتًا لحد ما البطاقة تقفل */
+  #start:has(#fileChoice:not(.hidden)) .recent,
+  #start:has(#fileChoice:not(.hidden)) .privacy,
+  #start:has(#fileChoice:not(.hidden)) .rate-row{display:none}
+  #start:has(#convDownload:not(.hidden)) .recent,
+  #start:has(#convDownload:not(.hidden)) .privacy{display:none}
+  /* لما آخر الملفات ظاهرة، سطر الخصوصية يسيب مكانه عشان الشاشة تكفي */
+  #start:has(.recent:not(.hidden)) .privacy{display:none}
+  #start:has(#backBtn:not(.hidden)) .privacy{display:none}
+  /* شاشات قصيرة: ضغط إضافي عشان تفضل شاشة واحدة */
+  @media (max-height:760px){
+    #start{padding-top:4px}
+    #start .logo-big{width:36px; height:36px}
+    #start h1{font-size:22px}
+    #start .sub{font-size:13px}
+    .big-btns button{min-height:46px; font-size:17px}
+    .convert{padding:9px 12px; margin-top:8px}
+    .convert-hint{display:none}
+    #convPickBtn{min-height:42px}
+    .conv-row select{min-height:42px}
+    #convBtn{min-height:42px}
+    .recent{margin-top:8px}
+    .recent-open,.recent-remove{min-height:40px}
+    /* زر العودة ظاهر: آخر الملفات تسيب مكانها في الشاشات القصيرة */
+    #start:has(#backBtn:not(.hidden)) .recent{display:none}
+    .privacy{display:none}
+    .rate-row{margin-top:7px}
+    .rate-row button{min-height:40px}
+  }
 
   /* ===== شاشة بداية ABM: صيغ بتلف حوالين ملف ===== */
   #splash{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
@@ -326,9 +363,13 @@
 <main>
   <!-- شاشة البداية -->
   <section id="start">
-    <svg class="logo-big" role="img" aria-label="شعار ABM"><use href="#abm-logo"/></svg>
-    <h1>ABM</h1>
-    <p class="sub" data-i18n="sub">قم برفع ملفك، ثم اختر فتحه أو تحويله</p>
+    <div class="hero">
+      <svg class="logo-big" role="img" aria-label="شعار ABM"><use href="#abm-logo"/></svg>
+      <div class="hero-text">
+        <h1>ABM</h1>
+        <p class="sub" data-i18n="sub">قم برفع ملفك، ثم اختر فتحه أو تحويله</p>
+      </div>
+    </div>
     <div class="big-btns">
       <button id="pickFileBtn" class="primary" type="button"><span data-i18n="upload">⬆ قم برفع ملفك</span>
         <span class="hint" data-i18n="uploadHint">اختر أي ملف من هاتفك</span></button>
@@ -364,9 +405,11 @@
       <div id="recentList" class="recent-list"></div>
     </section>
     <p class="privacy" data-i18n="privacy">🔒 تُفتح ملفاتك على هاتفك فقط، ولا تُرفع إلى أي مكان. وسيُفتح آخر ملف تلقائيًا في كل مرة.</p>
-    <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM</button>
+    <div class="rate-row">
+      <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM</button>
+      <button id="rateBtn" class="amber" type="button" data-i18n="rate">⭐ قيّم التطبيق</button>
+    </div>
     <p id="installHint" class="privacy hidden"></p>
-    <button id="rateBtn" class="amber" type="button" data-i18n="rate">⭐ قيّم التطبيق</button>
     <p id="rateHint" class="privacy hidden"></p>
   </section>
 
@@ -3551,7 +3594,6 @@ function showFileChoice(file){
   pendingFile = file;
   $("choiceFileName").textContent = "📄 " + file.name + " · " + fmtSize(file.size);
   $("fileChoice").classList.remove("hidden");
-  $("fileChoice").scrollIntoView({ behavior:"smooth", block:"center" });
 }
 $("choiceOpenBtn").addEventListener("click", function(){
   if(!pendingFile) return;
@@ -3565,7 +3607,6 @@ $("choiceConvertBtn").addEventListener("click", function(){
   var file = pendingFile; pendingFile = null;
   $("fileChoice").classList.add("hidden");
   convSetFile(file);
-  $("convertSection").scrollIntoView({ behavior:"smooth", block:"start" });
 });
 $("choiceCancelBtn").addEventListener("click", function(){
   pendingFile = null;
