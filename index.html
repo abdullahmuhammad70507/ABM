@@ -76,6 +76,56 @@
   .privacy{margin:20px 0 0; font-size:15px; font-weight:700; color:var(--teal-dark);
     background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; max-width:460px}
   @media (prefers-color-scheme: dark){ .privacy{color:var(--teal)} }
+  .recent{width:100%; max-width:460px; margin-top:22px; text-align:start}
+  .recent h2{margin:0 4px 10px; font-size:19px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .recent h2{color:var(--teal)} }
+  .recent-list{display:flex; flex-direction:column; gap:9px}
+  .recent-item{display:flex; gap:8px; align-items:stretch}
+  .recent-open{flex:1; min-width:0; display:flex; align-items:center; gap:11px; text-align:start;
+    min-height:58px; padding:9px 12px; border-radius:15px; background:var(--surface); box-shadow:var(--shadow)}
+  .recent-icon{flex:0 0 auto; min-width:46px; height:38px; padding:0 6px; display:flex; align-items:center;
+    justify-content:center; border-radius:11px; background:var(--surface2); border:1px solid var(--line);
+    color:var(--teal-dark); font-size:12px; font-weight:900; letter-spacing:.4px; direction:ltr}
+  @media (prefers-color-scheme: dark){ .recent-icon{color:var(--teal)} }
+  .recent-text{flex:1; min-width:0}
+  .recent-name{display:block; font-size:15px; font-weight:800; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; direction:ltr; text-align:start}
+  .recent-meta{display:block; margin-top:2px; font-size:12.5px; font-weight:700; color:var(--muted)}
+  .recent-remove{flex:0 0 46px; min-height:58px; padding:0; border-radius:15px; color:var(--danger);
+    background:var(--surface); font-size:21px; line-height:1}
+  #rateBtn{width:100%; max-width:460px; min-height:54px; margin-top:14px; font-size:17px;
+    border-radius:16px; box-shadow:var(--shadow)}
+
+
+  .choice{width:100%; max-width:460px; margin-top:18px; background:var(--surface);
+    border:2px solid var(--amber); border-radius:20px; padding:18px; box-shadow:var(--shadow); text-align:center}
+  .choice h2{margin:0 0 8px; font-size:20px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .choice h2{color:var(--teal)} }
+  .choice-file{margin:0 0 14px; font-weight:800; color:var(--muted); overflow-wrap:anywhere; direction:ltr}
+  .choice-btns{display:flex; gap:12px}
+  .choice-btns button{flex:1; min-height:60px; font-size:18px; border-radius:16px}
+  #choiceCancelBtn{margin-top:12px; min-height:46px; padding:8px 22px}
+  .convert{width:100%; max-width:460px; margin-top:22px; text-align:start; background:var(--surface);
+    border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:var(--shadow)}
+  .convert h2{margin:0 0 6px; font-size:21px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .convert h2{color:var(--teal)} }
+  .convert-hint{margin:0 0 14px; color:var(--muted); font-size:14px; font-weight:700; line-height:1.7}
+  #convPickBtn{width:100%; min-height:56px; font-size:17px; border-radius:16px}
+  .conv-file{margin-top:12px; padding:10px 12px; border-radius:13px; background:var(--surface2);
+    border:1px solid var(--line); font-weight:800; overflow-wrap:anywhere; direction:ltr; text-align:start}
+  .conv-row{display:flex; align-items:end; gap:10px; margin-top:14px}
+  .conv-row label{flex:1; min-width:0; display:flex; flex-direction:column; gap:6px;
+    font-size:14px; font-weight:900; color:var(--muted)}
+  .conv-row select{width:100%; min-height:54px; border-radius:14px; border:1px solid var(--line);
+    background:var(--surface2); color:var(--ink); font-weight:900; padding:8px 10px; direction:ltr; text-align:center}
+  .conv-arrow{flex:0 0 auto; font-size:24px; font-weight:900; color:var(--amber); padding-bottom:12px}
+  #convBtn{width:100%; min-height:58px; margin-top:14px; font-size:18px; border-radius:16px}
+  #convStatus{margin:12px 0 0; font-size:14px; font-weight:800; color:var(--teal-dark); line-height:1.7}
+  @media (prefers-color-scheme: dark){ #convStatus{color:var(--teal)} }
+  #convStatus:empty{display:none}
+  .conv-download{display:block; margin-top:12px; min-height:56px; padding:14px 16px; border-radius:16px;
+    background:var(--amber); color:var(--amber-ink); text-decoration:none; text-align:center;
+    font-size:17px; font-weight:900; overflow-wrap:anywhere}
   .formats{margin:14px 0 0; max-width:560px; color:var(--muted); font-size:13px; line-height:1.9}
   .formats .chip{display:inline-block; background:var(--surface); border:1px solid var(--line);
     border-radius:999px; padding:1px 10px; margin:2px; font-weight:700; color:var(--ink); direction:ltr}
@@ -198,7 +248,12 @@
     border-radius:12px; padding:10px 14px; color:var(--teal-dark); font-weight:800; text-decoration:none; direction:ltr}
   .wa-caption{margin-top:6px}
   @media (max-width:480px){
-    header button{padding:8px 9px; font-size:13px}
+    header{gap:6px; padding:8px 10px}
+    header .logo{width:36px; height:36px}
+    header .brand b{font-size:17px; letter-spacing:1px}
+    header .brand span{font-size:11px; white-space:nowrap}
+    #langSelect{max-width:104px; min-height:40px; padding:6px 6px; font-size:13px}
+    header button{padding:7px 8px; font-size:12px}
     #start h1{font-size:38px}
     .doc{padding:14px}
   }
@@ -234,12 +289,12 @@
     <option value="zh">中文</option><option value="ru">Русский</option><option value="tr">Türkçe</option>
   </select>
   <button id="changeBtn" class="hidden" type="button" data-i18n="change">تغيير الملف</button>
-  <button id="clearBtn" class="hidden danger" type="button" data-i18n="clear">مسح المحفوظ</button>
+  <button id="clearBtn" class="hidden danger" type="button" data-i18n="clear">حذف المحفوظ</button>
 </header>
 
 
 <!-- شاشة بداية ABM -->
-<div id="splash" role="button" aria-label="ABM قارئ الملفات — دوس عشان تكمل" tabindex="0">
+<div id="splash" role="button" aria-label="ABM قارئ الملفات — اضغط للمتابعة" tabindex="0">
   <div class="orbit-wrap" aria-hidden="true">
     <div class="ring"></div>
     <div class="ring r2"></div>
@@ -265,23 +320,54 @@
   </div>
   <h1>ABM</h1>
   <p class="tag" data-i18n="appTag">قارئ الملفات</p>
-  <p class="tap" data-i18n="tap">دوس في أي حتة عشان تكمل</p>
+  <p class="tap" data-i18n="tap">اضغط في أي مكان للمتابعة</p>
 </div>
 
 <main>
   <!-- شاشة البداية -->
   <section id="start">
-    <svg class="logo-big" role="img" aria-label="لوجو ABM"><use href="#abm-logo"/></svg>
+    <svg class="logo-big" role="img" aria-label="شعار ABM"><use href="#abm-logo"/></svg>
     <h1>ABM</h1>
-    <p class="sub" data-i18n="sub">ارفع ملف، وهو يفتحه لوحده</p>
+    <p class="sub" data-i18n="sub">قم برفع ملفك، ثم اختر فتحه أو تحويله</p>
     <div class="big-btns">
-      <button id="pickFileBtn" class="primary" type="button"><span data-i18n="upload">⬆ رفع ملف</span>
-        <span class="hint" data-i18n="uploadHint">اختار أي ملف من موبايلك، وهو يفتحه لوحده</span></button>
-      <button id="backBtn" class="hidden" type="button" data-i18n="back">↩ ارجع للملف المفتوح</button>
+      <button id="pickFileBtn" class="primary" type="button"><span data-i18n="upload">⬆ قم برفع ملفك</span>
+        <span class="hint" data-i18n="uploadHint">اختر أي ملف من هاتفك</span></button>
+      <button id="backBtn" class="hidden" type="button" data-i18n="back">↩ العودة إلى الملف المفتوح</button>
     </div>
-    <p class="privacy" data-i18n="privacy">🔒 ملفاتك بتتفتح على موبايلك بس، ومبتترفعش لأي مكان. وآخر ملف بتفتحه هيتفتح لوحده كل مرة.</p>
+
+
+    <section id="fileChoice" class="choice hidden" aria-labelledby="choiceTitle">
+      <h2 id="choiceTitle" data-i18n="choiceTitle">ماذا تريد أن تفعل بالملف؟</h2>
+      <p id="choiceFileName" class="choice-file"></p>
+      <div class="choice-btns">
+        <button id="choiceOpenBtn" class="primary" type="button" data-i18n="openFileBtn">📖 فتح الملف</button>
+        <button id="choiceConvertBtn" class="amber" type="button" data-i18n="convertFileBtn">🔄 تحويل الملف</button>
+      </div>
+      <button id="choiceCancelBtn" type="button" data-i18n="cancel">إلغاء</button>
+    </section>
+    <section id="convertSection" class="convert" aria-labelledby="convertTitle">
+      <h2 id="convertTitle" data-i18n="convertTitle">🔄 تحويل صيغة الملف</h2>
+      <p class="convert-hint" data-i18n="convertHint">حوّل PDF إلى Word والعكس، وصيغًا أخرى كثيرة — كل ذلك على هاتفك دون رفع إلى أي مكان.</p>
+      <button id="convPickBtn" type="button" data-i18n="convPick">📂 اختر ملفًا للتحويل</button>
+      <div id="convFileName" class="conv-file hidden"></div>
+      <div class="conv-row">
+        <label><span data-i18n="convFrom">من</span><select id="convFrom" aria-label="From"></select></label>
+        <span class="conv-arrow" aria-hidden="true">⇄</span>
+        <label><span data-i18n="convTo">إلى</span><select id="convTo" aria-label="To"></select></label>
+      </div>
+      <button id="convBtn" class="primary" type="button" disabled data-i18n="convert">🔄 حوّل</button>
+      <p id="convStatus" aria-live="polite"></p>
+      <a id="convDownload" class="conv-download hidden" href="#" download>⬇ تحميل الملف المحوّل</a>
+    </section>
+    <section id="recentSection" class="recent hidden" aria-labelledby="recentTitle">
+      <h2 id="recentTitle" data-i18n="recent">🕘 الملفات الأخيرة</h2>
+      <div id="recentList" class="recent-list"></div>
+    </section>
+    <p class="privacy" data-i18n="privacy">🔒 تُفتح ملفاتك على هاتفك فقط، ولا تُرفع إلى أي مكان. وسيُفتح آخر ملف تلقائيًا في كل مرة.</p>
     <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM</button>
     <p id="installHint" class="privacy hidden"></p>
+    <button id="rateBtn" class="amber" type="button" data-i18n="rate">⭐ قيّم التطبيق</button>
+    <p id="rateHint" class="privacy hidden"></p>
   </section>
 
   <!-- أدوات القراءة -->
@@ -289,15 +375,15 @@
     <div id="fileName"></div>
     <div class="tools">
       <div class="searchbox">
-        <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="ابحث جوه الملف…" data-i18n-aria="search" aria-label="بحث داخل الملف">
+        <input id="searchInput" type="search" data-i18n-ph="searchPh" placeholder="ابحث داخل الملف…" data-i18n-aria="search" aria-label="بحث داخل الملف">
         <button id="searchBtn" class="primary" type="button" data-i18n="search">بحث</button>
       </div>
-      <button id="prevHitBtn" type="button" data-i18n-aria="prev" aria-label="النتيجة اللي قبلها">▲</button>
-      <button id="nextHitBtn" type="button" data-i18n-aria="next" aria-label="النتيجة اللي بعدها">▼</button>
+      <button id="prevHitBtn" type="button" data-i18n-aria="prev" aria-label="النتيجة السابقة">▲</button>
+      <button id="nextHitBtn" type="button" data-i18n-aria="next" aria-label="النتيجة التالية">▼</button>
       <button id="fontMinusBtn" type="button" data-i18n-aria="fontMinus" aria-label="تصغير الخط">A−</button>
       <button id="fontPlusBtn" type="button" data-i18n-aria="fontPlus" aria-label="تكبير الخط">A+</button>
-      <button id="topBtn" type="button" data-i18n="top">⬆ الأول</button>
-      <button id="bottomBtn" type="button" data-i18n="bottom">⬇ الآخر</button>
+      <button id="topBtn" type="button" data-i18n="top">⬆ البداية</button>
+      <button id="bottomBtn" type="button" data-i18n="bottom">⬇ النهاية</button>
       <div id="searchInfo" aria-live="polite"></div>
     </div>
   </section>
@@ -310,6 +396,7 @@
 </main>
 
 <input id="fileInput" type="file" class="hidden">
+<input id="convFileInput" type="file" class="hidden">
 
 <script>
 "use strict";
@@ -318,66 +405,86 @@ var $ = function(id){ return document.getElementById(id); };
 var LANGS=["ar","en","ur","fa","fr","pt","es","de","hi","zh","ru","tr"];
 var I18N={
 appTag:["قارئ الملفات","File Reader","فائل ریڈر","خوانندهٔ فایل","Lecteur de fichiers","Leitor de arquivos","Lector de archivos","Dateileser","फ़ाइल रीडर","文件阅读器","Читалка файлов","Dosya Okuyucu"],
-tap:["دوس في أي حتة عشان تكمل","Tap anywhere to continue","جاری رکھنے کے لیے کہیں بھی ٹیپ کریں","برای ادامه هر جا ضربه بزنید","Touchez pour continuer","Toque para continuar","Toca para continuar","Tippen zum Fortfahren","जारी रखने के लिए टैप करें","点按任意处继续","Нажмите, чтобы продолжить","Devam etmek için dokunun"],
+tap:["اضغط في أي مكان للمتابعة","Tap anywhere to continue","جاری رکھنے کے لیے کہیں بھی ٹیپ کریں","برای ادامه هر جا ضربه بزنید","Touchez pour continuer","Toque para continuar","Toca para continuar","Tippen zum Fortfahren","जारी रखने के लिए टैप करें","点按任意处继续","Нажмите, чтобы продолжить","Devam etmek için dokunun"],
 change:["تغيير الملف","Change file","فائل بدلیں","تغییر فایل","Changer de fichier","Trocar arquivo","Cambiar archivo","Datei wechseln","फ़ाइल बदलें","更换文件","Сменить файл","Dosyayı değiştir"],
-clear:["مسح المحفوظ","Clear saved","محفوظ مٹائیں","پاک کردن ذخیره","Effacer l'enregistré","Limpar salvo","Borrar guardado","Gespeichertes löschen","सहेजा मिटाएँ","清除已保存","Очистить сохранённое","Kaydedileni sil"],
-clearConfirm:["متأكد؟ دوس تاني للمسح","Sure? Tap again to clear","یقین ہے؟ دوبارہ ٹیپ کریں","مطمئنید؟ دوباره ضربه بزنید","Sûr ? Touchez encore","Tem certeza? Toque de novo","¿Seguro? Toca otra vez","Sicher? Erneut tippen","पक्का? फिर टैप करें","确定？再点一次","Уверены? Нажмите ещё раз","Emin misiniz? Tekrar dokunun"],
-sub:["ارفع ملف، وهو يفتحه لوحده","Upload a file and it opens itself","فائل اپ لوڈ کریں، خود کھل جائے گی","فایل را بارگذاری کنید، خودش باز می‌شود","Importez un fichier, il s'ouvre tout seul","Envie um arquivo e ele abre sozinho","Sube un archivo y se abre solo","Datei hochladen, sie öffnet sich selbst","फ़ाइल अपलोड करें, वह खुद खुलेगी","上传文件，它会自动打开","Загрузите файл — он откроется сам","Dosya yükleyin, kendiliğinden açılsın"],
-upload:["⬆ رفع ملف","⬆ Upload file","⬆ فائل اپ لوڈ کریں","⬆ بارگذاری فایل","⬆ Importer un fichier","⬆ Enviar arquivo","⬆ Subir archivo","⬆ Datei hochladen","⬆ फ़ाइल अपलोड करें","⬆ 上传文件","⬆ Загрузить файл","⬆ Dosya yükle"],
-uploadHint:["اختار أي ملف من موبايلك، وهو يفتحه لوحده","Pick any file from your phone and it opens itself","فون سے کوئی بھی فائل چنیں، خود کھل جائے گی","هر فایلی از گوشی انتخاب کنید، خودش باز می‌شود","Choisissez un fichier, il s'ouvre tout seul","Escolha um arquivo e ele abre sozinho","Elige un archivo y se abre solo","Datei wählen, sie öffnet sich selbst","फ़ोन से कोई फ़ाइल चुनें, वह खुद खुलेगी","从手机选择任意文件，它会自动打开","Выберите файл — он откроется сам","Telefondan dosya seçin, kendiliğinden açılsın"],
-back:["↩ ارجع للملف المفتوح","↩ Back to open file","↩ کھلی فائل پر واپس","↩ بازگشت به فایل باز","↩ Retour au fichier ouvert","↩ Voltar ao arquivo aberto","↩ Volver al archivo abierto","↩ Zurück zur offenen Datei","↩ खुली फ़ाइल पर वापस","↩ 返回已打开文件","↩ Назад к открытому файлу","↩ Açık dosyaya dön"],
-privacy:["🔒 ملفاتك بتتفتح على موبايلك بس، ومبتترفعش لأي مكان. وآخر ملف بتفتحه هيتفتح لوحده كل مرة.","🔒 Your files open only on your phone and are never uploaded. Your last file reopens automatically.","🔒 آپ کی فائلیں صرف فون پر کھلتی ہیں، کہیں اپ لوڈ نہیں ہوتیں۔ آخری فائل خود کھل جائے گی۔","🔒 فایل‌ها فقط روی گوشی شما باز می‌شوند و جایی بارگذاری نمی‌شوند. آخرین فایل خودکار باز می‌شود.","🔒 Vos fichiers s'ouvrent uniquement sur votre téléphone, sans envoi. Le dernier fichier se rouvre automatiquement.","🔒 Seus arquivos abrem só no seu celular, sem upload. O último arquivo reabre sozinho.","🔒 Tus archivos se abren solo en tu teléfono, sin subirlos. El último se reabre solo.","🔒 Dateien öffnen nur auf deinem Handy, kein Upload. Die letzte Datei öffnet sich automatisch.","🔒 आपकी फ़ाइलें केवल फ़ोन पर खुलती हैं, अपलोड नहीं होतीं। आखिरी फ़ाइल खुद खुलेगी।","🔒 文件只在您的手机上打开，不会上传。上次的文件会自动重新打开。","🔒 Файлы открываются только на телефоне и никуда не загружаются. Последний файл откроется сам.","🔒 Dosyalarınız yalnızca telefonunuzda açılır, yüklenmez. Son dosya kendiliğinden açılır."],
+clear:["حذف المحفوظ","Clear saved","محفوظ مٹائیں","پاک کردن ذخیره","Effacer l'enregistré","Limpar salvo","Borrar guardado","Gespeichertes löschen","सहेजा मिटाएँ","清除已保存","Очистить сохранённое","Kaydedileni sil"],
+clearConfirm:["هل أنت متأكد؟ اضغط مرة أخرى للحذف","Sure? Tap again to clear","یقین ہے؟ دوبارہ ٹیپ کریں","مطمئنید؟ دوباره ضربه بزنید","Sûr ? Touchez encore","Tem certeza? Toque de novo","¿Seguro? Toca otra vez","Sicher? Erneut tippen","पक्का? फिर टैप करें","确定？再点一次","Уверены? Нажмите ещё раз","Emin misiniz? Tekrar dokunun"],
+sub:["قم برفع ملفك، ثم اختر فتحه أو تحويله","Upload your file, then choose Open or Convert","فائل اپ لوڈ کریں، خود کھل جائے گی","فایل را بارگذاری کنید، خودش باز می‌شود","Importez un fichier, il s'ouvre tout seul","Envie um arquivo e ele abre sozinho","Sube un archivo y se abre solo","Datei hochladen, sie öffnet sich selbst","फ़ाइल अपलोड करें, वह खुद खुलेगी","上传文件，它会自动打开","Загрузите файл — он откроется сам","Dosya yükleyin, kendiliğinden açılsın"],
+upload:["⬆ قم برفع ملفك","⬆ Upload your file","⬆ فائل اپ لوڈ کریں","⬆ بارگذاری فایل","⬆ Importer un fichier","⬆ Enviar arquivo","⬆ Subir archivo","⬆ Datei hochladen","⬆ फ़ाइल अपलोड करें","⬆ 上传文件","⬆ Загрузить файл","⬆ Dosya yükle"],
+uploadHint:["اختر أي ملف من هاتفك","Pick any file from your phone","فون سے کوئی بھی فائل چنیں، خود کھل جائے گی","هر فایلی از گوشی انتخاب کنید، خودش باز می‌شود","Choisissez un fichier, il s'ouvre tout seul","Escolha um arquivo e ele abre sozinho","Elige un archivo y se abre solo","Datei wählen, sie öffnet sich selbst","फ़ोन से कोई फ़ाइल चुनें, वह खुद खुलेगी","从手机选择任意文件，它会自动打开","Выберите файл — он откроется сам","Telefondan dosya seçin, kendiliğinden açılsın"],
+
+choiceTitle:["ماذا تريد أن تفعل بالملف؟","What do you want to do with the file?","فائل کے ساتھ کیا کرنا چاہتے ہیں؟","با فایل چه می‌خواهید بکنید؟","Que voulez-vous faire du fichier ?","O que você quer fazer com o arquivo?","¿Qué quieres hacer con el archivo?","Was möchtest du mit der Datei tun?","फ़ाइल के साथ क्या करना चाहते हैं?","您想如何处理此文件？","Что вы хотите сделать с файлом?","Dosyayla ne yapmak istersiniz?"],
+openFileBtn:["📖 فتح الملف","📖 Open file","📖 فائل کھولیں","📖 باز کردن فایل","📖 Ouvrir le fichier","📖 Abrir arquivo","📖 Abrir archivo","📖 Datei öffnen","📖 फ़ाइल खोलें","📖 打开文件","📖 Открыть файл","📖 Dosyayı aç"],
+convertFileBtn:["🔄 تحويل الملف","🔄 Convert file","🔄 فائل تبدیل کریں","🔄 تبدیل فایل","🔄 Convertir le fichier","🔄 Converter arquivo","🔄 Convertir archivo","🔄 Datei konvertieren","🔄 फ़ाइल बदलें","🔄 转换文件","🔄 Конвертировать файл","🔄 Dosyayı dönüştür"],
+cancel:["إلغاء","Cancel","منسوخ کریں","لغو","Annuler","Cancelar","Cancelar","Abbrechen","रद्द करें","取消","Отмена","İptal"],
+back:["↩ العودة إلى الملف المفتوح","↩ Back to open file","↩ کھلی فائل پر واپس","↩ بازگشت به فایل باز","↩ Retour au fichier ouvert","↩ Voltar ao arquivo aberto","↩ Volver al archivo abierto","↩ Zurück zur offenen Datei","↩ खुली फ़ाइल पर वापस","↩ 返回已打开文件","↩ Назад к открытому файлу","↩ Açık dosyaya dön"],
+privacy:["🔒 تُفتح ملفاتك على هاتفك فقط، ولا تُرفع إلى أي مكان. وسيُفتح آخر ملف تلقائيًا في كل مرة.","🔒 Your files open only on your phone and are never uploaded. Your last file reopens automatically.","🔒 آپ کی فائلیں صرف فون پر کھلتی ہیں، کہیں اپ لوڈ نہیں ہوتیں۔ آخری فائل خود کھل جائے گی۔","🔒 فایل‌ها فقط روی گوشی شما باز می‌شوند و جایی بارگذاری نمی‌شوند. آخرین فایل خودکار باز می‌شود.","🔒 Vos fichiers s'ouvrent uniquement sur votre téléphone, sans envoi. Le dernier fichier se rouvre automatiquement.","🔒 Seus arquivos abrem só no seu celular, sem upload. O último arquivo reabre sozinho.","🔒 Tus archivos se abren solo en tu teléfono, sin subirlos. El último se reabre solo.","🔒 Dateien öffnen nur auf deinem Handy, kein Upload. Die letzte Datei öffnet sich automatisch.","🔒 आपकी फ़ाइलें केवल फ़ोन पर खुलती हैं, अपलोड नहीं होतीं। आखिरी फ़ाइल खुद खुलेगी।","🔒 文件只在您的手机上打开，不会上传。上次的文件会自动重新打开。","🔒 Файлы открываются только на телефоне и никуда не загружаются. Последний файл откроется сам.","🔒 Dosyalarınız yalnızca telefonunuzda açılır, yüklenmez. Son dosya kendiliğinden açılır."],
 install:["⬇ تثبيت تطبيق ABM","⬇ Install ABM app","⬇ ABM ایپ انسٹال کریں","⬇ نصب برنامه ABM","⬇ Installer l'app ABM","⬇ Instalar app ABM","⬇ Instalar app ABM","⬇ ABM-App installieren","⬇ ABM ऐप इंस्टॉल करें","⬇ 安装 ABM 应用","⬇ Установить приложение ABM","⬇ ABM uygulamasını kur"],
-searchPh:["ابحث جوه الملف…","Search inside the file…","فائل کے اندر تلاش کریں…","جستجو در فایل…","Rechercher dans le fichier…","Buscar no arquivo…","Buscar en el archivo…","In der Datei suchen…","फ़ाइल में खोजें…","在文件中搜索…","Поиск в файле…","Dosya içinde ara…"],
+recent:["🕘 الملفات الأخيرة","🕘 Recent files","🕘 حالیہ فائلیں","🕘 فایل‌های اخیر","🕘 Fichiers récents","🕘 Arquivos recentes","🕘 Archivos recientes","🕘 Letzte Dateien","🕘 हाल की फ़ाइलें","🕘 最近文件","🕘 Недавние файлы","🕘 Son dosyalar"],
+removeRecent:["إزالة من الملفات الأخيرة","Remove from recent files","حالیہ فائلوں سے ہٹائیں","حذف از فایل‌های اخیر","Retirer des fichiers récents","Remover dos arquivos recentes","Quitar de archivos recientes","Aus letzten Dateien entfernen","हाल की फ़ाइलों से हटाएँ","从最近文件中移除","Убрать из недавних файлов","Son dosyalardan kaldır"],
+rate:["⭐ قيّم التطبيق","⭐ Rate the app","⭐ ایپ کی درجہ بندی کریں","⭐ به برنامه امتیاز دهید","⭐ Noter l'app","⭐ Avaliar o app","⭐ Valorar la app","⭐ App bewerten","⭐ ऐप को रेट करें","⭐ 为应用评分","⭐ Оценить приложение","⭐ Uygulamayı değerlendir"],
+rateSoon:["⭐ سيُفتح التقييم على Google Play فور نشر ABM هناك.","⭐ Rating will open on Google Play as soon as ABM is published there.","⭐ ABM کے Google Play پر آتے ہی درجہ بندی کھل جائے گی۔","⭐ امتیازدهی به‌محض انتشار ABM در Google Play باز می‌شود.","⭐ La notation s'ouvrira sur Google Play dès la publication d'ABM.","⭐ A avaliação abrirá no Google Play assim que o ABM for publicado.","⭐ La valoración se abrirá en Google Play cuando ABM se publique.","⭐ Die Bewertung öffnet sich in Google Play, sobald ABM dort veröffentlicht ist.","⭐ ABM के Google Play पर प्रकाशित होते ही रेटिंग खुल जाएगी।","⭐ ABM 在 Google Play 发布后即可评分。","⭐ Оценка откроется в Google Play сразу после публикации ABM.","⭐ ABM Google Play'de yayınlanır yayınlanmaz değerlendirme açılacak."],
+convertTitle:["🔄 تحويل صيغة الملف","🔄 Convert file format","🔄 فائل فارمیٹ تبدیل کریں","🔄 تبدیل قالب فایل","🔄 Convertir le format","🔄 Converter formato","🔄 Convertir formato","🔄 Dateiformat konvertieren","🔄 फ़ाइल प्रारूप बदलें","🔄 转换文件格式","🔄 Конвертировать формат","🔄 Dosya biçimini dönüştür"],
+convertHint:["حوّل PDF إلى Word والعكس، وصيغًا أخرى كثيرة — كل ذلك على هاتفك دون رفع إلى أي مكان.","Convert PDF to Word and back, plus many other formats — all on your phone, nothing uploaded.","PDF کو Word میں اور واپس تبدیل کریں، اور کئی فارمیٹس — سب فون پر، کچھ اپ لوڈ نہیں ہوتا۔","PDF را به Word و برعکس تبدیل کنید و قالب‌های زیاد دیگر — همه روی گوشی، بدون بارگذاری.","Convertissez PDF en Word et inversement, et bien d'autres formats — tout sur votre téléphone, sans envoi.","Converta PDF para Word e vice-versa, e muitos outros formatos — tudo no celular, sem upload.","Convierte PDF a Word y viceversa, y muchos formatos más — todo en tu teléfono, sin subir nada.","PDF zu Word und zurück konvertieren, plus viele Formate — alles auf dem Handy, kein Upload.","PDF को Word में और वापस बदलें, और कई प्रारूप — सब फ़ोन पर, कुछ अपलोड नहीं।","将 PDF 转为 Word 及反之，还有许多格式 — 全部在手机上完成，不上传。","Конвертируйте PDF в Word и обратно и многие другие форматы — всё на телефоне, без загрузки.","PDF'yi Word'e ve geri dönüştürün, ayrıca birçok biçim — hepsi telefonda, yükleme yok."],
+convPick:["📂 اختر ملفًا للتحويل","📂 Pick a file to convert","📂 تبدیل کے لیے فائل چنیں","📂 فایلی برای تبدیل انتخاب کنید","📂 Choisir un fichier à convertir","📂 Escolher arquivo para converter","📂 Elegir archivo para convertir","📂 Datei zum Konvertieren wählen","📂 बदलने के लिए फ़ाइल चुनें","📂 选择要转换的文件","📂 Выбрать файл для конвертации","📂 Dönüştürülecek dosyayı seç"],
+convFrom:["من","From","سے","از","De","De","De","Von","से","从","Из","Kaynak"],
+convTo:["إلى","To","میں","به","Vers","Para","A","Zu","में","到","В","Hedef"],
+convert:["🔄 حوّل","🔄 Convert","🔄 تبدیل کریں","🔄 تبدیل کن","🔄 Convertir","🔄 Converter","🔄 Convertir","🔄 Konvertieren","🔄 बदलें","🔄 转换","🔄 Конвертировать","🔄 Dönüştür"],
+converting:["جارٍ التحويل من {from} إلى {to}…","Converting {from} to {to}…","{from} سے {to} میں تبدیل ہو رہا ہے…","در حال تبدیل {from} به {to}…","Conversion de {from} vers {to}…","Convertendo {from} para {to}…","Convirtiendo {from} a {to}…","{from} wird zu {to} konvertiert…","{from} से {to} में बदल रहा है…","正在将 {from} 转为 {to}…","Конвертирую {from} в {to}…","{from} {to} biçimine dönüştürülüyor…"],
+converted:["✅ اكتمل التحويل. اضغط «تحميل» لحفظ الملف.","✅ Done! Tap download to save the file.","✅ ہو گیا! فائل محفوظ کرنے کے لیے ڈاؤن لوڈ دبائیں۔","✅ تمام شد! برای ذخیره فایل دانلود را بزنید.","✅ Terminé ! Touchez télécharger pour enregistrer.","✅ Pronto! Toque em baixar para salvar.","✅ ¡Listo! Toca descargar para guardar.","✅ Fertig! Tippe auf Herunterladen zum Speichern.","✅ हो गया! फ़ाइल सहेजने के लिए डाउनलोड दबाएँ।","✅ 完成！点按下载保存文件。","✅ Готово! Нажмите «Скачать», чтобы сохранить файл.","✅ Bitti! Dosyayı kaydetmek için indirmeye dokunun."],
+convDownload:["⬇ تحميل الملف المحوّل","⬇ Download converted file","⬇ تبدیل شدہ فائل ڈاؤن لوڈ کریں","⬇ دانلود فایل تبدیل‌شده","⬇ Télécharger le fichier converti","⬇ Baixar arquivo convertido","⬇ Descargar archivo convertido","⬇ Konvertierte Datei herunterladen","⬇ बदली हुई फ़ाइल डाउनलोड करें","⬇ 下载转换后的文件","⬇ Скачать конвертированный файл","⬇ Dönüştürülen dosyayı indir"],
+convFail:["تعذّر تحويل هذا الملف. تأكد من صحة صيغته وأنه غير تالف أو محمي بكلمة مرور.","I couldn't convert this file. Check its format and that it isn't damaged or password-protected.","یہ فائل تبدیل نہیں ہو سکی۔ فارمیٹ چیک کریں اور یہ کہ خراب یا پاس ورڈ سے محفوظ نہ ہو۔","نتوانستم این فایل را تبدیل کنم. قالبش را بررسی کنید و مطمئن شوید خراب یا رمزدار نیست.","Impossible de convertir ce fichier. Vérifiez son format et qu'il n'est pas endommagé ou protégé.","Não consegui converter este arquivo. Confira o formato e se não está danificado ou protegido.","No pude convertir este archivo. Revisa su formato y que no esté dañado o protegido.","Datei konnte nicht konvertiert werden. Prüfe Format und ob sie beschädigt oder passwortgeschützt ist.","यह फ़ाइल नहीं बदल सका। प्रारूप देखें और यह कि खराब या पासवर्ड-संरक्षित न हो।","无法转换此文件。请检查格式，并确认它未损坏或受密码保护。","Не удалось конвертировать файл. Проверьте формат и что он не повреждён и не защищён паролем.","Bu dosya dönüştürülemedi. Biçimini ve bozuk ya da parola korumalı olmadığını kontrol edin."],
+convPdfNoText:["لا يحتوي ملف PDF هذا على نص قابل للقراءة (قد يكون صورًا ممسوحة ضوئيًا)، لذا تعذّر تحويله إلى Word.","This PDF has no readable text (it may be scanned images), so I couldn't convert it to Word.","اس PDF میں پڑھنے کے قابل متن نہیں ہے (اسکین شدہ تصاویر ہو سکتی ہیں)، اس لیے Word میں تبدیل نہیں ہو سکی۔","این PDF متن خوانایی ندارد (شاید تصاویر اسکن‌شده باشد)، پس نتوانستم به Word تبدیل کنم.","Ce PDF n'a pas de texte lisible (peut-être des images scannées), conversion en Word impossible.","Este PDF não tem texto legível (pode ser imagens escaneadas), não consegui converter para Word.","Este PDF no tiene texto legible (pueden ser imágenes escaneadas), no pude convertirlo a Word.","Dieses PDF hat keinen lesbaren Text (evtl. gescannte Bilder), Konvertierung zu Word nicht möglich.","इस PDF में पढ़ने योग्य पाठ नहीं है (स्कैन की गई छवियाँ हो सकती हैं), Word में नहीं बदल सका।","此 PDF 没有可读文本（可能是扫描图片），无法转换为 Word。","В этом PDF нет читаемого текста (возможно, сканированные изображения), конвертировать в Word не удалось.","Bu PDF'de okunabilir metin yok (taranmış görüntüler olabilir), Word'e dönüştürülemedi."],
+searchPh:["ابحث داخل الملف…","Search inside the file…","فائل کے اندر تلاش کریں…","جستجو در فایل…","Rechercher dans le fichier…","Buscar no arquivo…","Buscar en el archivo…","In der Datei suchen…","फ़ाइल में खोजें…","在文件中搜索…","Поиск в файле…","Dosya içinde ara…"],
 search:["بحث","Search","تلاش","جستجو","Rechercher","Buscar","Buscar","Suchen","खोजें","搜索","Поиск","Ara"],
-prev:["النتيجة اللي قبلها","Previous result","پچھلا نتیجہ","نتیجهٔ قبلی","Résultat précédent","Resultado anterior","Resultado anterior","Vorheriges Ergebnis","पिछला परिणाम","上一个结果","Предыдущий результат","Önceki sonuç"],
-next:["النتيجة اللي بعدها","Next result","اگلا نتیجہ","نتیجهٔ بعدی","Résultat suivant","Próximo resultado","Resultado siguiente","Nächstes Ergebnis","अगला परिणाम","下一个结果","Следующий результат","Sonraki sonuç"],
+prev:["النتيجة السابقة","Previous result","پچھلا نتیجہ","نتیجهٔ قبلی","Résultat précédent","Resultado anterior","Resultado anterior","Vorheriges Ergebnis","पिछला परिणाम","上一个结果","Предыдущий результат","Önceki sonuç"],
+next:["النتيجة التالية","Next result","اگلا نتیجہ","نتیجهٔ بعدی","Résultat suivant","Próximo resultado","Resultado siguiente","Nächstes Ergebnis","अगला परिणाम","下一个结果","Следующий результат","Sonraki sonuç"],
 fontMinus:["تصغير الخط","Smaller text","متن چھوٹا کریں","کوچک‌تر کردن متن","Texte plus petit","Texto menor","Texto más pequeño","Text kleiner","पाठ छोटा करें","减小字号","Уменьшить текст","Yazıyı küçült"],
 fontPlus:["تكبير الخط","Bigger text","متن بڑا کریں","بزرگ‌تر کردن متن","Texte plus grand","Texto maior","Texto más grande","Text größer","पाठ बड़ा करें","增大字号","Увеличить текст","Yazıyı büyüt"],
-top:["⬆ الأول","⬆ Top","⬆ اوپر","⬆ بالا","⬆ Début","⬆ Início","⬆ Inicio","⬆ Anfang","⬆ ऊपर","⬆ 顶部","⬆ Начало","⬆ Baş"],
-bottom:["⬇ الآخر","⬇ Bottom","⬇ نیچے","⬇ پایین","⬇ Fin","⬇ Fim","⬇ Final","⬇ Ende","⬇ नीचे","⬇ 底部","⬇ Конец","⬇ Son"],
+top:["⬆ البداية","⬆ Top","⬆ اوپر","⬆ بالا","⬆ Début","⬆ Início","⬆ Inicio","⬆ Anfang","⬆ ऊपर","⬆ 顶部","⬆ Начало","⬆ Baş"],
+bottom:["⬇ النهاية","⬇ Bottom","⬇ نیچے","⬇ پایین","⬇ Fin","⬇ Fim","⬇ Final","⬇ Ende","⬇ नीचे","⬇ 底部","⬇ Конец","⬇ Son"],
 bytes:["بايت","bytes","بائٹس","بایت","octets","bytes","bytes","Bytes","बाइट","字节","байт","bayt"],
-saveFail:["الملف اتفتح، بس مقدرتش أحفظه عشان يفتح لوحده المرة الجاية (ممكن يكون كبير).","File opened, but I couldn't save it to reopen next time (it may be large).","فائل کھل گئی، مگر اگلی بار کے لیے محفوظ نہیں ہو سکی (بڑی ہو سکتی ہے)۔","فایل باز شد، اما برای دفعهٔ بعد ذخیره نشد (شاید بزرگ است).","Fichier ouvert, mais impossible de l'enregistrer pour la prochaine fois (peut-être trop grand).","Arquivo aberto, mas não consegui salvá-lo para a próxima vez (pode ser grande).","Archivo abierto, pero no pude guardarlo para la próxima vez (puede ser grande).","Datei geöffnet, aber nicht fürs nächste Mal gespeichert (vielleicht zu groß).","फ़ाइल खुली, पर अगली बार के लिए सहेज नहीं सका (बड़ी हो सकती है)।","文件已打开，但无法保存以便下次打开（可能太大）。","Файл открыт, но не удалось сохранить его на следующий раз (возможно, большой).","Dosya açıldı ama sonraki sefer için kaydedilemedi (büyük olabilir)."],
+saveFail:["فُتح الملف، لكن تعذّر حفظه ليُفتح تلقائيًا في المرة التالية (قد يكون كبيرًا).","File opened, but I couldn't save it to reopen next time (it may be large).","فائل کھل گئی، مگر اگلی بار کے لیے محفوظ نہیں ہو سکی (بڑی ہو سکتی ہے)۔","فایل باز شد، اما برای دفعهٔ بعد ذخیره نشد (شاید بزرگ است).","Fichier ouvert, mais impossible de l'enregistrer pour la prochaine fois (peut-être trop grand).","Arquivo aberto, mas não consegui salvá-lo para a próxima vez (pode ser grande).","Archivo abierto, pero no pude guardarlo para la próxima vez (puede ser grande).","Datei geöffnet, aber nicht fürs nächste Mal gespeichert (vielleicht zu groß).","फ़ाइल खुली, पर अगली बार के लिए सहेज नहीं सका (बड़ी हो सकती है)।","文件已打开，但无法保存以便下次打开（可能太大）。","Файл открыт, но не удалось сохранить его на следующий раз (возможно, большой).","Dosya açıldı ama sonraki sefer için kaydedilemedi (büyük olabilir)."],
 fileContent:["محتوى الملف","File content","فائل کا مواد","محتوای فایل","Contenu du fichier","Conteúdo do arquivo","Contenido del archivo","Dateiinhalt","फ़ाइल सामग्री","文件内容","Содержимое файла","Dosya içeriği"],
-missingHtml:["الملف ده بيشاور على صور/وسائط مش موجودة معاه. عشان تظهر، اختار الملف المضغوط ZIP اللي فيه المحادثة ووسائطها.","This file points to images/media not included with it. To see them, pick the ZIP containing the chat and its media.","یہ فائل ایسی تصاویر/میڈیا کی طرف اشارہ کرتی ہے جو ساتھ نہیں ہیں۔ انہیں دیکھنے کے لیے چیٹ اور میڈیا والی ZIP چنیں۔","این فایل به تصاویر/رسانه‌هایی اشاره می‌کند که همراهش نیستند. برای دیدنشان ZIP شامل گفتگو و رسانه‌ها را انتخاب کنید.","Ce fichier renvoie à des images/médias absents. Pour les voir, choisissez le ZIP contenant la conversation et ses médias.","Este arquivo aponta para imagens/mídia ausentes. Para vê-las, escolha o ZIP com a conversa e sua mídia.","Este archivo apunta a imágenes/medios ausentes. Para verlos, elige el ZIP con el chat y sus medios.","Diese Datei verweist auf fehlende Bilder/Medien. Wähle die ZIP mit Chat und Medien, um sie zu sehen.","यह फ़ाइल उन छवियों/मीडिया की ओर इशारा करती है जो साथ नहीं हैं। उन्हें देखने के लिए चैट और मीडिया वाली ZIP चुनें।","此文件引用了未包含的图片/媒体。要查看它们，请选择包含聊天和媒体的 ZIP。","Файл ссылается на отсутствующие изображения/медиа. Чтобы увидеть их, выберите ZIP с чатом и медиа.","Bu dosya yanında olmayan görsel/medyalara işaret ediyor. Görmek için sohbet ve medyayı içeren ZIP'i seçin."],
-missingCount:["في {n} صورة/ملف وسائط مش لاقيهم، فممكن ما يظهروش.","{n} image/media files were not found and may not appear.","{n} تصاویر/میڈیا فائلیں نہیں ملیں، شاید نظر نہ آئیں۔","{n} فایل تصویر/رسانه پیدا نشد و ممکن است نمایش داده نشود.","{n} images/médias introuvables, ils peuvent ne pas s'afficher.","{n} imagens/mídias não encontradas e podem não aparecer.","No se encontraron {n} imágenes/medios y pueden no aparecer.","{n} Bilder/Medien nicht gefunden, sie erscheinen evtl. nicht.","{n} छवि/मीडिया फ़ाइलें नहीं मिलीं, शायद न दिखें।","有 {n} 个图片/媒体文件未找到，可能不会显示。","Не найдено изображений/медиа: {n}, они могут не отображаться.","{n} görsel/medya bulunamadı, görünmeyebilir."],
-blocked:["ومنعت {n} حاجة كانت هتتحمّل من النت، عشان ملفك يفضل خاص.","I also blocked {n} items that would load from the internet, to keep your file private.","میں نے انٹرنیٹ سے لوڈ ہونے والی {n} چیزیں بھی روک دیں تاکہ فائل نجی رہے۔","همچنین {n} مورد را که از اینترنت بارگذاری می‌شد مسدود کردم تا فایل خصوصی بماند.","J'ai aussi bloqué {n} éléments qui se chargeraient depuis Internet, pour garder votre fichier privé.","Também bloqueei {n} itens que carregariam da internet, para manter seu arquivo privado.","También bloqueé {n} elementos que se cargarían de internet, para mantener tu archivo privado.","Ich habe auch {n} Elemente blockiert, die aus dem Internet laden würden, damit die Datei privat bleibt.","मैंने इंटरनेट से लोड होने वाली {n} चीज़ें भी रोकीं ताकि फ़ाइल निजी रहे।","我还阻止了 {n} 个会从互联网加载的内容，以保护文件隐私。","Я также заблокировал {n} элементов из интернета, чтобы файл остался приватным.","Dosyanız gizli kalsın diye internetten yüklenecek {n} öğeyi de engelledim."],
-folderEmpty:["المجلد فاضي.","The folder is empty.","فولڈر خالی ہے۔","پوشه خالی است.","Le dossier est vide.","A pasta está vazia.","La carpeta está vacía.","Der Ordner ist leer.","फ़ोल्डर खाली है।","文件夹为空。","Папка пуста.","Klasör boş."],
+missingHtml:["يشير هذا الملف إلى صور أو وسائط غير موجودة معه. لعرضها، اختر ملف ZIP الذي يحتوي على المحادثة ووسائطها.","This file points to images/media not included with it. To see them, pick the ZIP containing the chat and its media.","یہ فائل ایسی تصاویر/میڈیا کی طرف اشارہ کرتی ہے جو ساتھ نہیں ہیں۔ انہیں دیکھنے کے لیے چیٹ اور میڈیا والی ZIP چنیں۔","این فایل به تصاویر/رسانه‌هایی اشاره می‌کند که همراهش نیستند. برای دیدنشان ZIP شامل گفتگو و رسانه‌ها را انتخاب کنید.","Ce fichier renvoie à des images/médias absents. Pour les voir, choisissez le ZIP contenant la conversation et ses médias.","Este arquivo aponta para imagens/mídia ausentes. Para vê-las, escolha o ZIP com a conversa e sua mídia.","Este archivo apunta a imágenes/medios ausentes. Para verlos, elige el ZIP con el chat y sus medios.","Diese Datei verweist auf fehlende Bilder/Medien. Wähle die ZIP mit Chat und Medien, um sie zu sehen.","यह फ़ाइल उन छवियों/मीडिया की ओर इशारा करती है जो साथ नहीं हैं। उन्हें देखने के लिए चैट और मीडिया वाली ZIP चुनें।","此文件引用了未包含的图片/媒体。要查看它们，请选择包含聊天和媒体的 ZIP。","Файл ссылается на отсутствующие изображения/медиа. Чтобы увидеть их, выберите ZIP с чатом и медиа.","Bu dosya yanında olmayan görsel/medyalara işaret ediyor. Görmek için sohbet ve medyayı içeren ZIP'i seçin."],
+missingCount:["تعذّر العثور على {n} من الصور أو ملفات الوسائط، وقد لا تظهر.","{n} image/media files were not found and may not appear.","{n} تصاویر/میڈیا فائلیں نہیں ملیں، شاید نظر نہ آئیں۔","{n} فایل تصویر/رسانه پیدا نشد و ممکن است نمایش داده نشود.","{n} images/médias introuvables, ils peuvent ne pas s'afficher.","{n} imagens/mídias não encontradas e podem não aparecer.","No se encontraron {n} imágenes/medios y pueden no aparecer.","{n} Bilder/Medien nicht gefunden, sie erscheinen evtl. nicht.","{n} छवि/मीडिया फ़ाइलें नहीं मिलीं, शायद न दिखें।","有 {n} 个图片/媒体文件未找到，可能不会显示。","Не найдено изображений/медиа: {n}, они могут не отображаться.","{n} görsel/medya bulunamadı, görünmeyebilir."],
+blocked:["كما حُظر {n} من العناصر التي كانت ستُحمّل من الإنترنت، حفاظًا على خصوصية ملفك.","I also blocked {n} items that would load from the internet, to keep your file private.","میں نے انٹرنیٹ سے لوڈ ہونے والی {n} چیزیں بھی روک دیں تاکہ فائل نجی رہے۔","همچنین {n} مورد را که از اینترنت بارگذاری می‌شد مسدود کردم تا فایل خصوصی بماند.","J'ai aussi bloqué {n} éléments qui se chargeraient depuis Internet, pour garder votre fichier privé.","Também bloqueei {n} itens que carregariam da internet, para manter seu arquivo privado.","También bloqueé {n} elementos que se cargarían de internet, para mantener tu archivo privado.","Ich habe auch {n} Elemente blockiert, die aus dem Internet laden würden, damit die Datei privat bleibt.","मैंने इंटरनेट से लोड होने वाली {n} चीज़ें भी रोकीं ताकि फ़ाइल निजी रहे।","我还阻止了 {n} 个会从互联网加载的内容，以保护文件隐私。","Я также заблокировал {n} элементов из интернета, чтобы файл остался приватным.","Dosyanız gizli kalsın diye internetten yüklenecek {n} öğeyi de engelledim."],
+folderEmpty:["المجلد فارغ.","The folder is empty.","فولڈر خالی ہے۔","پوشه خالی است.","Le dossier est vide.","A pasta está vazia.","La carpeta está vacía.","Der Ordner ist leer.","फ़ोल्डर खाली है।","文件夹为空。","Папка пуста.","Klasör boş."],
 folder:["مجلد","Folder","فولڈر","پوشه","Dossier","Pasta","Carpeta","Ordner","फ़ोल्डर","文件夹","Папка","Klasör"],
-openingChat:["بيفتح المحادثة…","Opening the chat…","چیٹ کھل رہی ہے…","در حال باز کردن گفتگو…","Ouverture de la conversation…","Abrindo a conversa…","Abriendo el chat…","Chat wird geöffnet…","चैट खुल रही है…","正在打开聊天…","Открываю чат…","Sohbet açılıyor…"],
-chatFail:["مقدرتش أقرأ ملف المحادثة.","I couldn't read the chat file.","چیٹ فائل نہیں پڑھ سکا۔","نتوانستم فایل گفتگو را بخوانم.","Impossible de lire le fichier de conversation.","Não consegui ler o arquivo da conversa.","No pude leer el archivo del chat.","Chatdatei konnte nicht gelesen werden.","चैट फ़ाइल नहीं पढ़ सका।","无法读取聊天文件。","Не удалось прочитать файл чата.","Sohbet dosyası okunamadı."],
-noIndex:["مفيش ملف index.html في المجلد ده. اختار ملف تفتحه:","No index.html in this folder. Pick a file to open:","اس فولڈر میں index.html نہیں ہے۔ کھولنے کے لیے فائل چنیں:","در این پوشه index.html نیست. فایلی برای باز کردن انتخاب کنید:","Aucun index.html dans ce dossier. Choisissez un fichier :","Não há index.html nesta pasta. Escolha um arquivo:","No hay index.html en esta carpeta. Elige un archivo:","Kein index.html in diesem Ordner. Datei wählen:","इस फ़ोल्डर में index.html नहीं है। खोलने के लिए फ़ाइल चुनें:","此文件夹中没有 index.html。请选择要打开的文件：","В этой папке нет index.html. Выберите файл:","Bu klasörde index.html yok. Açılacak dosyayı seçin:"],
-docEmpty:["المستند فاضي.","The document is empty.","دستاویز خالی ہے۔","سند خالی است.","Le document est vide.","O documento está vazio.","El documento está vacío.","Das Dokument ist leer.","दस्तावेज़ खाली है।","文档为空。","Документ пуст.","Belge boş."],
+openingChat:["جارٍ فتح المحادثة…","Opening the chat…","چیٹ کھل رہی ہے…","در حال باز کردن گفتگو…","Ouverture de la conversation…","Abrindo a conversa…","Abriendo el chat…","Chat wird geöffnet…","चैट खुल रही है…","正在打开聊天…","Открываю чат…","Sohbet açılıyor…"],
+chatFail:["تعذّر قراءة ملف المحادثة.","I couldn't read the chat file.","چیٹ فائل نہیں پڑھ سکا۔","نتوانستم فایل گفتگو را بخوانم.","Impossible de lire le fichier de conversation.","Não consegui ler o arquivo da conversa.","No pude leer el archivo del chat.","Chatdatei konnte nicht gelesen werden.","चैट फ़ाइल नहीं पढ़ सका।","无法读取聊天文件。","Не удалось прочитать файл чата.","Sohbet dosyası okunamadı."],
+noIndex:["لا يوجد ملف index.html في هذا المجلد. اختر ملفًا لفتحه:","No index.html in this folder. Pick a file to open:","اس فولڈر میں index.html نہیں ہے۔ کھولنے کے لیے فائل چنیں:","در این پوشه index.html نیست. فایلی برای باز کردن انتخاب کنید:","Aucun index.html dans ce dossier. Choisissez un fichier :","Não há index.html nesta pasta. Escolha um arquivo:","No hay index.html en esta carpeta. Elige un archivo:","Kein index.html in diesem Ordner. Datei wählen:","इस फ़ोल्डर में index.html नहीं है। खोलने के लिए फ़ाइल चुनें:","此文件夹中没有 index.html。请选择要打开的文件：","В этой папке нет index.html. Выберите файл:","Bu klasörde index.html yok. Açılacak dosyayı seçin:"],
+docEmpty:["المستند فارغ.","The document is empty.","دستاویز خالی ہے۔","سند خالی است.","Le document est vide.","O documento está vazio.","El documento está vacío.","Das Dokument ist leer.","दस्तावेज़ खाली है।","文档为空。","Документ пуст.","Belge boş."],
 sheet:["ورقة","Sheet","شیٹ","برگه","Feuille","Planilha","Hoja","Blatt","शीट","工作表","Лист","Sayfa"],
 yes:["نعم","Yes","ہاں","بله","Oui","Sim","Sí","Ja","हाँ","是","Да","Evet"],
 no:["لا","No","نہیں","نه","Non","Não","No","Nein","नहीं","否","Нет","Hayır"],
 slide:["شريحة {n}","Slide {n}","سلائیڈ {n}","اسلاید {n}","Diapositive {n}","Slide {n}","Diapositiva {n}","Folie {n}","स्लाइड {n}","幻灯片 {n}","Слайд {n}","Slayt {n}"],
 messages:["{n} رسالة","{n} messages","{n} پیغامات","{n} پیام","{n} messages","{n} mensagens","{n} mensajes","{n} Nachrichten","{n} संदेश","{n} 条消息","Сообщений: {n}","{n} mesaj"],
 media:["{n} وسائط","{n} media","{n} میڈیا","{n} رسانه","{n} médias","{n} mídias","{n} medios","{n} Medien","{n} मीडिया","{n} 个媒体","Медиа: {n}","{n} medya"],
-mediaMissing:["📎 وسائط مش موجودة في الملف","📎 Media not in the file","📎 میڈیا فائل میں نہیں ہے","📎 رسانه در فایل نیست","📎 Média absent du fichier","📎 Mídia ausente no arquivo","📎 Medio ausente en el archivo","📎 Medien nicht in der Datei","📎 मीडिया फ़ाइल में नहीं है","📎 文件中没有此媒体","📎 Медиа нет в файле","📎 Medya dosyada yok"],
-mediaNotInZip:["الملف ده مش موجود جوه المضغوط","This file is not inside the ZIP","یہ فائل ZIP کے اندر نہیں ہے","این فایل داخل ZIP نیست","Ce fichier n'est pas dans le ZIP","Este arquivo não está no ZIP","Este archivo no está en el ZIP","Diese Datei ist nicht in der ZIP","यह फ़ाइल ZIP के अंदर नहीं है","此文件不在 ZIP 中","Этого файла нет в ZIP","Bu dosya ZIP içinde yok"],
-mediaExtractFail:["مقدرتش أفك الملف ده","I couldn't extract this file","یہ فائل نہیں نکال سکا","نتوانستم این فایل را استخراج کنم","Impossible d'extraire ce fichier","Não consegui extrair este arquivo","No pude extraer este archivo","Datei konnte nicht entpackt werden","यह फ़ाइल नहीं निकाल सका","无法解压此文件","Не удалось извлечь файл","Bu dosya çıkarılamadı"],
+mediaMissing:["📎 الوسائط غير موجودة في الملف","📎 Media not in the file","📎 میڈیا فائل میں نہیں ہے","📎 رسانه در فایل نیست","📎 Média absent du fichier","📎 Mídia ausente no arquivo","📎 Medio ausente en el archivo","📎 Medien nicht in der Datei","📎 मीडिया फ़ाइल में नहीं है","📎 文件中没有此媒体","📎 Медиа нет в файле","📎 Medya dosyada yok"],
+mediaNotInZip:["هذا الملف غير موجود داخل ملف ZIP","This file is not inside the ZIP","یہ فائل ZIP کے اندر نہیں ہے","این فایل داخل ZIP نیست","Ce fichier n'est pas dans le ZIP","Este arquivo não está no ZIP","Este archivo no está en el ZIP","Diese Datei ist nicht in der ZIP","यह फ़ाइल ZIP के अंदर नहीं है","此文件不在 ZIP 中","Этого файла нет в ZIP","Bu dosya ZIP içinde yok"],
+mediaExtractFail:["تعذّر استخراج هذا الملف","I couldn't extract this file","یہ فائل نہیں نکال سکا","نتوانستم این فایل را استخراج کنم","Impossible d'extraire ce fichier","Não consegui extrair este arquivo","No pude extraer este archivo","Datei konnte nicht entpackt werden","यह फ़ाइल नहीं निकाल सका","无法解压此文件","Не удалось извлечь файл","Bu dosya çıkarılamadı"],
 chat:["المحادثة","Chat","چیٹ","گفتگو","Conversation","Conversa","Chat","Chat","चैट","聊天","Чат","Sohbet"],
-unpackChat:["بيفك المحادثة ووسائطها…","Unpacking the chat and its media…","چیٹ اور میڈیا کھل رہے ہیں…","در حال باز کردن گفتگو و رسانه‌ها…","Décompression de la conversation et de ses médias…","Descompactando a conversa e sua mídia…","Descomprimiendo el chat y sus medios…","Chat und Medien werden entpackt…","चैट और मीडिया खुल रहे हैं…","正在解压聊天和媒体…","Распаковываю чат и медиа…","Sohbet ve medya çıkarılıyor…"],
-unpackZip:["بيفك الملف المضغوط…","Unpacking the ZIP…","ZIP کھل رہی ہے…","در حال باز کردن ZIP…","Décompression du ZIP…","Descompactando o ZIP…","Descomprimiendo el ZIP…","ZIP wird entpackt…","ZIP खुल रही है…","正在解压 ZIP…","Распаковываю ZIP…","ZIP çıkarılıyor…"],
-zipContains:["الملف المضغوط فيه {n} ملف. دوس على أي ملف عشان تفتحه:","The ZIP contains {n} files. Tap any file to open it:","ZIP میں {n} فائلیں ہیں۔ کھولنے کے لیے کسی فائل پر ٹیپ کریں:","ZIP شامل {n} فایل است. برای باز کردن روی هر فایل ضربه بزنید:","Le ZIP contient {n} fichiers. Touchez un fichier pour l'ouvrir :","O ZIP contém {n} arquivos. Toque em um para abrir:","El ZIP contiene {n} archivos. Toca uno para abrirlo:","Die ZIP enthält {n} Dateien. Tippe auf eine Datei:","ZIP में {n} फ़ाइलें हैं। खोलने के लिए किसी फ़ाइल पर टैप करें:","ZIP 中有 {n} 个文件。点按任意文件打开：","В ZIP файлов: {n}. Нажмите на файл, чтобы открыть:","ZIP {n} dosya içeriyor. Açmak için bir dosyaya dokunun:"],
-unpacking:["بيفك {name}…","Unpacking {name}…","{name} کھل رہی ہے…","در حال باز کردن {name}…","Décompression de {name}…","Descompactando {name}…","Descomprimiendo {name}…","{name} wird entpackt…","{name} खुल रही है…","正在解压 {name}…","Распаковываю {name}…","{name} çıkarılıyor…"],
-unpackFail:["مقدرتش أفك الملف ده من جوه المضغوط.","I couldn't extract this file from the ZIP.","یہ فائل ZIP سے نہیں نکال سکا۔","نتوانستم این فایل را از ZIP استخراج کنم.","Impossible d'extraire ce fichier du ZIP.","Não consegui extrair este arquivo do ZIP.","No pude extraer este archivo del ZIP.","Datei konnte nicht aus der ZIP entpackt werden.","यह फ़ाइल ZIP से नहीं निकाल सका।","无法从 ZIP 中解压此文件。","Не удалось извлечь файл из ZIP.","Bu dosya ZIP'ten çıkarılamadı."],
-unsupported:["الصيغة دي (.{ext}) مش بعرف أقراها جوه التطبيق.","I can't read this format (.{ext}) inside the app.","میں یہ فارمیٹ (.{ext}) ایپ کے اندر نہیں پڑھ سکتا۔","این قالب (.{ext}) را داخل برنامه نمی‌توانم بخوانم.","Je ne peux pas lire ce format (.{ext}) dans l'app.","Não consigo ler este formato (.{ext}) no app.","No puedo leer este formato (.{ext}) en la app.","Dieses Format (.{ext}) kann ich in der App nicht lesen.","मैं यह प्रारूप (.{ext}) ऐप में नहीं पढ़ सकता।","我无法在应用内读取此格式 (.{ext})。","Я не могу прочитать этот формат (.{ext}) в приложении.","Bu biçimi (.{ext}) uygulama içinde okuyamıyorum."],
+unpackChat:["جارٍ فك المحادثة ووسائطها…","Unpacking the chat and its media…","چیٹ اور میڈیا کھل رہے ہیں…","در حال باز کردن گفتگو و رسانه‌ها…","Décompression de la conversation et de ses médias…","Descompactando a conversa e sua mídia…","Descomprimiendo el chat y sus medios…","Chat und Medien werden entpackt…","चैट और मीडिया खुल रहे हैं…","正在解压聊天和媒体…","Распаковываю чат и медиа…","Sohbet ve medya çıkarılıyor…"],
+unpackZip:["جارٍ فك الملف المضغوط…","Unpacking the ZIP…","ZIP کھل رہی ہے…","در حال باز کردن ZIP…","Décompression du ZIP…","Descompactando o ZIP…","Descomprimiendo el ZIP…","ZIP wird entpackt…","ZIP खुल रही है…","正在解压 ZIP…","Распаковываю ZIP…","ZIP çıkarılıyor…"],
+zipContains:["يحتوي الملف المضغوط على {n} ملفًا. اضغط على أي ملف لفتحه:","The ZIP contains {n} files. Tap any file to open it:","ZIP میں {n} فائلیں ہیں۔ کھولنے کے لیے کسی فائل پر ٹیپ کریں:","ZIP شامل {n} فایل است. برای باز کردن روی هر فایل ضربه بزنید:","Le ZIP contient {n} fichiers. Touchez un fichier pour l'ouvrir :","O ZIP contém {n} arquivos. Toque em um para abrir:","El ZIP contiene {n} archivos. Toca uno para abrirlo:","Die ZIP enthält {n} Dateien. Tippe auf eine Datei:","ZIP में {n} फ़ाइलें हैं। खोलने के लिए किसी फ़ाइल पर टैप करें:","ZIP 中有 {n} 个文件。点按任意文件打开：","В ZIP файлов: {n}. Нажмите на файл, чтобы открыть:","ZIP {n} dosya içeriyor. Açmak için bir dosyaya dokunun:"],
+unpacking:["جارٍ فك {name}…","Unpacking {name}…","{name} کھل رہی ہے…","در حال باز کردن {name}…","Décompression de {name}…","Descompactando {name}…","Descomprimiendo {name}…","{name} wird entpackt…","{name} खुल रही है…","正在解压 {name}…","Распаковываю {name}…","{name} çıkarılıyor…"],
+unpackFail:["تعذّر استخراج هذا الملف من الملف المضغوط.","I couldn't extract this file from the ZIP.","یہ فائل ZIP سے نہیں نکال سکا۔","نتوانستم این فایل را از ZIP استخراج کنم.","Impossible d'extraire ce fichier du ZIP.","Não consegui extrair este arquivo do ZIP.","No pude extraer este archivo del ZIP.","Datei konnte nicht aus der ZIP entpackt werden.","यह फ़ाइल ZIP से नहीं निकाल सका।","无法从 ZIP 中解压此文件。","Не удалось извлечь файл из ZIP.","Bu dosya ZIP'ten çıkarılamadı."],
+unsupported:["لا يمكن قراءة هذه الصيغة (.{ext}) داخل التطبيق.","I can't read this format (.{ext}) inside the app.","میں یہ فارمیٹ (.{ext}) ایپ کے اندر نہیں پڑھ سکتا۔","این قالب (.{ext}) را داخل برنامه نمی‌توانم بخوانم.","Je ne peux pas lire ce format (.{ext}) dans l'app.","Não consigo ler este formato (.{ext}) no app.","No puedo leer este formato (.{ext}) en la app.","Dieses Format (.{ext}) kann ich in der App nicht lesen.","मैं यह प्रारूप (.{ext}) ऐप में नहीं पढ़ सकता।","我无法在应用内读取此格式 (.{ext})。","Я не могу прочитать этот формат (.{ext}) в приложении.","Bu biçimi (.{ext}) uygulama içinde okuyamıyorum."],
 fileSize:["حجم الملف: {size}","File size: {size}","فائل کا سائز: {size}","حجم فایل: {size}","Taille du fichier : {size}","Tamanho do arquivo: {size}","Tamaño del archivo: {size}","Dateigröße: {size}","फ़ाइल आकार: {size}","文件大小：{size}","Размер файла: {size}","Dosya boyutu: {size}"],
-downloadHint:["ممكن تحمّله وتفتحه بالتطبيق المخصص ليه على موبايلك.","You can download it and open it with its dedicated app on your phone.","آپ اسے ڈاؤن لوڈ کر کے فون کی مخصوص ایپ سے کھول سکتے ہیں۔","می‌توانید آن را دانلود کنید و با برنامهٔ مخصوصش در گوشی باز کنید.","Vous pouvez le télécharger et l'ouvrir avec son app dédiée.","Você pode baixá-lo e abri-lo no app próprio no celular.","Puedes descargarlo y abrirlo con su app en el teléfono.","Du kannst sie herunterladen und mit der passenden App öffnen.","आप इसे डाउनलोड करके फ़ोन के संबंधित ऐप से खोल सकते हैं।","您可以下载它并用手机上的专用应用打开。","Можно скачать и открыть в специальном приложении на телефоне.","İndirip telefonunuzdaki ilgili uygulamayla açabilirsiniz."],
+downloadHint:["يمكنك تحميله وفتحه بالتطبيق المخصص له على هاتفك.","You can download it and open it with its dedicated app on your phone.","آپ اسے ڈاؤن لوڈ کر کے فون کی مخصوص ایپ سے کھول سکتے ہیں۔","می‌توانید آن را دانلود کنید و با برنامهٔ مخصوصش در گوشی باز کنید.","Vous pouvez le télécharger et l'ouvrir avec son app dédiée.","Você pode baixá-lo e abri-lo no app próprio no celular.","Puedes descargarlo y abrirlo con su app en el teléfono.","Du kannst sie herunterladen und mit der passenden App öffnen.","आप इसे डाउनलोड करके फ़ोन के संबंधित ऐप से खोल सकते हैं।","您可以下载它并用手机上的专用应用打开。","Можно скачать и открыть в специальном приложении на телефоне.","İndirip telefonunuzdaki ilgili uygulamayla açabilirsiniz."],
 downloadFile:["⬇ تحميل الملف","⬇ Download file","⬇ فائل ڈاؤن لوڈ کریں","⬇ دانلود فایل","⬇ Télécharger le fichier","⬇ Baixar arquivo","⬇ Descargar archivo","⬇ Datei herunterladen","⬇ फ़ाइल डाउनलोड करें","⬇ 下载文件","⬇ Скачать файл","⬇ Dosyayı indir"],
-opening:["بيفتح {name}…","Opening {name}…","{name} کھل رہی ہے…","در حال باز کردن {name}…","Ouverture de {name}…","Abrindo {name}…","Abriendo {name}…","{name} wird geöffnet…","{name} खुल रही है…","正在打开 {name}…","Открываю {name}…","{name} açılıyor…"],
-openFail:["حصلت مشكلة وأنا بفتح الملف.","Something went wrong opening the file.","فائل کھولتے ہوئے مسئلہ ہوا۔","هنگام باز کردن فایل مشکلی پیش آمد.","Un problème est survenu à l'ouverture du fichier.","Algo deu errado ao abrir o arquivo.","Algo salió mal al abrir el archivo.","Beim Öffnen der Datei ist ein Problem aufgetreten.","फ़ाइल खोलते समय समस्या हुई।","打开文件时出错。","При открытии файла возникла проблема.","Dosya açılırken sorun oluştu."],
-readFail:["مقدرتش أقرأ الملف ده، ممكن يكون تالف أو بصيغة مختلفة عن امتداده.","I couldn't read this file; it may be damaged or different from its extension.","یہ فائل نہیں پڑھ سکا؛ خراب ہو سکتی ہے یا توسیع سے مختلف ہو سکتی ہے۔","نتوانستم این فایل را بخوانم؛ شاید خراب است یا با پسوندش فرق دارد.","Impossible de lire ce fichier ; il est peut-être endommagé ou différent de son extension.","Não consegui ler este arquivo; pode estar danificado ou diferente da extensão.","No pude leer este archivo; puede estar dañado o ser distinto de su extensión.","Datei konnte nicht gelesen werden; sie ist evtl. beschädigt oder anders als ihre Endung.","यह फ़ाइल नहीं पढ़ सका; खराब हो सकती है या विस्तार से अलग हो सकती है।","无法读取此文件；它可能已损坏或与扩展名不符。","Не удалось прочитать файл; он может быть повреждён или не соответствовать расширению.","Bu dosya okunamadı; bozuk olabilir veya uzantısından farklı olabilir."],
+opening:["جارٍ فتح {name}…","Opening {name}…","{name} کھل رہی ہے…","در حال باز کردن {name}…","Ouverture de {name}…","Abrindo {name}…","Abriendo {name}…","{name} wird geöffnet…","{name} खुल रही है…","正在打开 {name}…","Открываю {name}…","{name} açılıyor…"],
+openFail:["حدثت مشكلة أثناء فتح الملف.","Something went wrong opening the file.","فائل کھولتے ہوئے مسئلہ ہوا۔","هنگام باز کردن فایل مشکلی پیش آمد.","Un problème est survenu à l'ouverture du fichier.","Algo deu errado ao abrir o arquivo.","Algo salió mal al abrir el archivo.","Beim Öffnen der Datei ist ein Problem aufgetreten.","फ़ाइल खोलते समय समस्या हुई।","打开文件时出错。","При открытии файла возникла проблема.","Dosya açılırken sorun oluştu."],
+readFail:["تعذّر قراءة هذا الملف؛ فقد يكون تالفًا أو مختلفًا عن امتداده.","I couldn't read this file; it may be damaged or different from its extension.","یہ فائل نہیں پڑھ سکا؛ خراب ہو سکتی ہے یا توسیع سے مختلف ہو سکتی ہے۔","نتوانستم این فایل را بخوانم؛ شاید خراب است یا با پسوندش فرق دارد.","Impossible de lire ce fichier ; il est peut-être endommagé ou différent de son extension.","Não consegui ler este arquivo; pode estar danificado ou diferente da extensão.","No pude leer este archivo; puede estar dañado o ser distinto de su extensión.","Datei konnte nicht gelesen werden; sie ist evtl. beschädigt oder anders als ihre Endung.","यह फ़ाइल नहीं पढ़ सका; खराब हो सकती है या विस्तार से अलग हो सकती है।","无法读取此文件；它可能已损坏或与扩展名不符。","Не удалось прочитать файл; он может быть повреждён или не соответствовать расширению.","Bu dosya okunamadı; bozuk olabilir veya uzantısından farklı olabilir."],
 resultOf:["نتيجة {i} من {n}","Result {i} of {n}","نتیجہ {i} از {n}","نتیجهٔ {i} از {n}","Résultat {i} sur {n}","Resultado {i} de {n}","Resultado {i} de {n}","Ergebnis {i} von {n}","परिणाम {i} / {n}","第 {i} 个结果，共 {n} 个","Результат {i} из {n}","Sonuç {i} / {n}"],
-typeWord:["اكتب كلمة تدور عليها الأول.","Type a word to search for first.","پہلے تلاش کے لیے لفظ لکھیں۔","اول کلمه‌ای برای جستجو بنویسید.","Écrivez d'abord un mot à rechercher.","Digite primeiro uma palavra para buscar.","Escribe primero una palabra para buscar.","Gib zuerst ein Suchwort ein.","पहले खोजने के लिए शब्द लिखें।","请先输入要搜索的词。","Сначала введите слово для поиска.","Önce aranacak kelimeyi yazın."],
-searchUnavailable:["البحث بالنص مش متاح في النوع ده من الملفات.","Text search isn't available for this file type.","اس قسم کی فائل میں متن تلاش دستیاب نہیں ہے۔","جستجوی متن برای این نوع فایل در دسترس نیست.","La recherche de texte n'est pas disponible pour ce type de fichier.","A busca de texto não está disponível para este tipo de arquivo.","La búsqueda de texto no está disponible para este tipo de archivo.","Textsuche ist für diesen Dateityp nicht verfügbar.","इस फ़ाइल प्रकार में पाठ खोज उपलब्ध नहीं है।","此文件类型不支持文本搜索。","Поиск по тексту недоступен для этого типа файлов.","Bu dosya türünde metin arama yok."],
-notFound:["مش لاقي «{q}» في الملف.","Couldn't find “{q}” in the file.","فائل میں «{q}» نہیں ملا۔","«{q}» در فایل پیدا نشد.","« {q} » introuvable dans le fichier.","Não encontrei “{q}” no arquivo.","No encontré «{q}» en el archivo.","„{q}“ wurde in der Datei nicht gefunden.","फ़ाइल में «{q}» नहीं मिला।","在文件中找不到“{q}”。","«{q}» не найдено в файле.","Dosyada «{q}» bulunamadı."],
-cleared:["اتمسح المحفوظ. المرة الجاية هتختار ملف من الأول.","Saved file cleared. Next time you'll pick a file from scratch.","محفوظ مٹ گیا۔ اگلی بار فائل شروع سے چنیں گے۔","ذخیره پاک شد. دفعهٔ بعد فایل را از اول انتخاب می‌کنید.","Enregistrement effacé. La prochaine fois, vous choisirez un fichier.","Salvo apagado. Da próxima vez você escolherá um arquivo.","Guardado borrado. La próxima vez elegirás un archivo.","Gespeichertes gelöscht. Nächstes Mal wählst du eine Datei neu.","सहेजा मिट गया। अगली बार फ़ाइल शुरू से चुनेंगे।","已清除保存。下次您将重新选择文件。","Сохранённое очищено. В следующий раз выберете файл заново.","Kaydedilen silindi. Sonraki sefer dosyayı baştan seçeceksiniz."],
-clearFail:["مقدرتش أمسح المحفوظ.","I couldn't clear the saved file.","محفوظ نہیں مٹا سکا۔","نتوانستم ذخیره را پاک کنم.","Impossible d'effacer l'enregistrement.","Não consegui apagar o salvo.","No pude borrar lo guardado.","Gespeichertes konnte nicht gelöscht werden.","सहेजा नहीं मिटा सका।","无法清除已保存文件。","Не удалось очистить сохранённое.","Kaydedilen silinemedi."],
-chosenFail:["مقدرتش أفتح الملف اللي اخترته.","I couldn't open the file you picked.","منتخب فائل نہیں کھول سکا۔","نتوانستم فایل انتخابی را باز کنم.","Impossible d'ouvrir le fichier choisi.","Não consegui abrir o arquivo escolhido.","No pude abrir el archivo elegido.","Die gewählte Datei konnte nicht geöffnet werden.","चुनी हुई फ़ाइल नहीं खोल सका।","无法打开您选择的文件。","Не удалось открыть выбранный файл.","Seçtiğiniz dosya açılamadı."],
-installHint:["للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، وبعدين دوس «تثبيت». الملف ده لوحده بيشتغل من غير نت.","To install as an app: open ABM from its internet link, then tap Install. This file alone works offline.","ایپ کے طور پر انسٹال کرنے کے لیے ABM انٹرنیٹ لنک سے کھولیں، پھر انسٹال دبائیں۔ یہ فائل اکیلے آف لائن چلتی ہے۔","برای نصب به‌عنوان برنامه: ABM را از پیوند اینترنتی باز کنید و نصب را بزنید. این فایل به‌تنهایی آفلاین کار می‌کند.","Pour installer l'app : ouvrez ABM depuis son lien internet, puis touchez Installer. Ce fichier seul fonctionne hors ligne.","Para instalar como app: abra o ABM pelo link da internet e toque em Instalar. Este arquivo sozinho funciona offline.","Para instalar como app: abre ABM desde su enlace de internet y toca Instalar. Este archivo solo funciona sin conexión.","Zum Installieren: ABM über den Internetlink öffnen und Installieren tippen. Diese Datei allein funktioniert offline.","ऐप के रूप में इंस्टॉल करने के लिए ABM इंटरनेट लिंक से खोलें, फिर इंस्टॉल दबाएँ। यह फ़ाइल अकेले ऑफ़लाइन चलती है।","要安装为应用：从互联网链接打开 ABM，然后点按安装。此文件本身可离线工作。","Чтобы установить приложение: откройте ABM по интернет-ссылке и нажмите «Установить». Этот файл сам работает офлайн.","Uygulama olarak kurmak için ABM'yi internet bağlantısından açıp Kur'a dokunun. Bu dosya tek başına çevrimdışı çalışır."]
+typeWord:["اكتب أولًا كلمة للبحث عنها.","Type a word to search for first.","پہلے تلاش کے لیے لفظ لکھیں۔","اول کلمه‌ای برای جستجو بنویسید.","Écrivez d'abord un mot à rechercher.","Digite primeiro uma palavra para buscar.","Escribe primero una palabra para buscar.","Gib zuerst ein Suchwort ein.","पहले खोजने के लिए शब्द लिखें।","请先输入要搜索的词。","Сначала введите слово для поиска.","Önce aranacak kelimeyi yazın."],
+searchUnavailable:["البحث في النص غير متاح لهذا النوع من الملفات.","Text search isn't available for this file type.","اس قسم کی فائل میں متن تلاش دستیاب نہیں ہے۔","جستجوی متن برای این نوع فایل در دسترس نیست.","La recherche de texte n'est pas disponible pour ce type de fichier.","A busca de texto não está disponível para este tipo de arquivo.","La búsqueda de texto no está disponible para este tipo de archivo.","Textsuche ist für diesen Dateityp nicht verfügbar.","इस फ़ाइल प्रकार में पाठ खोज उपलब्ध नहीं है।","此文件类型不支持文本搜索。","Поиск по тексту недоступен для этого типа файлов.","Bu dosya türünde metin arama yok."],
+notFound:["لم يتم العثور على «{q}» في الملف.","Couldn't find “{q}” in the file.","فائل میں «{q}» نہیں ملا۔","«{q}» در فایل پیدا نشد.","« {q} » introuvable dans le fichier.","Não encontrei “{q}” no arquivo.","No encontré «{q}» en el archivo.","„{q}“ wurde in der Datei nicht gefunden.","फ़ाइल में «{q}» नहीं मिला।","在文件中找不到“{q}”。","«{q}» не найдено в файле.","Dosyada «{q}» bulunamadı."],
+cleared:["حُذف المحفوظ. في المرة التالية ستختار ملفًا من البداية.","Saved file cleared. Next time you'll pick a file from scratch.","محفوظ مٹ گیا۔ اگلی بار فائل شروع سے چنیں گے۔","ذخیره پاک شد. دفعهٔ بعد فایل را از اول انتخاب می‌کنید.","Enregistrement effacé. La prochaine fois, vous choisirez un fichier.","Salvo apagado. Da próxima vez você escolherá um arquivo.","Guardado borrado. La próxima vez elegirás un archivo.","Gespeichertes gelöscht. Nächstes Mal wählst du eine Datei neu.","सहेजा मिट गया। अगली बार फ़ाइल शुरू से चुनेंगे।","已清除保存。下次您将重新选择文件。","Сохранённое очищено. В следующий раз выберете файл заново.","Kaydedilen silindi. Sonraki sefer dosyayı baştan seçeceksiniz."],
+clearFail:["تعذّر حذف المحفوظ.","I couldn't clear the saved file.","محفوظ نہیں مٹا سکا۔","نتوانستم ذخیره را پاک کنم.","Impossible d'effacer l'enregistrement.","Não consegui apagar o salvo.","No pude borrar lo guardado.","Gespeichertes konnte nicht gelöscht werden.","सहेजा नहीं मिटा सका।","无法清除已保存文件。","Не удалось очистить сохранённое.","Kaydedilen silinemedi."],
+chosenFail:["تعذّر فتح الملف الذي اخترته.","I couldn't open the file you picked.","منتخب فائل نہیں کھول سکا۔","نتوانستم فایل انتخابی را باز کنم.","Impossible d'ouvrir le fichier choisi.","Não consegui abrir o arquivo escolhido.","No pude abrir el archivo elegido.","Die gewählte Datei konnte nicht geöffnet werden.","चुनी हुई फ़ाइल नहीं खोल सका।","无法打开您选择的文件。","Не удалось открыть выбранный файл.","Seçtiğiniz dosya açılamadı."],
+installHint:["للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، ثم اضغط «تثبيت». يعمل هذا الملف وحده دون اتصال بالإنترنت.","To install as an app: open ABM from its internet link, then tap Install. This file alone works offline.","ایپ کے طور پر انسٹال کرنے کے لیے ABM انٹرنیٹ لنک سے کھولیں، پھر انسٹال دبائیں۔ یہ فائل اکیلے آف لائن چلتی ہے۔","برای نصب به‌عنوان برنامه: ABM را از پیوند اینترنتی باز کنید و نصب را بزنید. این فایل به‌تنهایی آفلاین کار می‌کند.","Pour installer l'app : ouvrez ABM depuis son lien internet, puis touchez Installer. Ce fichier seul fonctionne hors ligne.","Para instalar como app: abra o ABM pelo link da internet e toque em Instalar. Este arquivo sozinho funciona offline.","Para instalar como app: abre ABM desde su enlace de internet y toca Instalar. Este archivo solo funciona sin conexión.","Zum Installieren: ABM über den Internetlink öffnen und Installieren tippen. Diese Datei allein funktioniert offline.","ऐप के रूप में इंस्टॉल करने के लिए ABM इंटरनेट लिंक से खोलें, फिर इंस्टॉल दबाएँ। यह फ़ाइल अकेले ऑफ़लाइन चलती है।","要安装为应用：从互联网链接打开 ABM，然后点按安装。此文件本身可离线工作。","Чтобы установить приложение: откройте ABM по интернет-ссылке и нажмите «Установить». Этот файл сам работает офлайн.","Uygulama olarak kurmak için ABM'yi internet bağlantısından açıp Kur'a dokunun. Bu dosya tek başına çevrimdışı çalışır."]
 };
 var curLang="ar";
 try{ curLang=localStorage.getItem("abm-lang")||(navigator.language||"ar").slice(0,2); }catch(e){}
@@ -401,6 +508,8 @@ function applyLanguage(lang,reopen){
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){ el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria"))); });
   var sel=$("langSelect"); if(sel) sel.value=lang;
   var ih=$("installHint"); if(ih && !ih.classList.contains("hidden")) ih.textContent=t("installHint");
+  var rh=$("rateHint"); if(rh && !rh.classList.contains("hidden")) rh.textContent=t("rateSoon");
+  if(typeof renderRecent==="function") renderRecent();
   var sp=$("splash"); if(sp) sp.setAttribute("aria-label","ABM "+t("appTag"));
   if(reopen && currentFile && current && !viewerWrap.classList.contains("hidden")){
     savedScroll=currentScroll();
@@ -474,6 +583,105 @@ function saveLast(data){
     setStatus(t("saveFail"));
   });
 }
+/* ================= آخر الملفات ================= */
+/* لما ABM يتنشر على Google Play، حط معرّف الحزمة هنا (مثال: com.example.abm)
+   وزر «قيّم التطبيق» هيفتح صفحة التقييم على طول. */
+var ABM_PLAY_PACKAGE = "";
+var RECENT_MAX = 6, RECENT_BUDGET = 200 * 1024 * 1024;
+var recentFiles = [];
+function recentIdOf(name, size, lastModified){
+  return String(name || "") + "|" + (size || 0) + "|" + (lastModified || 0);
+}
+function recentItem(file, openedAt){
+  return { id: recentIdOf(file.name, file.size, file.lastModified),
+           name: file.name, size: file.size || 0, type: file.type || "",
+           lastModified: file.lastModified || 0, openedAt: openedAt || Date.now(), file: file };
+}
+function normalizeRecent(list){
+  if(!Array.isArray(list)) return [];
+  var seen = {}, out = [];
+  list.filter(function(it){ return it && it.file && it.name; })
+      .sort(function(a, b){ return (b.openedAt || 0) - (a.openedAt || 0); })
+      .forEach(function(it){
+        it.id = it.id || recentIdOf(it.name, it.size, it.lastModified);
+        if(seen[it.id]) return;
+        seen[it.id] = 1; out.push(it);
+      });
+  return trimRecent(out);
+}
+function trimRecent(list){
+  var out = list.slice(0, RECENT_MAX);
+  function total(){ return out.reduce(function(n, it){ return n + (it.size || 0); }, 0); }
+  while(out.length > 1 && total() > RECENT_BUDGET) out.pop();
+  return out;
+}
+function persistRecent(list){
+  var attempt = trimRecent(list.slice());
+  function trySave(){
+    return idbSet("recent", attempt).catch(function(err){
+      if(attempt.length > 1){ attempt.pop(); return trySave(); }
+      throw err;
+    });
+  }
+  return trySave().then(function(){
+    recentFiles = attempt;
+    renderRecent();
+  });
+}
+function saveRecent(file){
+  var item = recentItem(file, Date.now());
+  recentFiles = trimRecent([item].concat(recentFiles.filter(function(it){ return it.id !== item.id; })));
+  renderRecent();
+  // ادمج مع المحفوظ عشان ملف اتفتح بسرعة قبل ما القائمة تتحمّل ما يضيعش
+  idbGet("recent").catch(function(){ return null; }).then(function(stored){
+    var merged = normalizeRecent([item].concat(recentFiles, stored || []));
+    return persistRecent(merged);
+  }).catch(function(){ /* آخر ملف لسه محفوظ لوحده حتى لو القائمة ما اتحفظتش */ });
+}
+function renderRecent(){
+  var section = $("recentSection"), list = $("recentList");
+  if(!section || !list) return;
+  list.innerHTML = "";
+  if(!recentFiles || !recentFiles.length){ section.classList.add("hidden"); return; }
+  section.classList.remove("hidden");
+  recentFiles.forEach(function(item){
+    var row = document.createElement("div"); row.className = "recent-item";
+    var open = document.createElement("button");
+    open.type = "button"; open.className = "recent-open";
+    var icon = document.createElement("span"); icon.className = "recent-icon";
+    icon.textContent = (extOf(item.name) || "FILE").slice(0, 5).toUpperCase();
+    var text = document.createElement("span"); text.className = "recent-text";
+    var name = document.createElement("span"); name.className = "recent-name";
+    name.textContent = item.name; name.title = item.name;
+    var meta = document.createElement("span"); meta.className = "recent-meta";
+    var when = "";
+    try{ when = new Date(item.openedAt || Date.now()).toLocaleDateString(curLang); }catch(e){}
+    meta.textContent = fmtSize(item.size) + (when ? " · " + when : "");
+    text.appendChild(name); text.appendChild(meta);
+    open.appendChild(icon); open.appendChild(text);
+    open.addEventListener("click", function(){ savedScroll = 0; openFile(item.file, true); });
+    var remove = document.createElement("button");
+    remove.type = "button"; remove.className = "recent-remove"; remove.textContent = "×";
+    remove.setAttribute("aria-label", t("removeRecent") + ": " + item.name);
+    remove.title = t("removeRecent");
+    remove.addEventListener("click", function(){
+      recentFiles = recentFiles.filter(function(it){ return it.id !== item.id; });
+      renderRecent();
+      persistRecent(recentFiles).catch(function(){});
+      // لو ده آخر ملف بيفتح لوحده، شيله من هناك كمان عشان ما يرجعش
+      idbGet("last").then(function(last){
+        if(last && last.kind === "file" && last.file &&
+           recentIdOf(last.file.name, last.file.size, last.file.lastModified) === item.id){
+          return Promise.all([idbDel("last"), idbDel("meta")]).then(function(){
+            if(!recentFiles.length) $("clearBtn").classList.add("hidden");
+          });
+        }
+      }).catch(function(){});
+    });
+    row.appendChild(open); row.appendChild(remove);
+    list.appendChild(row);
+  });
+}
 var metaTimer = null;
 function saveMeta(){
   clearTimeout(metaTimer);
@@ -525,7 +733,7 @@ function readZipEntries(buf){
   for(var i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 22 - 65536); i--){
     if(view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
   }
-  if(eocd < 0) throw new Error("مش ملف ZIP سليم");
+  if(eocd < 0) throw new Error("invalid-zip");
   var count = view.getUint16(eocd + 10, true);
   var pos = view.getUint32(eocd + 16, true);
   var dec = new TextDecoder("utf-8");
@@ -560,18 +768,18 @@ function readZipEntries(buf){
 function extractEntry(buf, entry){
   var view = new DataView(buf);
   var pos = entry.offset;
-  if(view.getUint32(pos, true) !== 0x04034b50) return Promise.reject(new Error("مدخل تالف"));
+  if(view.getUint32(pos, true) !== 0x04034b50) return Promise.reject(new Error("bad-entry"));
   var nameLen = view.getUint16(pos + 26, true);
   var extraLen = view.getUint16(pos + 28, true);
   var start = pos + 30 + nameLen + extraLen;
   var comp = buf.slice(start, start + entry.compSize);
   if(entry.method === 0) return Promise.resolve(comp);
   if(entry.method === 8){
-    if(typeof DecompressionStream === "undefined") return Promise.reject(new Error("المتصفح مش بيدعم فك الضغط"));
+    if(typeof DecompressionStream === "undefined") return Promise.reject(new Error("no-decompression"));
     var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     return new Response(stream).arrayBuffer();
   }
-  return Promise.reject(new Error("طريقة ضغط غير مدعومة"));
+  return Promise.reject(new Error("unsupported-compression"));
 }
 function zipMap(buf){
   var map = {};
@@ -666,6 +874,7 @@ function showViewer(name, kind){
   viewer.scrollTop = 0;
 }
 function showStart(){
+  renderRecent();
   startEl.classList.remove("hidden");
   toolbar.classList.add("hidden");
   viewerWrap.classList.add("hidden");
@@ -1314,7 +1523,7 @@ function openFile(file, save){
   currentFile=file;
   revokeBlobs();
   var ext = extOf(file.name), type = file.type || "";
-  if(save !== false) saveLast({ kind:"file", file:file, name:file.name });
+  if(save !== false){ saveLast({ kind:"file", file:file, name:file.name }); saveRecent(file); }
   setStatus(t("opening",{name:file.name}));
 
   function done(){ setStatus(""); }
@@ -1479,9 +1688,1904 @@ function doSearch(backwards){
   gotoHit(backwards ? hits.length - 1 : 0);
 }
 
+
+/* ================= تحويل صيغة الملف ================= */
+/* كل التحويل بيتم على الجهاز نفسه: الملف ما بيترفعش لأي مكان.
+   من خانة «من» لخانة «إلى»: ارفع الملف، دوس حوّل، وبعدين حمّل النتيجة. */
+var CONV_INPUTS = ["pdf","docx","xlsx","pptx","epub","html","txt","md","rtf","csv","tsv","json","xml",
+  "jpg","png","webp","gif","bmp","svg","avif","mp3","m4a","ogg","wav","aac","flac","opus",
+  "mp4","webm","mov","m4v","zip"];
+var CONV_DOC_OUT = ["pdf","docx","txt","md","html","rtf","epub","pptx","xlsx","csv","json","zip"];
+var CONV_TABLE_OUT = ["xlsx","csv","tsv","json","xml","html","pdf","docx","txt","md","zip"];
+function convNormExt(ext){
+  ext = String(ext || "").toLowerCase();
+  if(ext === "jpeg") return "jpg";
+  if(ext === "htm" || ext === "xhtml") return "html";
+  if(ext === "markdown") return "md";
+  if(ext === "oga") return "ogg";
+  return ext;
+}
+function convCategory(ext){
+  ext = convNormExt(ext);
+  if(["pdf","docx","pptx","epub","html","txt","md","rtf"].indexOf(ext) >= 0) return "doc";
+  if(["xlsx","csv","tsv"].indexOf(ext) >= 0) return "table";
+  if(ext === "json" || ext === "xml") return "data";
+  if(IMG_EXTS.indexOf(ext) >= 0) return "image";
+  if(AUD_EXTS.indexOf(ext) >= 0) return "audio";
+  if(VID_EXTS.indexOf(ext) >= 0) return "video";
+  if(ext === "zip") return "zip";
+  return "binary";
+}
+function convOutputsFor(ext){
+  ext = convNormExt(ext);
+  var cat = convCategory(ext), out;
+  if(cat === "doc") out = CONV_DOC_OUT.slice();
+  else if(cat === "table") out = CONV_TABLE_OUT.slice();
+  else if(cat === "data") out = ["json","xml","csv","tsv","xlsx","txt","html","pdf","docx","zip"];
+  else if(cat === "image") out = ["png","jpg","webp","pdf","docx","html","svg","zip"];
+  else if(cat === "audio") out = ["wav","zip"];
+  else if(cat === "video") out = ["jpg","png","wav","zip"];
+  else if(cat === "zip") out = ["txt","html"];
+  else out = ["zip"];
+  return out.filter(function(o){ return o !== ext; });
+}
+function convMime(ext){
+  var table = { pdf:"application/pdf",
+    docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    epub:"application/epub+zip", html:"text/html", txt:"text/plain", md:"text/markdown",
+    rtf:"application/rtf", csv:"text/csv", tsv:"text/tab-separated-values",
+    json:"application/json", xml:"application/xml", zip:"application/zip",
+    png:"image/png", jpg:"image/jpeg", webp:"image/webp", svg:"image/svg+xml", wav:"audio/wav" };
+  return table[ext] || mimeOf("x." + ext);
+}
+function convBaseName(name){
+  var base = String(name || "file").replace(/\.[^.\\/]+$/, "").trim();
+  return base || "file";
+}
+function utf8Bytes(str){ return new TextEncoder().encode(str); }
+function bytesToDataUrl(bytes, mime){
+  var bin = "", chunk = 0x8000;
+  for(var i = 0; i < bytes.length; i += chunk){
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return "data:" + mime + ";base64," + btoa(bin);
+}
+function dataUrlToBytes(url){
+  var comma = url.indexOf(",");
+  var bin = atob(url.slice(comma + 1));
+  var bytes = new Uint8Array(bin.length);
+  for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+function blobToDataUrl(blob){
+  return new Promise(function(resolve, reject){
+    var r = new FileReader();
+    r.onload = function(){ resolve(r.result); };
+    r.onerror = function(){ reject(r.error); };
+    r.readAsDataURL(blob);
+  });
+}
+
+/* ---------- كتابة ZIP (تخزين من غير ضغط، بيفتح في كل حتة) ---------- */
+var CRC_TABLE = null;
+function crc32(bytes){
+  if(!CRC_TABLE){
+    CRC_TABLE = [];
+    for(var n = 0; n < 256; n++){
+      var c = n;
+      for(var k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      CRC_TABLE[n] = c >>> 0;
+    }
+  }
+  var crc = 0xFFFFFFFF;
+  for(var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files){
+  // files: [{name, data:Uint8Array|string}]
+  var chunks = [], central = [], offset = 0;
+  files.forEach(function(f){
+    var nameBytes = utf8Bytes(f.name);
+    var data = typeof f.data === "string" ? utf8Bytes(f.data) : f.data;
+    var crc = crc32(data);
+    var local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true);
+    local.setUint16(4, 20, true);
+    local.setUint16(6, 0x0800, true); // أسماء UTF-8
+    local.setUint16(8, 0, true);      // stored
+    local.setUint32(14, crc, true);
+    local.setUint32(18, data.length, true);
+    local.setUint32(22, data.length, true);
+    local.setUint16(26, nameBytes.length, true);
+    chunks.push(new Uint8Array(local.buffer), nameBytes, data);
+    var cen = new DataView(new ArrayBuffer(46));
+    cen.setUint32(0, 0x02014b50, true);
+    cen.setUint16(4, 20, true);
+    cen.setUint16(6, 20, true);
+    cen.setUint16(8, 0x0800, true);
+    cen.setUint16(10, 0, true);
+    cen.setUint32(16, crc, true);
+    cen.setUint32(20, data.length, true);
+    cen.setUint32(24, data.length, true);
+    cen.setUint16(28, nameBytes.length, true);
+    cen.setUint32(42, offset, true);
+    central.push(new Uint8Array(cen.buffer), nameBytes);
+    offset += 30 + nameBytes.length + data.length;
+  });
+  var centralSize = central.reduce(function(n, c){ return n + c.length; }, 0);
+  var end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, files.length, true);
+  end.setUint16(10, files.length, true);
+  end.setUint32(12, centralSize, true);
+  end.setUint32(16, offset, true);
+  return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]), { type:"application/zip" });
+}
+
+/* ---------- نموذج المحتوى: blocks / sheets / slides ---------- */
+function textToBlocks(text){
+  return String(text || "").replace(/\r\n?/g, "\n").split(/\n{2,}/)
+    .map(function(p){ return p.trim(); }).filter(Boolean)
+    .map(function(p){ return { type:"p", text:p }; });
+}
+function blocksToText(blocks){
+  return blocks.map(function(b){
+    if(b.type === "table") return b.rows.map(function(r){ return r.join("\t"); }).join("\n");
+    if(b.type === "slide") return (b.title ? b.title + "\n" : "") + (b.lines || []).join("\n");
+    if(b.type === "img") return "";
+    return b.text || "";
+  }).filter(function(s){ return s.trim(); }).join("\n\n");
+}
+function blocksToMd(blocks){
+  return blocks.map(function(b){
+    if(b.type === "h") return new Array((b.level || 1) + 1).join("#") + " " + b.text;
+    if(b.type === "table"){
+      if(!b.rows.length) return "";
+      var head = "| " + b.rows[0].join(" | ") + " |";
+      var sep = "| " + b.rows[0].map(function(){ return "---"; }).join(" | ") + " |";
+      var rest = b.rows.slice(1).map(function(r){ return "| " + r.join(" | ") + " |"; });
+      return [head, sep].concat(rest).join("\n");
+    }
+    if(b.type === "slide") return "## " + (b.title || "") + "\n\n" +
+      (b.lines || []).map(function(l){ return "- " + l; }).join("\n");
+    if(b.type === "img") return "![](" + b.dataUrl + ")";
+    return b.text || "";
+  }).filter(function(s){ return s.trim(); }).join("\n\n");
+}
+function blocksToHtmlBody(blocks){
+  return blocks.map(function(b){
+    if(b.type === "h") return "<h" + (b.level || 1) + ">" + esc(b.text) + "</h" + (b.level || 1) + ">";
+    if(b.type === "table") return "<table>" + b.rows.map(function(r, ri){
+      var tag = ri === 0 ? "th" : "td";
+      return "<tr>" + r.map(function(c){ return "<" + tag + ">" + esc(c) + "</" + tag + ">"; }).join("") + "</tr>";
+    }).join("") + "</table>";
+    if(b.type === "slide") return "<section><h2>" + esc(b.title || "") + "</h2>" +
+      (b.lines || []).map(function(l){ return "<p>" + esc(l) + "</p>"; }).join("") +
+      (b.images || []).map(function(u){ return '<p><img src="' + u + '" alt=""></p>'; }).join("") + "</section>";
+    if(b.type === "img") return '<p><img src="' + b.dataUrl + '" alt=""></p>';
+    return "<p>" + esc(b.text || "").replace(/\n/g, "<br>") + "</p>";
+  }).join("\n");
+}
+function htmlDocument(title, blocks){
+  var rtl = /[\u0600-\u06FF]/.test(blocksToText(blocks).slice(0, 2000));
+  return '<!doctype html>\n<html lang="' + (rtl ? "ar" : "en") + '" dir="' + (rtl ? "rtl" : "ltr") + '">' +
+    '<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+    "<title>" + esc(title) + "</title><style>body{font-family:system-ui,Tahoma,sans-serif;line-height:1.9;" +
+    "max-width:820px;margin:24px auto;padding:0 18px}img{max-width:100%;height:auto}" +
+    "table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:7px 9px;text-align:start}" +
+    "th{background:#eef4f8}</style></head><body>\n" + blocksToHtmlBody(blocks) + "\n</body></html>";
+}
+function sheetsToBlocks(sheets){
+  var blocks = [];
+  sheets.forEach(function(sheet){
+    if(sheets.length > 1) blocks.push({ type:"h", level:2, text:sheet.name });
+    blocks.push({ type:"table", rows:sheet.rows });
+  });
+  return blocks;
+}
+function blocksToSheets(blocks, title){
+  var sheets = [], current = null;
+  blocks.forEach(function(b){
+    if(b.type === "table"){
+      sheets.push({ name:(current || title || "Sheet") + (sheets.length ? " " + (sheets.length + 1) : ""), rows:b.rows });
+      current = null;
+    } else if(b.type === "h"){
+      current = b.text.slice(0, 28);
+      sheets.push({ name:current, rows:[[b.text]] });
+    } else if(b.type === "slide"){
+      sheets.push({ name:(b.title || "Slide").slice(0, 28),
+        rows:[[b.title || ""]].concat((b.lines || []).map(function(l){ return [l]; })) });
+    } else if(b.text){
+      if(!sheets.length) sheets.push({ name:title || "Sheet", rows:[] });
+      sheets[sheets.length - 1].rows.push([b.text]);
+    }
+  });
+  if(!sheets.length) sheets.push({ name:title || "Sheet", rows:[[""]] });
+  sheets.forEach(function(s, i){ s.name = (s.name || ("Sheet" + (i + 1))).replace(/[\\/?*\[\]:]/g, " ").slice(0, 31) || ("Sheet" + (i + 1)); });
+  return sheets;
+}
+function rowsToCsv(rows, delim){
+  return rows.map(function(r){
+    return r.map(function(c){
+      var s = String(c == null ? "" : c);
+      return /["\n\r]/.test(s) || s.indexOf(delim) >= 0 ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }).join(delim);
+  }).join("\r\n");
+}
+function rowsToObjects(rows){
+  if(!rows.length) return [];
+  var head = rows[0].map(function(h, i){ return String(h || ("col" + (i + 1))); });
+  return rows.slice(1).map(function(r){
+    var o = {};
+    head.forEach(function(h, i){ o[h] = r[i] == null ? "" : r[i]; });
+    return o;
+  });
+}
+function objectsToRows(data){
+  if(Array.isArray(data) && data.length && data.every(function(x){ return x && typeof x === "object" && !Array.isArray(x); })){
+    var keys = [];
+    data.forEach(function(o){ Object.keys(o).forEach(function(k){ if(keys.indexOf(k) < 0) keys.push(k); }); });
+    return [keys].concat(data.map(function(o){
+      return keys.map(function(k){
+        var v = o[k];
+        return v == null ? "" : (typeof v === "object" ? JSON.stringify(v) : String(v));
+      });
+    }));
+  }
+  if(Array.isArray(data)) return data.map(function(x){ return [typeof x === "object" ? JSON.stringify(x) : String(x)]; });
+  if(data && typeof data === "object"){
+    return Object.keys(data).map(function(k){
+      var v = data[k];
+      return [k, typeof v === "object" ? JSON.stringify(v) : String(v)];
+    });
+  }
+  return [[String(data)]];
+}
+
+/* ---------- استخراج المحتوى من كل صيغة ---------- */
+function zipEntryDataUrl(buf, map, path){
+  var e = map[path];
+  if(!e) return Promise.resolve(null);
+  return extractEntry(buf, e).then(function(ab){
+    return bytesToDataUrl(new Uint8Array(ab), mimeOf(path));
+  }).catch(function(){ return null; });
+}
+function docxParaBlock(p, rels, buf, map){
+  var styleEl = firstEl(p, "pStyle");
+  var style = styleEl ? (attr(styleEl, "val") || "") : "";
+  var text = "";
+  var imgJobs = [];
+  els(p, "r").forEach(function(r){
+    els(r, "t").forEach(function(t){ text += t.textContent; });
+    if(firstEl(r, "tab")) text += "\t";
+    if(firstEl(r, "br")) text += "\n";
+    els(r, "blip").forEach(function(blip){
+      var embed = attr(blip, "embed");
+      if(embed && rels[embed]) imgJobs.push(zipEntryDataUrl(buf, map, rels[embed]));
+    });
+  });
+  if(!text && !imgJobs.length) text = xmlText(p, "t");
+  return Promise.all(imgJobs).then(function(urls){
+    var blocks = [];
+    var h = /heading\s*([1-6])/i.exec(style) || /عنوان\s*([1-6])/i.exec(style);
+    if(text.trim()) blocks.push(h ? { type:"h", level:Number(h[1]), text:text.trim() }
+                                  : { type:"p", text:text.trim() });
+    urls.filter(Boolean).forEach(function(u){ blocks.push({ type:"img", dataUrl:u }); });
+    return blocks;
+  });
+}
+function extractDocx(buf){
+  var map = zipMap(buf);
+  return Promise.all([
+    entryText(buf, map, "word/document.xml"),
+    relsMap(buf, map, "word/_rels/document.xml.rels", "word")
+  ]).then(function(res){
+    if(!res[0]) throw new Error("docx");
+    var body = firstEl(parseXml(res[0]), "body");
+    var jobs = [];
+    Array.prototype.forEach.call(body.children, function(node){
+      if(node.localName === "p"){
+        jobs.push(docxParaBlock(node, res[1], buf, map));
+      } else if(node.localName === "tbl"){
+        var rowJobs = els(node, "tr").map(function(tr){
+          return Promise.all(els(tr, "tc").map(function(tc){
+            return Promise.all(els(tc, "p").map(function(p){ return docxParaBlock(p, res[1], buf, map); }))
+              .then(function(cellBlocks){
+                return cellBlocks.reduce(function(a, b){ return a.concat(b); }, [])
+                  .map(function(b){ return b.text || ""; }).join("\n");
+              });
+          }));
+        });
+        jobs.push(Promise.all(rowJobs).then(function(rows){ return [{ type:"table", rows:rows }]; }));
+      }
+    });
+    return Promise.all(jobs);
+  }).then(function(parts){
+    return parts.reduce(function(a, b){ return a.concat(b); }, []);
+  });
+}
+function extractXlsx(buf){
+  var map = zipMap(buf);
+  return Promise.all([
+    entryText(buf, map, "xl/workbook.xml"),
+    relsMap(buf, map, "xl/_rels/workbook.xml.rels", "xl"),
+    entryText(buf, map, "xl/sharedStrings.xml")
+  ]).then(function(res){
+    if(!res[0]) throw new Error("xlsx");
+    var shared = [];
+    if(res[2]) els(parseXml(res[2]), "si").forEach(function(si){ shared.push(xmlText(si, "t")); });
+    var sheets = els(parseXml(res[0]), "sheet").map(function(s){
+      return { name:s.getAttribute("name") || "Sheet", path:res[1][attr(s, "id")] };
+    }).filter(function(s){ return s.path && map[s.path]; });
+    if(!sheets.length) throw new Error("xlsx");
+    return Promise.all(sheets.map(function(sheet){
+      return entryText(buf, map, sheet.path).then(function(text){
+        var rows = els(parseXml(text), "row").map(function(row){
+          var cells = [];
+          els(row, "c").forEach(function(c){
+            var idx = colIndex(c.getAttribute("r"));
+            var ct = c.getAttribute("t"), val = "";
+            if(ct === "s"){ var v = firstEl(c, "v"); val = v ? (shared[Number(v.textContent)] || "") : ""; }
+            else if(ct === "inlineStr"){ val = xmlText(c, "t"); }
+            else if(ct === "b"){ var bv = firstEl(c, "v"); val = bv && bv.textContent === "1" ? "TRUE" : "FALSE"; }
+            else { var vv = firstEl(c, "v"); val = vv ? vv.textContent : xmlText(c, "t"); }
+            cells[idx] = val;
+          });
+          for(var i = 0; i < cells.length; i++) if(cells[i] == null) cells[i] = "";
+          return cells;
+        });
+        return { name:sheet.name, rows:rows };
+      });
+    }));
+  });
+}
+function extractPptx(buf){
+  var map = zipMap(buf);
+  var slides = Object.keys(map).filter(function(p){ return /^ppt\/slides\/slide\d+\.xml$/.test(p); })
+    .sort(function(a, b){ return Number(/\d+/.exec(a.split("/").pop())[0]) - Number(/\d+/.exec(b.split("/").pop())[0]); });
+  if(!slides.length) return Promise.reject(new Error("pptx"));
+  return Promise.all(slides.map(function(path, i){
+    var relsName = "ppt/slides/_rels/" + path.split("/").pop() + ".rels";
+    return Promise.all([entryText(buf, map, path), relsMap(buf, map, relsName, "ppt/slides")])
+      .then(function(res){
+        var doc = parseXml(res[0]);
+        var paras = els(doc, "p").map(function(p){ return xmlText(p, "t").trim(); }).filter(Boolean);
+        var imgJobs = els(doc, "blip").map(function(blip){
+          var embed = attr(blip, "embed");
+          return embed && res[1][embed] ? zipEntryDataUrl(buf, map, res[1][embed]) : Promise.resolve(null);
+        });
+        return Promise.all(imgJobs).then(function(urls){
+          return { type:"slide", title:paras[0] || ("Slide " + (i + 1)),
+                   lines:paras.slice(1), images:urls.filter(Boolean) };
+        });
+      });
+  }));
+}
+function htmlToBlocks(html){
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  var blocks = [];
+  function walk(node){
+    Array.prototype.forEach.call(node.children || [], function(el){
+      var tag = el.tagName.toLowerCase();
+      if(/^h[1-6]$/.test(tag)){
+        var ht = el.textContent.trim();
+        if(ht) blocks.push({ type:"h", level:Number(tag[1]), text:ht });
+      } else if(tag === "p" || tag === "li" || tag === "blockquote" || tag === "pre"){
+        var imgs = el.querySelectorAll ? el.querySelectorAll("img") : [];
+        var txt = el.textContent.replace(/\s+\n/g, "\n").trim();
+        if(txt) blocks.push({ type:"p", text:txt });
+        Array.prototype.forEach.call(imgs, function(img){
+          var src = img.getAttribute("src") || "";
+          if(src.indexOf("data:image/") === 0) blocks.push({ type:"img", dataUrl:src });
+        });
+      } else if(tag === "table"){
+        var rows = Array.prototype.map.call(el.querySelectorAll("tr"), function(tr){
+          return Array.prototype.map.call(tr.querySelectorAll("th,td"), function(td){
+            return td.textContent.trim();
+          });
+        });
+        if(rows.length) blocks.push({ type:"table", rows:rows });
+      } else if(tag === "img"){
+        var src2 = el.getAttribute("src") || "";
+        if(src2.indexOf("data:image/") === 0) blocks.push({ type:"img", dataUrl:src2 });
+      } else if(tag !== "script" && tag !== "style" && tag !== "head"){
+        walk(el);
+      }
+    });
+  }
+  if(doc.body) walk(doc.body);
+  if(!blocks.length){
+    var plain = doc.body ? doc.body.textContent.trim() : "";
+    if(plain) blocks = textToBlocks(plain);
+  }
+  return blocks;
+}
+function extractEpub(buf){
+  var map = zipMap(buf);
+  return entryText(buf, map, "META-INF/container.xml").then(function(container){
+    if(!container) throw new Error("epub");
+    var root = firstEl(parseXml(container), "rootfile");
+    var opfPath = root && root.getAttribute("full-path");
+    if(!opfPath || !map[opfPath]) throw new Error("epub");
+    var opfDir = dirOf(opfPath);
+    return entryText(buf, map, opfPath).then(function(opfText){
+      var opf = parseXml(opfText), manifest = {};
+      els(opf, "item").forEach(function(item){
+        manifest[item.getAttribute("id")] = resolvePath(opfDir, item.getAttribute("href") || "");
+      });
+      var spine = els(opf, "itemref").map(function(r){ return manifest[r.getAttribute("idref")]; })
+        .filter(function(p){ return p && map[p]; });
+      if(!spine.length) throw new Error("epub");
+      return Promise.all(spine.map(function(path){
+        return entryText(buf, map, path).then(function(text){
+          var doc = new DOMParser().parseFromString(text || "", "text/html");
+          var jobs = [];
+          Array.prototype.forEach.call(doc.querySelectorAll("img[src]"), function(img){
+            var imgPath = resolvePath(dirOf(path), img.getAttribute("src"));
+            jobs.push(zipEntryDataUrl(buf, map, imgPath).then(function(url){
+              if(url) img.setAttribute("src", url);
+            }));
+          });
+          return Promise.all(jobs).then(function(){
+            return htmlToBlocks(doc.body ? doc.body.innerHTML : "");
+          });
+        });
+      }));
+    });
+  }).then(function(chapters){
+    return chapters.reduce(function(a, b){ return a.concat(b); }, []);
+  });
+}
+function rtfToText(raw){
+  return raw
+    .replace(/\\u(-?\d+)\??/g, function(m, n){
+      var code = Number(n); if(code < 0) code += 65536;
+      return String.fromCharCode(code);
+    })
+    .replace(/\\par[d]?\b/g, "\n")
+    .replace(/\\'[0-9a-fA-F]{2}/g, function(m){
+      return String.fromCharCode(parseInt(m.slice(2), 16));
+    })
+    .replace(/\\[a-zA-Z]+-?\d* ?/g, "")
+    .replace(/[{}]/g, "")
+    .replace(/\n{3,}/g, "\n\n").trim();
+}
+function xmlToObject(node){
+  var obj = {}, hasChild = false;
+  Array.prototype.forEach.call(node.children || [], function(child){
+    hasChild = true;
+    var val = xmlToObject(child);
+    if(obj[child.localName] === undefined) obj[child.localName] = val;
+    else if(Array.isArray(obj[child.localName])) obj[child.localName].push(val);
+    else obj[child.localName] = [obj[child.localName], val];
+  });
+  var text = "";
+  Array.prototype.forEach.call(node.childNodes || [], function(n){
+    if(n.nodeType === 3) text += n.textContent;
+  });
+  text = text.trim();
+  if(!hasChild) return text;
+  if(text) obj["#text"] = text;
+  return obj;
+}
+
+/* ---------- استخراج نص PDF (من غير أي مكتبة خارجية) ---------- */
+function pdfLatin1(bytes){
+  var out = "", chunk = 0x8000;
+  for(var i = 0; i < bytes.length; i += chunk){
+    out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  }
+  return out;
+}
+function pdfInflate(bytes){
+  if(typeof DecompressionStream === "undefined") return Promise.reject(new Error("inflate"));
+  function tryFormat(fmt){
+    var stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream(fmt));
+    return new Response(stream).arrayBuffer().then(function(ab){ return new Uint8Array(ab); });
+  }
+  return tryFormat("deflate").catch(function(){ return tryFormat("deflate-raw"); });
+}
+function pdfStreams(bytes){
+  var raw = pdfLatin1(bytes);
+  var streams = [], re = /stream\r?\n/g, m;
+  while((m = re.exec(raw))){
+    var start = m.index + m[0].length;
+    var end = raw.indexOf("endstream", start);
+    if(end < 0) break;
+    var dictStart = Math.max(0, m.index - 1200);
+    var dict = raw.slice(dictStart, m.index);
+    var dataEnd = end;
+    if(raw[dataEnd - 1] === "\n") dataEnd--;
+    if(raw[dataEnd - 1] === "\r") dataEnd--;
+    streams.push({ dict:dict, data:bytes.subarray(start, dataEnd) });
+    re.lastIndex = end + 9;
+  }
+  return streams;
+}
+function pdfDecodeStream(stream){
+  if(/FlateDecode/.test(stream.dict)) return pdfInflate(stream.data).catch(function(){ return null; });
+  if(/\/Filter/.test(stream.dict)) return Promise.resolve(null); // صيغ ضغط تانية مش مدعومة
+  return Promise.resolve(stream.data);
+}
+function pdfParseCMap(text, map){
+  var bfchar = /beginbfchar([\s\S]*?)endbfchar/g, m;
+  while((m = bfchar.exec(text))){
+    var pair = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g, p;
+    while((p = pair.exec(m[1]))) map[p[1].toUpperCase()] = p[2].toUpperCase();
+  }
+  var bfrange = /beginbfrange([\s\S]*?)endbfrange/g;
+  while((m = bfrange.exec(text))){
+    var lines = m[1].split(/\n/);
+    lines.forEach(function(line){
+      var range = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/.exec(line);
+      if(range){
+        var from = parseInt(range[1], 16), to = parseInt(range[2], 16), dst = parseInt(range[3], 16);
+        var width = range[1].length;
+        for(var code = from; code <= to && code - from < 4096; code++){
+          var key = code.toString(16).toUpperCase();
+          while(key.length < width) key = "0" + key;
+          map[key] = (dst + (code - from)).toString(16).toUpperCase();
+        }
+        return;
+      }
+      var arr = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([^\]]*)\]/.exec(line);
+      if(arr){
+        var start = parseInt(arr[1], 16), width2 = arr[1].length;
+        var values = arr[3].match(/<([0-9A-Fa-f]+)>/g) || [];
+        values.forEach(function(v, i){
+          var key = (start + i).toString(16).toUpperCase();
+          while(key.length < width2) key = "0" + key;
+          map[key] = v.replace(/[<>]/g, "").toUpperCase();
+        });
+      }
+    });
+  }
+}
+function pdfHexToText(hex, cmap, codeLen){
+  hex = hex.replace(/\s+/g, "");
+  if(hex.length % 2) hex += "0";
+  var bytes = [];
+  for(var i = 0; i < hex.length; i += 2) bytes.push(parseInt(hex.substr(i, 2), 16));
+  // جرّب خريطة ToUnicode بأكواد 2 بايت وبعدين 1 بايت
+  function viaCmap(size){
+    var out = "", hits = 0, total = 0;
+    for(var j = 0; j + size * 2 <= hex.length; j += size * 2){
+      total++;
+      var code = hex.substr(j, size * 2).toUpperCase();
+      var uni = cmap[code];
+      if(uni){
+        hits++;
+        var expanded = "";
+        for(var k = 0; k + 4 <= uni.length; k += 4){
+          expanded += String.fromCharCode(parseInt(uni.substr(k, 4), 16));
+        }
+        // توسعة رمز واحد لأكثر من حرف (مثل «لا») تتعلم كوحدة واحدة
+        out += expanded.length > 1 ? "\uE000" + expanded + "\uE001" : expanded;
+      } else {
+        out += String.fromCharCode(parseInt(code, 16) & 0xFF);
+      }
+    }
+    return { text:out, ratio: total ? hits / total : 0 };
+  }
+  if(codeLen === 1 || codeLen === 2){
+    var sized = viaCmap(codeLen);
+    if(sized.ratio > 0.3) return sized.text;
+    if(codeLen === 1) return bytes.map(function(b){ return String.fromCharCode(b); }).join("");
+  }
+  var two = viaCmap(2), one = viaCmap(1);
+  if(two.ratio > 0.4 && two.ratio >= one.ratio) return two.text;
+  if(one.ratio > 0.4) return one.text;
+  // UTF-16BE
+  if(bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF){
+    var u = "";
+    for(var a = 2; a + 1 < bytes.length; a += 2) u += String.fromCharCode((bytes[a] << 8) | bytes[a + 1]);
+    return u;
+  }
+  var zeros = bytes.filter(function(b, idx){ return idx % 2 === 0 && b === 0; }).length;
+  if(bytes.length >= 4 && zeros > bytes.length / 4){
+    var u2 = "";
+    for(var b2 = 0; b2 + 1 < bytes.length; b2 += 2) u2 += String.fromCharCode((bytes[b2] << 8) | bytes[b2 + 1]);
+    return u2;
+  }
+  return bytes.map(function(b){ return String.fromCharCode(b); }).join("");
+}
+function pdfLiteralToText(literal, cmap, codeLen){
+  var bytes = [];
+  for(var i = 0; i < literal.length; i++){
+    var c = literal[i];
+    if(c === "\\" && i + 1 < literal.length){
+      var next = literal[++i];
+      if(next === "n") bytes.push(10);
+      else if(next === "r") bytes.push(13);
+      else if(next === "t") bytes.push(9);
+      else if(next === "b") bytes.push(8);
+      else if(next === "f") bytes.push(12);
+      else if(next === "(" || next === ")" || next === "\\") bytes.push(next.charCodeAt(0));
+      else if(/[0-7]/.test(next)){
+        var oct = next;
+        while(oct.length < 3 && i + 1 < literal.length && /[0-7]/.test(literal[i + 1])) oct += literal[++i];
+        bytes.push(parseInt(oct, 8) & 0xFF);
+      } else if(next !== "\n" && next !== "\r") bytes.push(next.charCodeAt(0) & 0xFF);
+    } else {
+      bytes.push(c.charCodeAt(0) & 0xFF);
+    }
+  }
+  var hex = bytes.map(function(b){ return (b < 16 ? "0" : "") + b.toString(16); }).join("");
+  return pdfHexToText(hex, cmap, codeLen);
+}
+function pdfContentText(content, cmap){
+  var out = "";
+  var tokenRe = /\((?:\\.|[^\\()])*\)|<([0-9A-Fa-f\s]+)>|\[((?:[^\[\]]|\((?:\\.|[^\\()])*\))*)\]\s*TJ|(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(Td|TD)|\b(Tj|TJ|'|"|T\*|ET)\b/g;
+  var m, pending = [];
+  function flushPending(){
+    if(pending.length){ out += pending.join(""); pending = []; }
+  }
+  while((m = tokenRe.exec(content))){
+    var tok = m[0];
+    if(tok.charAt(0) === "("){
+      pending.push(pdfLiteralToText(tok.slice(1, -1), cmap));
+    } else if(tok.charAt(0) === "<" && m[1] !== undefined){
+      pending.push(pdfHexToText(m[1], cmap));
+    } else if(tok.charAt(0) === "["){
+      var inner = m[2] || "", partRe = /\((?:\\.|[^\\()])*\)|<([0-9A-Fa-f\s]+)>|(-?\d+(?:\.\d+)?)/g, p;
+      var line = "";
+      while((p = partRe.exec(inner))){
+        if(p[0].charAt(0) === "(") line += pdfLiteralToText(p[0].slice(1, -1), cmap);
+        else if(p[0].charAt(0) === "<") line += pdfHexToText(p[1], cmap);
+        else if(p[2] !== undefined && Number(p[2]) < -180) line += " ";
+      }
+      out += line;
+      pending = [];
+    } else if(m[5]){
+      flushPending();
+      if(Math.abs(Number(m[4])) > 2) out += "\n";
+    } else if(m[6]){
+      if(m[6] === "Tj" || m[6] === "'" || m[6] === '"'){
+        if(m[6] !== "Tj") out += "\n";
+        flushPending();
+      } else if(m[6] === "T*"){
+        flushPending(); out += "\n";
+      } else if(m[6] === "ET"){
+        flushPending(); out += "\n";
+      }
+    }
+  }
+  flushPending();
+  return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+/* استخراج واعٍ بالخطوط والمواضع: كل خط له خريطة ToUnicode لوحده،
+   والنص العربي بيترجع ترتيبه الصح بدل ما يطلع معكوس أو ملخبط. */
+function pdfObjects(bytes){
+  var raw = pdfLatin1(bytes);
+  var objects = {};
+  var re = /(\d+)\s+(\d+)\s+obj\b/g, m;
+  while((m = re.exec(raw))){
+    var num = Number(m[1]);
+    var start = re.lastIndex;
+    var end = raw.indexOf("endobj", start);
+    if(end < 0) break;
+    var body = raw.slice(start, end);
+    var streamAt = body.indexOf("stream");
+    var dict = streamAt >= 0 ? body.slice(0, streamAt) : body;
+    var data = null;
+    if(streamAt >= 0){
+      var dataStart = start + streamAt + 6;
+      if(raw[dataStart] === "\r") dataStart++;
+      if(raw[dataStart] === "\n") dataStart++;
+      var dataEnd = raw.indexOf("endstream", dataStart);
+      if(dataEnd >= 0){
+        var trimmed = dataEnd;
+        if(raw[trimmed - 1] === "\n") trimmed--;
+        if(raw[trimmed - 1] === "\r") trimmed--;
+        data = bytes.subarray(dataStart, trimmed);
+      }
+    }
+    objects[num] = { num:num, dict:dict, data:data, decoded:undefined };
+    re.lastIndex = end + 6;
+  }
+  return objects;
+}
+function pdfDecodeObject(obj){
+  if(!obj || !obj.data) return Promise.resolve(null);
+  if(obj.decoded !== undefined) return Promise.resolve(obj.decoded);
+  return pdfDecodeStream({ dict:obj.dict, data:obj.data }).then(function(data){
+    obj.decoded = data;
+    return data;
+  });
+}
+function pdfRefOf(dict, key){
+  var m = new RegExp("/" + key + "\\s+(\\d+)\\s+\\d+\\s+R").exec(dict || "");
+  return m ? Number(m[1]) : null;
+}
+function pdfExpandObjectStreams(objects){
+  var jobs = Object.keys(objects).map(function(key){
+    var obj = objects[key];
+    if(!/\/Type\s*\/ObjStm/.test(obj.dict)) return Promise.resolve();
+    return pdfDecodeObject(obj).then(function(data){
+      if(!data) return;
+      var firstMatch = /\/First\s+(\d+)/.exec(obj.dict);
+      if(!firstMatch) return;
+      var first = Number(firstMatch[1]);
+      var header = pdfLatin1(data.subarray(0, first)).trim().split(/\s+/).map(Number);
+      var text = pdfLatin1(data);
+      for(var i = 0; i + 1 < header.length; i += 2){
+        var num = header[i], offset = header[i + 1];
+        var next = i + 3 < header.length ? header[i + 3] : data.length - first;
+        if(!objects[num]){
+          objects[num] = { num:num, dict:text.slice(first + offset, first + next),
+                           data:null, decoded:undefined };
+        }
+      }
+    }).catch(function(){});
+  });
+  return Promise.all(jobs).then(function(){ return objects; });
+}
+function pdfFontMaps(objects){
+  var fontObjects = Object.keys(objects).map(function(k){ return objects[k]; })
+    .filter(function(o){ return /\/Type\s*\/Font\b/.test(o.dict) || /\/Subtype\s*\/(Type0|TrueType|Type1|CIDFontType[02])\b/.test(o.dict); });
+  return Promise.all(fontObjects.map(function(font){
+    var toUnicode = pdfRefOf(font.dict, "ToUnicode");
+    var codeLen = /\/Subtype\s*\/(Type0|CIDFontType[02])\b/.test(font.dict) ? 2 : 1;
+    if(!toUnicode || !objects[toUnicode]){
+      font.cmap = {}; font.codeLen = codeLen;
+      return Promise.resolve();
+    }
+    return pdfDecodeObject(objects[toUnicode]).then(function(data){
+      var cmap = {};
+      if(data){
+        var text = pdfLatin1(data);
+        pdfParseCMap(text, cmap);
+        var space = /begincodespacerange\s*<([0-9A-Fa-f]+)>/.exec(text);
+        if(space) codeLen = Math.max(1, space[1].length / 2);
+      }
+      font.cmap = cmap; font.codeLen = codeLen;
+    }).catch(function(){ font.cmap = {}; font.codeLen = codeLen; });
+  })).then(function(){ return fontObjects; });
+}
+function pdfPageFonts(objects, page){
+  var fonts = {};
+  function collect(dictText){
+    if(!dictText) return;
+    var re = /\/([A-Za-z0-9_.-]+)\s+(\d+)\s+\d+\s+R/g, m;
+    while((m = re.exec(dictText))){
+      var target = objects[Number(m[2])];
+      if(target && target.cmap !== undefined) fonts[m[1]] = target;
+    }
+  }
+  var resourcesRef = pdfRefOf(page.dict, "Resources");
+  var resources = resourcesRef && objects[resourcesRef] ? objects[resourcesRef].dict : page.dict;
+  var fontRef = pdfRefOf(resources, "Font");
+  if(fontRef && objects[fontRef]) collect(objects[fontRef].dict);
+  var inline = /\/Font\s*<<([\s\S]*?)>>/.exec(resources);
+  if(inline) collect(inline[1]);
+  if(!Object.keys(fonts).length){
+    // موارد موروثة من شجرة الصفحات أو أسماء عامة
+    Object.keys(objects).forEach(function(k){ collect(objects[k].dict); });
+  }
+  return fonts;
+}
+function pdfContentFragments(content, fonts){
+  var fragments = [];
+  var x = 0, y = 0, fontName = null, fontSize = 12, leading = 14;
+  var tokenRe = /\/([A-Za-z0-9_.-]+)\s+(-?\d+(?:\.\d+)?)\s+Tf|(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(Td|TD)|(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)\s+Tm|(-?\d+(?:\.\d+)?)\s+TL|\bBT\b|\bT\*|\[(?:[^\[\]]|\((?:\\.|[^\\()])*\))*\]\s*TJ|\((?:\\.|[^\\()])*\)\s*(?:Tj|'|")|<[0-9A-Fa-f\s]+>\s*(?:Tj|'|")/g;
+  var m;
+  function decodeStringToken(tok){
+    var font = fonts[fontName];
+    var cmap = font ? (font.cmap || {}) : {};
+    var codeLen = font ? font.codeLen : undefined;
+    if(tok.charAt(0) === "("){
+      var close = tok.lastIndexOf(")");
+      return pdfLiteralToText(tok.slice(1, close), cmap, codeLen);
+    }
+    var hex = /<([0-9A-Fa-f\s]+)>/.exec(tok);
+    return hex ? pdfHexToText(hex[1], cmap, codeLen) : "";
+  }
+  while((m = tokenRe.exec(content))){
+    var tok = m[0];
+    if(m[1] !== undefined){ fontName = m[1]; fontSize = Number(m[2]) || 12; }
+    else if(m[5]){ x += Number(m[3]); y += Number(m[4]); }
+    else if(m[11] !== undefined){ x = Number(m[10]); y = Number(m[11]); }
+    else if(m[12] !== undefined){ leading = Number(m[12]) || leading; }
+    else if(tok === "BT"){ x = 0; y = 0; }
+    else if(tok === "T*"){ y -= leading; }
+    else if(tok.charAt(0) === "["){
+      var inner = tok.slice(1, tok.lastIndexOf("]"));
+      var partRe = /\((?:\\.|[^\\()])*\)|<[0-9A-Fa-f\s]+>|(-?\d+(?:\.\d+)?)/g, p, line = "";
+      while((p = partRe.exec(inner))){
+        if(p[0].charAt(0) === "(" || p[0].charAt(0) === "<") line += decodeStringToken(p[0]);
+        else if(p[1] !== undefined && Number(p[1]) < -180) line += " ";
+      }
+      if(line) fragments.push({ x:x, y:y, size:fontSize, text:line });
+      x += line.length * fontSize * 0.5;
+    } else {
+      var text = decodeStringToken(tok);
+      if(text) fragments.push({ x:x, y:y, size:fontSize, text:text });
+      x += text.length * fontSize * 0.5;
+    }
+  }
+  return fragments;
+}
+function pdfFixArabicFragment(text){
+  var trimmed = text.trim();
+  var arabic = (trimmed.match(/[\u0600-\u06FF]/g) || []).length;
+  var latin = (trimmed.match(/[A-Za-z]/g) || []).length;
+  if(arabic && arabic >= latin){
+    // الوحدات المعلّمة (مثل «لا») تنعكس كوحدة واحدة لا حرفًا حرفًا
+    return trimmed.replace(/\uE000([\s\S]*?)\uE001/g, "\uE002$1\uE003")
+      .split("").reverse().join("")
+      .replace(/\uE003([\s\S]*?)\uE002/g, function(m, inner){
+        return inner.split("").reverse().join("");
+      })
+      .replace(/[\uE000-\uE003]/g, "");
+  }
+  return trimmed.replace(/[\uE000-\uE003]/g, "");
+}
+function pdfFragmentsToText(fragments, pageWidth){
+  var lines = [];
+  fragments.slice().sort(function(a, b){ return b.y - a.y || a.x - b.x; }).forEach(function(f){
+    var line = null;
+    for(var i = 0; i < lines.length; i++){
+      if(Math.abs(lines[i].y - f.y) <= Math.max(2, f.size * 0.35)){ line = lines[i]; break; }
+    }
+    if(!line){ line = { y:f.y, items:[] }; lines.push(line); }
+    line.items.push(f);
+  });
+  lines.sort(function(a, b){ return b.y - a.y; });
+  var outLines = [];
+  var previousY = null, previousSize = 12;
+  lines.forEach(function(line){
+    var items = line.items.slice().sort(function(a, b){ return a.x - b.x; });
+    var allText = items.map(function(f){ return f.text; }).join("");
+    var arabic = (allText.match(/[\u0600-\u06FF]/g) || []).length;
+    var latin = (allText.match(/[A-Za-z]/g) || []).length;
+    var left = Math.min.apply(null, items.map(function(f){ return f.x; }));
+    var right = Math.max.apply(null, items.map(function(f){
+      return f.x + f.text.length * f.size * 0.5;
+    }));
+    // سطر عربي قصير محاذي لليمين: ترتيبه المنطقي عكس ترتيب المواضع
+    var rtlLine = arabic > latin && pageWidth && right > pageWidth * 0.78 && left > pageWidth * 0.18;
+    if(rtlLine) items.reverse();
+    var text = "";
+    items.forEach(function(f, i){
+      var part = pdfFixArabicFragment(f.text);
+      if(!part) return;
+      if(text){
+        var prev = items[i - 1];
+        var gap = rtlLine ? (prev.x - (f.x + f.text.length * f.size * 0.5))
+                          : (f.x - (prev.x + prev.text.length * prev.size * 0.5));
+        var rawSpace = /^\s|\s$/.test(f.text) || /^\s|\s$/.test(prev.text);
+        if(gap > 42) text += "\t";
+        else if((gap > f.size * 0.22 || rawSpace) && !/\s$/.test(text) &&
+                !/^[.،؛؟!:\]]/.test(part)) text += " ";
+      }
+      text += part;
+    });
+    text = text.replace(/[ ]{2,}/g, " ").trim();
+    if(!text) return;
+    if(previousY !== null && previousY - line.y > previousSize * 1.9) outLines.push("");
+    outLines.push(text);
+    previousY = line.y;
+    previousSize = items[0].size || 12;
+  });
+  return outLines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+function extractPdfBlocks(buf){
+  var bytes = new Uint8Array(buf);
+  var objects = pdfObjects(bytes);
+  return pdfExpandObjectStreams(objects).then(function(){
+    return pdfFontMaps(objects);
+  }).then(function(){
+    var pages = Object.keys(objects).map(function(k){ return objects[k]; })
+      .filter(function(o){ return /\/Type\s*\/Page\b/.test(o.dict) && !/\/Type\s*\/Pages\b/.test(o.dict); })
+      .sort(function(a, b){ return a.num - b.num; });
+    if(!pages.length) throw new Error("no-pages");
+    return Promise.all(pages.map(function(page){
+      var contentsRef = pdfRefOf(page.dict, "Contents");
+      var contentRefs = [];
+      var contentsArray = /\/Contents\s*\[([^\]]*)\]/.exec(page.dict);
+      if(contentsArray){
+        var refRe = /(\d+)\s+\d+\s+R/g, rm;
+        while((rm = refRe.exec(contentsArray[1]))) contentRefs.push(Number(rm[1]));
+      } else if(contentsRef) contentRefs.push(contentsRef);
+      var media = /\/MediaBox\s*\[\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\]/.exec(page.dict);
+      var pageWidth = media ? Number(media[3]) - Number(media[1]) : 612;
+      var fonts = pdfPageFonts(objects, page);
+      return Promise.all(contentRefs.map(function(ref){
+        return pdfDecodeObject(objects[ref]);
+      })).then(function(datas){
+        var fragments = [];
+        datas.forEach(function(data){
+          if(data) fragments = fragments.concat(pdfContentFragments(pdfLatin1(data), fonts));
+        });
+        return pdfFragmentsToText(fragments, pageWidth);
+      });
+    }));
+  }).then(function(pageTexts){
+    var pages = pageTexts.filter(function(t){ return t.replace(/\s/g, "").length >= 2; });
+    if(!pages.length) throw new Error("pdf-no-text");
+    var blocks = [];
+    pages.forEach(function(pageText, i){
+      if(pages.length > 1) blocks.push({ type:"h", level:2, text:"— " + (i + 1) + " —" });
+      textToBlocks(pageText).forEach(function(b){ blocks.push(b); });
+    });
+    return blocks;
+  }).catch(function(err){
+    if(err && err.message === "pdf-no-text") throw err;
+    // رجوع للطريقة البسيطة لو بنية الـPDF مختلفة
+    var streams = pdfStreams(bytes);
+    return Promise.all(streams.map(pdfDecodeStream)).then(function(decoded){
+      var cmap = {};
+      decoded.forEach(function(data){
+        if(!data) return;
+        var text = pdfLatin1(data);
+        if(/beginbf(char|range)/.test(text)) pdfParseCMap(text, cmap);
+      });
+      var pages = [];
+      decoded.forEach(function(data){
+        if(!data) return;
+        var text = pdfLatin1(data);
+        if(!/\b(Tj|TJ)\b/.test(text)) return;
+        var pageText = pdfContentText(text, cmap);
+        if(pageText.replace(/\s/g, "").length >= 2) pages.push(pageText);
+      });
+      if(!pages.length) throw new Error("pdf-no-text");
+      var blocks = [];
+      pages.forEach(function(pageText, i){
+        if(pages.length > 1) blocks.push({ type:"h", level:2, text:"— " + (i + 1) + " —" });
+        textToBlocks(pageText).forEach(function(b){ blocks.push(b); });
+      });
+      return blocks;
+    });
+  });
+}
+/* ---------- كتابة DOCX / XLSX / PPTX / EPUB / RTF ---------- */
+function imageSize(dataUrl){
+  return new Promise(function(resolve){
+    var img = new Image();
+    img.onload = function(){ resolve({ w:img.naturalWidth || 800, h:img.naturalHeight || 600 }); };
+    img.onerror = function(){ resolve({ w:800, h:600 }); };
+    img.src = dataUrl;
+  });
+}
+function docxRun(text){
+  var rtl = /[\u0600-\u06FF]/.test(text);
+  return "<w:r>" + (rtl ? "<w:rPr><w:rtl/></w:rPr>" : "") +
+    '<w:t xml:space="preserve">' + esc(text) + "</w:t></w:r>";
+}
+function docxPara(text, style){
+  var rtl = /[\u0600-\u06FF]/.test(text);
+  var pPr = "<w:pPr>" + (style ? '<w:pStyle w:val="' + style + '"/>' : "") +
+    (rtl ? "<w:bidi/>" : "") + "</w:pPr>";
+  var runs = String(text).split("\n").map(function(line, i){
+    return (i ? "<w:r><w:br/></w:r>" : "") + docxRun(line);
+  }).join("");
+  return "<w:p>" + pPr + runs + "</w:p>";
+}
+function writeDocx(blocks, title){
+  var images = [];
+  blocks.forEach(function(b){
+    if(b.type === "img") images.push(b.dataUrl);
+    if(b.type === "slide") (b.images || []).forEach(function(u){ images.push(u); });
+  });
+  return Promise.all(images.map(imageSize)).then(function(sizes){
+    var media = images.map(function(url, i){
+      var mime = (/^data:([^;]+);/.exec(url) || [])[1] || "image/png";
+      var ext = mime === "image/jpeg" ? "jpg" : mime === "image/gif" ? "gif" :
+                mime === "image/bmp" ? "bmp" : mime === "image/webp" ? "webp" : "png";
+      return { rid:"rId" + (i + 10), name:"media/image" + (i + 1) + "." + ext, ext:ext,
+               bytes:dataUrlToBytes(url), size:sizes[i] };
+    });
+    var mediaIndex = 0;
+    function imagePara(url){
+      var item = media[mediaIndex++];
+      var maxCx = 5029200; // 5.5 بوصة
+      var ratio = item.size.h / Math.max(1, item.size.w);
+      var cx = maxCx, cy = Math.round(maxCx * ratio);
+      if(cy > 6858000){ cy = 6858000; cx = Math.round(cy / ratio); }
+      return "<w:p><w:r><w:drawing>" +
+        '<wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">' +
+        '<wp:extent cx="' + cx + '" cy="' + cy + '"/>' +
+        '<wp:docPr id="' + mediaIndex + '" name="Image ' + mediaIndex + '"/>' +
+        '<a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">' +
+        '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
+        '<pic:nvPicPr><pic:cNvPr id="' + mediaIndex + '" name="image' + mediaIndex + '"/><pic:cNvPicPr/></pic:nvPicPr>' +
+        '<pic:blipFill><a:blip r:embed="' + item.rid + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>' +
+        '<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' + cx + '" cy="' + cy + '"/></a:xfrm>' +
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic>' +
+        "</a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>";
+    }
+    var body = blocks.map(function(b){
+      if(b.type === "h") return docxPara(b.text, "Heading" + Math.min(3, b.level || 1));
+      if(b.type === "img") return imagePara(b.dataUrl);
+      if(b.type === "table"){
+        var rows = b.rows.map(function(r){
+          return "<w:tr>" + r.map(function(c){
+            return "<w:tc><w:tcPr><w:tcBorders>" +
+              ["top","left","bottom","right"].map(function(side){
+                return '<w:' + side + ' w:val="single" w:sz="6" w:color="B9CBD6"/>';
+              }).join("") + "</w:tcBorders></w:tcPr>" + docxPara(String(c == null ? "" : c)) + "</w:tc>";
+          }).join("") + "</w:tr>";
+        }).join("");
+        return '<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/></w:tblPr>' + rows + "</w:tbl>" + docxPara("");
+      }
+      if(b.type === "slide"){
+        return docxPara(b.title || "", "Heading2") +
+          (b.lines || []).map(function(l){ return docxPara(l); }).join("") +
+          (b.images || []).map(imagePara).join("");
+      }
+      return docxPara(b.text || "");
+    }).join("");
+    var exts = {};
+    media.forEach(function(item){ exts[item.ext] = item.ext === "jpg" ? "image/jpeg" : "image/" + item.ext; });
+    var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+      '<Default Extension="xml" ContentType="application/xml"/>' +
+      Object.keys(exts).map(function(e){
+        return '<Default Extension="' + e + '" ContentType="' + exts[e] + '"/>';
+      }).join("") +
+      '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+      '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
+      "</Types>";
+    var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+      "</Relationships>";
+    var docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+      media.map(function(item){
+        return '<Relationship Id="' + item.rid + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="' + item.name + '"/>';
+      }).join("") + "</Relationships>";
+    var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+      '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>' +
+      '<w:rPr><w:sz w:val="24"/></w:rPr></w:style>' +
+      [1,2,3].map(function(n){
+        return '<w:style w:type="paragraph" w:styleId="Heading' + n + '"><w:name w:val="heading ' + n + '"/>' +
+          '<w:pPr><w:keepNext/><w:spacing w:before="240" w:after="120"/></w:pPr>' +
+          '<w:rPr><w:b/><w:color w:val="075A86"/><w:sz w:val="' + (36 - n * 4) + '"/></w:rPr></w:style>';
+      }).join("") + "</w:styles>";
+    var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>' +
+      body +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>' +
+      '<w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134"/></w:sectPr>' +
+      "</w:body></w:document>";
+    var files = [
+      { name:"[Content_Types].xml", data:contentTypes },
+      { name:"_rels/.rels", data:rootRels },
+      { name:"word/document.xml", data:documentXml },
+      { name:"word/styles.xml", data:styles },
+      { name:"word/_rels/document.xml.rels", data:docRels }
+    ];
+    media.forEach(function(item){ files.push({ name:"word/" + item.name, data:item.bytes }); });
+    return zipStore(files);
+  });
+}
+function colName(idx){
+  var name = "";
+  idx++;
+  while(idx > 0){ var rem = (idx - 1) % 26; name = String.fromCharCode(65 + rem) + name; idx = Math.floor((idx - 1) / 26); }
+  return name;
+}
+function writeXlsx(sheets){
+  var sheetFiles = sheets.map(function(sheet, si){
+    var rows = sheet.rows.map(function(r, ri){
+      var cells = r.map(function(c, ci){
+        var ref = colName(ci) + (ri + 1);
+        var s = String(c == null ? "" : c);
+        if(s !== "" && isFinite(Number(s)) && /^-?\d+(\.\d+)?$/.test(s.trim())){
+          return '<c r="' + ref + '"><v>' + s.trim() + "</v></c>";
+        }
+        return '<c r="' + ref + '" t="inlineStr"><is><t xml:space="preserve">' + esc(s) + "</t></is></c>";
+      }).join("");
+      return '<row r="' + (ri + 1) + '">' + cells + "</row>";
+    }).join("");
+    return { name:"xl/worksheets/sheet" + (si + 1) + ".xml",
+      data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        "<sheetData>" + rows + "</sheetData></worksheet>" };
+  });
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    sheets.map(function(s, i){
+      return '<Override PartName="/xl/worksheets/sheet' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>';
+    }).join("") + "</Types>";
+  var rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>' +
+    "</Relationships>";
+  var workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+    sheets.map(function(s, i){
+      return '<sheet name="' + esc(s.name) + '" sheetId="' + (i + 1) + '" r:id="rId' + (i + 1) + '"/>';
+    }).join("") + "</sheets></workbook>";
+  var workbookRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map(function(s, i){
+      return '<Relationship Id="rId' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet' + (i + 1) + '.xml"/>';
+    }).join("") + "</Relationships>";
+  return zipStore([
+    { name:"[Content_Types].xml", data:contentTypes },
+    { name:"_rels/.rels", data:rootRels },
+    { name:"xl/workbook.xml", data:workbook },
+    { name:"xl/_rels/workbook.xml.rels", data:workbookRels }
+  ].concat(sheetFiles));
+}
+function pptxTextBox(id, name, x, y, cx, cy, paras, size, bold, color){
+  var rtl = paras.some(function(p){ return /[\u0600-\u06FF]/.test(p); });
+  return "<p:sp><p:nvSpPr><p:cNvPr id=\"" + id + "\" name=\"" + name + "\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr>" +
+    "<p:spPr><a:xfrm><a:off x=\"" + x + "\" y=\"" + y + "\"/><a:ext cx=\"" + cx + "\" cy=\"" + cy + "\"/></a:xfrm>" +
+    "<a:prstGeom prst=\"rect\"><a:avLst/></a:prstGeom></p:spPr>" +
+    "<p:txBody><a:bodyPr wrap=\"square\"><a:normAutofit/></a:bodyPr><a:lstStyle/>" +
+    paras.map(function(p){
+      return "<a:p><a:pPr" + (rtl ? ' rtl="1"' : "") + "/><a:r><a:rPr lang=\"ar-EG\" sz=\"" + size + "\"" +
+        (bold ? ' b="1"' : "") + "><a:solidFill><a:srgbClr val=\"" + color + "\"/></a:solidFill></a:rPr>" +
+        "<a:t>" + esc(p) + "</a:t></a:r></a:p>";
+    }).join("") + "</p:txBody></p:sp>";
+}
+function writePptx(slides, title){
+  if(!slides.length) slides = [{ title:title || "ABM", lines:[] }];
+  var theme = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="ABM"><a:themeElements>' +
+    '<a:clrScheme name="ABM"><a:dk1><a:sysClr val="windowText" lastClr="000000"/></a:dk1>' +
+    '<a:lt1><a:sysClr val="window" lastClr="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="123A52"/></a:dk2>' +
+    '<a:lt2><a:srgbClr val="EEF7FD"/></a:lt2><a:accent1><a:srgbClr val="0B7FB8"/></a:accent1>' +
+    '<a:accent2><a:srgbClr val="F2A81D"/></a:accent2><a:accent3><a:srgbClr val="0D93A1"/></a:accent3>' +
+    '<a:accent4><a:srgbClr val="075A86"/></a:accent4><a:accent5><a:srgbClr val="5B7180"/></a:accent5>' +
+    '<a:accent6><a:srgbClr val="B3261E"/></a:accent6><a:hlink><a:srgbClr val="0B7FB8"/></a:hlink>' +
+    '<a:folHlink><a:srgbClr val="075A86"/></a:folHlink></a:clrScheme>' +
+    '<a:fontScheme name="ABM"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont>' +
+    '<a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme>' +
+    "<a:fmtScheme name=\"ABM\"><a:fillStyleLst>" +
+    '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3) + "</a:fillStyleLst>" +
+    "<a:lnStyleLst>" + ('<a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln>').repeat(3) + "</a:lnStyleLst>" +
+    "<a:effectStyleLst>" + "<a:effectStyle><a:effectLst/></a:effectStyle>".repeat(3) + "</a:effectStyleLst>" +
+    "<a:bgFillStyleLst>" + '<a:solidFill><a:schemeClr val="phClr"/></a:solidFill>'.repeat(3) + "</a:bgFillStyleLst>" +
+    "</a:fmtScheme></a:themeElements></a:theme>";
+  var master = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+    'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
+    "<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id=\"1\" name=\"\"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>" +
+    "<p:grpSpPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"0\" cy=\"0\"/>" +
+    "<a:chOff x=\"0\" y=\"0\"/><a:chExt cx=\"0\" cy=\"0\"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>" +
+    '<p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" ' +
+    'accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/>' +
+    '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst>' +
+    '<p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>';
+  var layout = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+    'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1">' +
+    '<p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>' +
+    "<p:grpSpPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"0\" cy=\"0\"/>" +
+    "<a:chOff x=\"0\" y=\"0\"/><a:chExt cx=\"0\" cy=\"0\"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>" +
+    "<p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>";
+  var slideFiles = slides.map(function(slide, i){
+    var lines = (slide.lines || []).slice(0, 14);
+    var xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+      'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree>' +
+      '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr>' +
+      "<p:grpSpPr><a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"0\" cy=\"0\"/>" +
+      "<a:chOff x=\"0\" y=\"0\"/><a:chExt cx=\"0\" cy=\"0\"/></a:xfrm></p:grpSpPr>" +
+      pptxTextBox(2, "Title", 685800, 457200, 10820400, 1143000, [slide.title || ""], 3600, true, "075A86") +
+      pptxTextBox(3, "Body", 685800, 1828800, 10820400, 4572000, lines.length ? lines : [""], 2200, false, "102A3A") +
+      "</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>";
+    return { name:"ppt/slides/slide" + (i + 1) + ".xml", data:xml };
+  });
+  var slideRels = slides.map(function(slide, i){
+    return { name:"ppt/slides/_rels/slide" + (i + 1) + ".xml.rels",
+      data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>' +
+        "</Relationships>" };
+  });
+  var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>' +
+    '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>' +
+    '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>' +
+    '<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>' +
+    slides.map(function(s, i){
+      return '<Override PartName="/ppt/slides/slide' + (i + 1) + '.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/>';
+    }).join("") + "</Types>";
+  var presentation = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
+    'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">' +
+    '<p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst>' +
+    "<p:sldIdLst>" + slides.map(function(s, i){
+      return '<p:sldId id="' + (256 + i) + '" r:id="rId' + (i + 2) + '"/>';
+    }).join("") + "</p:sldIdLst>" +
+    '<p:sldSz cx="12192000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>';
+  var presRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>' +
+    slides.map(function(s, i){
+      return '<Relationship Id="rId' + (i + 2) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide' + (i + 1) + '.xml"/>';
+    }).join("") +
+    '<Relationship Id="rId' + (slides.length + 2) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="theme/theme1.xml"/>' +
+    "</Relationships>";
+  function relsXml(items){
+    return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + items + "</Relationships>";
+  }
+  return zipStore([
+    { name:"[Content_Types].xml", data:contentTypes },
+    { name:"_rels/.rels", data:relsXml('<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/>') },
+    { name:"ppt/presentation.xml", data:presentation },
+    { name:"ppt/_rels/presentation.xml.rels", data:presRels },
+    { name:"ppt/slideMasters/slideMaster1.xml", data:master },
+    { name:"ppt/slideMasters/_rels/slideMaster1.xml.rels", data:relsXml(
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>' +
+      '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/>') },
+    { name:"ppt/slideLayouts/slideLayout1.xml", data:layout },
+    { name:"ppt/slideLayouts/_rels/slideLayout1.xml.rels", data:relsXml(
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/>') },
+    { name:"ppt/theme/theme1.xml", data:theme }
+  ].concat(slideFiles, slideRels));
+}
+function blocksToSlides(blocks, title){
+  var slides = [], current = null;
+  blocks.forEach(function(b){
+    if(b.type === "slide"){ slides.push(b); current = null; return; }
+    if(b.type === "h" && (b.level || 1) <= 2){
+      current = { type:"slide", title:b.text, lines:[], images:[] };
+      slides.push(current);
+      return;
+    }
+    if(!current){
+      current = { type:"slide", title:title || "ABM", lines:[], images:[] };
+      slides.push(current);
+    }
+    if(b.type === "img") current.images.push(b.dataUrl);
+    else if(b.type === "table") b.rows.forEach(function(r){ current.lines.push(r.join(" | ")); });
+    else if(b.text) current.lines.push(b.text);
+    if(current.lines.length >= 12) current = null;
+  });
+  return slides.length ? slides : [{ type:"slide", title:title || "ABM", lines:[], images:[] }];
+}
+function writeEpub(blocks, title){
+  var uid = "abm-" + Date.now();
+  var chapter = '<?xml version="1.0" encoding="utf-8"?>' +
+    '<html xmlns="http://www.w3.org/1999/xhtml"><head><title>' + esc(title) + "</title>" +
+    "<style>body{font-family:serif;line-height:1.8}img{max-width:100%}table{border-collapse:collapse}" +
+    "th,td{border:1px solid #999;padding:6px}</style></head><body>" +
+    blocksToHtmlBody(blocks) + "</body></html>";
+  var opf = '<?xml version="1.0" encoding="utf-8"?>' +
+    '<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="2.0">' +
+    '<metadata xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:opf="http://www.idpf.org/2007/opf">' +
+    "<dc:title>" + esc(title) + '</dc:title><dc:language>ar</dc:language>' +
+    '<dc:identifier id="bookid">' + uid + "</dc:identifier></metadata>" +
+    '<manifest><item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>' +
+    '<item id="chapter" href="chapter.xhtml" media-type="application/xhtml+xml"/></manifest>' +
+    '<spine toc="ncx"><itemref idref="chapter"/></spine></package>';
+  var ncx = '<?xml version="1.0" encoding="utf-8"?>' +
+    '<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1"><head>' +
+    '<meta name="dtb:uid" content="' + uid + '"/></head><docTitle><text>' + esc(title) + "</text></docTitle>" +
+    '<navMap><navPoint id="n1" playOrder="1"><navLabel><text>' + esc(title) + "</text></navLabel>" +
+    '<content src="chapter.xhtml"/></navPoint></navMap></ncx>';
+  return zipStore([
+    { name:"mimetype", data:"application/epub+zip" },
+    { name:"META-INF/container.xml", data:'<?xml version="1.0"?>' +
+      '<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles>' +
+      '<rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>' },
+    { name:"OEBPS/content.opf", data:opf },
+    { name:"OEBPS/toc.ncx", data:ncx },
+    { name:"OEBPS/chapter.xhtml", data:chapter }
+  ]);
+}
+function writeRtf(blocks){
+  function rtfText(s){
+    return String(s).split("").map(function(c){
+      var code = c.charCodeAt(0);
+      if(c === "\\" || c === "{" || c === "}") return "\\" + c;
+      if(c === "\n") return "\\par ";
+      if(code > 127) return "\\u" + (code > 32767 ? code - 65536 : code) + "?";
+      return c;
+    }).join("");
+  }
+  var body = blocks.map(function(b){
+    if(b.type === "table") return b.rows.map(function(r){ return r.join(" | "); }).join("\n");
+    if(b.type === "slide") return (b.title || "") + "\n" + (b.lines || []).join("\n");
+    return b.text || "";
+  }).filter(Boolean).map(function(p){
+    return "{\\pard " + rtfText(p) + "\\par}";
+  }).join("\n");
+  return "{\\rtf1\\ansi\\ansicpg1256\\deff0 {\\fonttbl{\\f0 Arial;}}\\f0\\fs24\n" + body + "\n}";
+}
+
+/* ---------- كتابة PDF (صفحات مرسومة، العربي بيظهر صح) ---------- */
+function wrapCanvasText(ctx, text, maxWidth){
+  var lines = [];
+  String(text).split("\n").forEach(function(para){
+    var words = para.split(/\s+/).filter(Boolean);
+    if(!words.length){ lines.push(""); return; }
+    var line = "";
+    words.forEach(function(word){
+      var test = line ? line + " " + word : word;
+      if(ctx.measureText(test).width > maxWidth && line){
+        lines.push(line); line = word;
+      } else line = test;
+      while(ctx.measureText(line).width > maxWidth && line.length > 1){
+        var cut = line.length - 1;
+        while(cut > 1 && ctx.measureText(line.slice(0, cut)).width > maxWidth) cut--;
+        lines.push(line.slice(0, cut));
+        line = line.slice(cut);
+      }
+    });
+    if(line) lines.push(line);
+  });
+  return lines;
+}
+function renderPdfPages(blocks, title){
+  var W = 1240, H = 1754, M = 92, maxW = W - M * 2;
+  var pages = [];
+  var canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d");
+  var y = M;
+  function newPage(){
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+    y = M;
+  }
+  function finishPage(){
+    return new Promise(function(resolve){
+      canvas.toBlob(function(blob){
+        blob.arrayBuffer().then(function(ab){ resolve(new Uint8Array(ab)); });
+      }, "image/jpeg", 0.86);
+    });
+  }
+  function ensure(height){
+    if(y + height > H - M){
+      return finishPage().then(function(page){ pages.push(page); newPage(); });
+    }
+    return Promise.resolve();
+  }
+  function drawText(text, size, bold, color, gapAfter){
+    ctx.font = (bold ? "700 " : "400 ") + size + "px system-ui, Tahoma, Arial, sans-serif";
+    var lines = wrapCanvasText(ctx, text, maxW);
+    var lineH = Math.round(size * 1.55);
+    var chain = Promise.resolve();
+    lines.forEach(function(line){
+      chain = chain.then(function(){ return ensure(lineH); }).then(function(){
+        var rtl = /[\u0600-\u06FF]/.test(line);
+        ctx.font = (bold ? "700 " : "400 ") + size + "px system-ui, Tahoma, Arial, sans-serif";
+        ctx.fillStyle = color;
+        ctx.direction = rtl ? "rtl" : "ltr";
+        ctx.textAlign = rtl ? "right" : "left";
+        ctx.fillText(line, rtl ? W - M : M, y + size);
+        y += lineH;
+      });
+    });
+    return chain.then(function(){ y += gapAfter || 0; });
+  }
+  function drawImage(dataUrl){
+    return imageSize(dataUrl).then(function(size){
+      var w = Math.min(maxW, size.w * 1.6);
+      var h = w * size.h / Math.max(1, size.w);
+      if(h > H - M * 2){ h = H - M * 2; w = h * size.w / Math.max(1, size.h); }
+      return ensure(h + 18).then(function(){
+        return new Promise(function(resolve){
+          var img = new Image();
+          img.onload = function(){
+            ctx.drawImage(img, (W - w) / 2, y, w, h);
+            y += h + 18;
+            resolve();
+          };
+          img.onerror = function(){ resolve(); };
+          img.src = dataUrl;
+        });
+      });
+    });
+  }
+  function drawTable(rows){
+    if(!rows.length) return Promise.resolve();
+    var cols = Math.max.apply(null, rows.map(function(r){ return r.length; }).concat([1]));
+    var colW = maxW / cols;
+    var chain = Promise.resolve();
+    rows.forEach(function(row, ri){
+      chain = chain.then(function(){
+        ctx.font = (ri === 0 ? "700 " : "400 ") + "30px system-ui, Tahoma, Arial, sans-serif";
+        var cellLines = [];
+        for(var ci = 0; ci < cols; ci++){
+          cellLines.push(wrapCanvasText(ctx, String(row[ci] == null ? "" : row[ci]), colW - 22));
+        }
+        var lineCount = Math.max.apply(null, cellLines.map(function(l){ return l.length; }).concat([1]));
+        var rowH = lineCount * 44 + 20;
+        return ensure(rowH).then(function(){
+          var rtl = /[\u0600-\u06FF]/.test(row.join(" "));
+          for(var ci2 = 0; ci2 < cols; ci2++){
+            var x = rtl ? W - M - (ci2 + 1) * colW : M + ci2 * colW;
+            ctx.fillStyle = ri === 0 ? "#e8f4fc" : "#ffffff";
+            ctx.fillRect(x, y, colW, rowH);
+            ctx.strokeStyle = "#b9cbd6"; ctx.lineWidth = 2;
+            ctx.strokeRect(x, y, colW, rowH);
+            ctx.fillStyle = "#102a3a";
+            ctx.font = (ri === 0 ? "700 " : "400 ") + "30px system-ui, Tahoma, Arial, sans-serif";
+            ctx.direction = rtl ? "rtl" : "ltr";
+            ctx.textAlign = rtl ? "right" : "left";
+            cellLines[ci2].forEach(function(line, li){
+              ctx.fillText(line, rtl ? x + colW - 11 : x + 11, y + 38 + li * 44);
+            });
+          }
+          y += rowH;
+        });
+      });
+    });
+    return chain.then(function(){ y += 22; });
+  }
+  newPage();
+  var chain = Promise.resolve();
+  if(title) chain = chain.then(function(){ return drawText(title, 44, true, "#075a86", 26); });
+  blocks.forEach(function(b){
+    chain = chain.then(function(){
+      if(b.type === "h") return drawText(b.text, b.level === 1 ? 42 : 36, true, "#075a86", 16);
+      if(b.type === "img") return drawImage(b.dataUrl);
+      if(b.type === "table") return drawTable(b.rows);
+      if(b.type === "slide"){
+        return ensure(120).then(function(){
+          return drawText(b.title || "", 40, true, "#075a86", 14);
+        }).then(function(){
+          var inner = Promise.resolve();
+          (b.lines || []).forEach(function(line){
+            inner = inner.then(function(){ return drawText("• " + line, 32, false, "#102a3a", 8); });
+          });
+          (b.images || []).forEach(function(url){
+            inner = inner.then(function(){ return drawImage(url); });
+          });
+          return inner;
+        });
+      }
+      return drawText(b.text || "", 32, false, "#102a3a", 18);
+    });
+  });
+  return chain.then(finishPage).then(function(last){
+    pages.push(last);
+    return pages;
+  });
+}
+function buildPdfFromJpegs(pages){
+  // A4: 595x842 نقطة
+  var objects = [];
+  function addObject(body){ objects.push(body); return objects.length; }
+  var catalogId = 1, pagesId = 2;
+  objects[0] = null; objects[1] = null;
+  var pageIds = [];
+  pages.forEach(function(jpeg){
+    var imageId = addObject(null);
+    var contentId = addObject(null);
+    var pageId = addObject(null);
+    pageIds.push(pageId);
+    var imgHead = "<< /Type /XObject /Subtype /Image /Width 1240 /Height 1754 " +
+      "/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpeg.length + " >>\nstream\n";
+    objects[imageId - 1] = [utf8Bytes(imgHead), jpeg, utf8Bytes("\nendstream")];
+    var content = "q 595 0 0 842 0 0 cm /Im" + imageId + " Do Q";
+    objects[contentId - 1] = ["<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream"];
+    objects[pageId - 1] = ["<< /Type /Page /Parent " + pagesId + " 0 R /MediaBox [0 0 595 842] " +
+      "/Resources << /XObject << /Im" + imageId + " " + imageId + " 0 R >> >> " +
+      "/Contents " + contentId + " 0 R >>"];
+  });
+  objects[catalogId - 1] = ["<< /Type /Catalog /Pages " + pagesId + " 0 R >>"];
+  objects[pagesId - 1] = ["<< /Type /Pages /Kids [" +
+    pageIds.map(function(id){ return id + " 0 R"; }).join(" ") +
+    "] /Count " + pageIds.length + " >>"];
+  var chunks = [utf8Bytes("%PDF-1.4\n")];
+  var offsets = [0];
+  var pos = chunks[0].length;
+  objects.forEach(function(body, i){
+    offsets.push(pos);
+    var head = utf8Bytes((i + 1) + " 0 obj\n");
+    chunks.push(head); pos += head.length;
+    body.forEach(function(part){
+      var bytes = typeof part === "string" ? utf8Bytes(part) : part;
+      chunks.push(bytes); pos += bytes.length;
+    });
+    var tail = utf8Bytes("\nendobj\n");
+    chunks.push(tail); pos += tail.length;
+  });
+  var xrefPos = pos;
+  var xref = "xref\n0 " + (objects.length + 1) + "\n0000000000 65535 f \n";
+  for(var i = 1; i <= objects.length; i++){
+    var off = String(offsets[i]);
+    while(off.length < 10) off = "0" + off;
+    xref += off + " 00000 n \n";
+  }
+  xref += "trailer\n<< /Size " + (objects.length + 1) + " /Root " + catalogId + " 0 R >>\n" +
+    "startxref\n" + xrefPos + "\n%%EOF";
+  chunks.push(utf8Bytes(xref));
+  return new Blob(chunks, { type:"application/pdf" });
+}
+function writePdf(blocks, title){
+  return renderPdfPages(blocks, title).then(buildPdfFromJpegs);
+}
+
+/* ---------- صور وصوت وفيديو ---------- */
+function loadImageFromBlob(blob){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(blob);
+    var img = new Image();
+    img.onload = function(){ resolve({ img:img, url:url }); };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error("image")); };
+    img.src = url;
+  });
+}
+function canvasToBlob(canvas, mime, quality){
+  return new Promise(function(resolve, reject){
+    canvas.toBlob(function(blob){
+      if(blob && blob.type === mime) resolve(blob);
+      else reject(new Error("canvas-format"));
+    }, mime, quality);
+  });
+}
+function convertImage(file, to){
+  return loadImageFromBlob(file).then(function(loaded){
+    var w = loaded.img.naturalWidth || 1024;
+    var h = loaded.img.naturalHeight || 1024;
+    var scale = Math.min(1, 4096 / Math.max(w, h));
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(w * scale));
+    canvas.height = Math.max(1, Math.round(h * scale));
+    var ctx = canvas.getContext("2d");
+    if(to === "jpg"){ ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.drawImage(loaded.img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(loaded.url);
+    return canvasToBlob(canvas, convMime(to), 0.92);
+  });
+}
+function encodeWav(audioBuffer){
+  var channels = Math.min(2, audioBuffer.numberOfChannels);
+  var rate = audioBuffer.sampleRate;
+  var length = audioBuffer.length * channels * 2 + 44;
+  var buffer = new ArrayBuffer(length);
+  var view = new DataView(buffer);
+  function writeStr(offset, str){
+    for(var i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+  }
+  writeStr(0, "RIFF"); view.setUint32(4, length - 8, true); writeStr(8, "WAVE");
+  writeStr(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true); view.setUint32(24, rate, true);
+  view.setUint32(28, rate * channels * 2, true); view.setUint16(32, channels * 2, true);
+  view.setUint16(34, 16, true); writeStr(36, "data"); view.setUint32(40, length - 44, true);
+  var channelData = [];
+  for(var c = 0; c < channels; c++) channelData.push(audioBuffer.getChannelData(c));
+  var offset = 44;
+  for(var i = 0; i < audioBuffer.length; i++){
+    for(var ch = 0; ch < channels; ch++){
+      var sample = Math.max(-1, Math.min(1, channelData[ch][i]));
+      view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+      offset += 2;
+    }
+  }
+  return new Blob([buffer], { type:"audio/wav" });
+}
+function convertAudioToWav(file){
+  var AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if(!AudioCtx) return Promise.reject(new Error("audio"));
+  return file.arrayBuffer().then(function(buf){
+    var ctx = new AudioCtx();
+    return ctx.decodeAudioData(buf).then(function(decoded){
+      var blob = encodeWav(decoded);
+      if(ctx.close) ctx.close();
+      return blob;
+    });
+  });
+}
+function videoPoster(file, to){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var video = document.createElement("video");
+    video.muted = true; video.playsInline = true; video.preload = "auto";
+    var done = false;
+    function fail(){ if(!done){ done = true; URL.revokeObjectURL(url); reject(new Error("video")); } }
+    video.onerror = fail;
+    video.onloadeddata = function(){
+      try{ video.currentTime = Math.min(0.5, (video.duration || 1) / 2); }catch(e){}
+    };
+    video.onseeked = function(){
+      if(done) return; done = true;
+      var canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth || 1280;
+      canvas.height = video.videoHeight || 720;
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      canvasToBlob(canvas, convMime(to), 0.92).then(resolve, reject);
+    };
+    setTimeout(fail, 20000);
+    video.src = url;
+  });
+}
+
+/* ---------- التحويل نفسه ---------- */
+function extractModel(file, from){
+  var title = convBaseName(file.name);
+  if(from === "xlsx"){
+    return file.arrayBuffer().then(extractXlsx).then(function(sheets){
+      return { title:title, sheets:sheets, blocks:sheetsToBlocks(sheets) };
+    });
+  }
+  if(from === "csv" || from === "tsv"){
+    return file.arrayBuffer().then(function(ab){
+      var text = decodeText(new Uint8Array(ab));
+      var firstLine = text.split(/\r?\n/)[0] || "";
+      var delim = from === "tsv" ? "\t" :
+        (firstLine.split(";").length > firstLine.split(",").length ? ";" : ",");
+      var rows = parseCsv(text, delim);
+      var sheets = [{ name:title.slice(0, 28) || "Sheet", rows:rows }];
+      return { title:title, sheets:sheets, blocks:sheetsToBlocks(sheets) };
+    });
+  }
+  if(from === "json"){
+    return file.arrayBuffer().then(function(ab){
+      var data = JSON.parse(decodeText(new Uint8Array(ab)));
+      var rows = objectsToRows(data);
+      var sheets = [{ name:title.slice(0, 28) || "Sheet", rows:rows }];
+      return { title:title, data:data, sheets:sheets,
+               blocks:[{ type:"p", text:JSON.stringify(data, null, 2) }] };
+    });
+  }
+  if(from === "xml"){
+    return file.arrayBuffer().then(function(ab){
+      var text = decodeText(new Uint8Array(ab));
+      var doc = parseXml(text);
+      var root = doc.documentElement;
+      var data = {};
+      if(root) data[root.localName] = xmlToObject(root);
+      var rows = objectsToRows(data);
+      return { title:title, data:data, sheets:[{ name:title.slice(0, 28) || "Sheet", rows:rows }],
+               blocks:textToBlocks(text) };
+    });
+  }
+  if(from === "docx" || from === "pptx" || from === "epub" || from === "pdf"){
+    return file.arrayBuffer().then(function(buf){
+      var job = from === "docx" ? extractDocx(buf)
+        : from === "pptx" ? extractPptx(buf)
+        : from === "epub" ? extractEpub(buf)
+        : extractPdfBlocks(buf);
+      return job.then(function(blocks){ return { title:title, blocks:blocks }; });
+    });
+  }
+  if(from === "html"){
+    return file.arrayBuffer().then(function(ab){
+      var blocks = htmlToBlocks(decodeText(new Uint8Array(ab)));
+      return { title:title, blocks:blocks };
+    });
+  }
+  if(from === "md"){
+    return file.arrayBuffer().then(function(ab){
+      var blocks = htmlToBlocks(mdHtml(decodeText(new Uint8Array(ab))));
+      return { title:title, blocks:blocks };
+    });
+  }
+  if(from === "rtf"){
+    return file.arrayBuffer().then(function(ab){
+      var blocks = textToBlocks(rtfToText(decodeText(new Uint8Array(ab))));
+      return { title:title, blocks:blocks };
+    });
+  }
+  if(from === "txt"){
+    return file.arrayBuffer().then(function(ab){
+      var blocks = textToBlocks(decodeText(new Uint8Array(ab)));
+      return { title:title, blocks:blocks };
+    });
+  }
+  return Promise.reject(new Error("unsupported-input"));
+}
+function modelSheets(model){
+  return model.sheets || blocksToSheets(model.blocks || [], model.title);
+}
+function convertFile(file, from, to){
+  from = convNormExt(from); to = convNormExt(to);
+  var title = convBaseName(file.name);
+  if(to === "zip"){
+    return file.arrayBuffer().then(function(ab){
+      return zipStore([{ name:file.name, data:new Uint8Array(ab) }]);
+    });
+  }
+  var cat = convCategory(from);
+  if(cat === "image"){
+    if(["png","jpg","webp"].indexOf(to) >= 0) return convertImage(file, to);
+    return blobToDataUrl(file).then(function(dataUrl){
+      var blocks = [{ type:"img", dataUrl:dataUrl }];
+      if(to === "pdf") return writePdf(blocks, "");
+      if(to === "docx") return writeDocx(blocks, title);
+      if(to === "html") return new Blob([htmlDocument(title, blocks)], { type:"text/html" });
+      if(to === "svg"){
+        return imageSize(dataUrl).then(function(size){
+          var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + size.w + '" height="' + size.h +
+            '" viewBox="0 0 ' + size.w + " " + size.h + '"><image width="' + size.w + '" height="' + size.h +
+            '" href="' + dataUrl + '"/></svg>';
+          return new Blob([svg], { type:"image/svg+xml" });
+        });
+      }
+      throw new Error("unsupported-output");
+    });
+  }
+  if(cat === "audio"){
+    if(to === "wav") return convertAudioToWav(file);
+    return Promise.reject(new Error("unsupported-output"));
+  }
+  if(cat === "video"){
+    if(to === "jpg" || to === "png") return videoPoster(file, to);
+    if(to === "wav") return convertAudioToWav(file);
+    return Promise.reject(new Error("unsupported-output"));
+  }
+  if(cat === "zip"){
+    return file.arrayBuffer().then(function(buf){
+      var entries = readZipEntries(buf).filter(function(e){ return !/\/$/.test(e.name); });
+      var rows = [["File", "Size"]].concat(entries.map(function(e){ return [e.name, fmtSize(e.size)]; }));
+      var blocks = [{ type:"h", level:1, text:title }, { type:"table", rows:rows }];
+      if(to === "txt") return new Blob([blocksToText(blocks)], { type:"text/plain" });
+      if(to === "html") return new Blob([htmlDocument(title, blocks)], { type:"text/html" });
+      throw new Error("unsupported-output");
+    });
+  }
+  return extractModel(file, from).then(function(model){
+    var blocks = model.blocks || [];
+    switch(to){
+      case "txt": return new Blob([blocksToText(blocks)], { type:"text/plain" });
+      case "md": return new Blob([blocksToMd(blocks)], { type:"text/markdown" });
+      case "html": return new Blob([htmlDocument(title, blocks)], { type:"text/html" });
+      case "rtf": return new Blob([writeRtf(blocks)], { type:"application/rtf" });
+      case "docx": return writeDocx(blocks, title);
+      case "pdf": return writePdf(blocks, title);
+      case "epub": return writeEpub(blocks, title);
+      case "pptx": return writePptx(blocksToSlides(blocks, title), title);
+      case "xlsx": return writeXlsx(modelSheets(model));
+      case "csv": return new Blob(["\ufeff" + rowsToCsv(modelSheets(model)[0].rows, ",")], { type:"text/csv" });
+      case "tsv": return new Blob([rowsToCsv(modelSheets(model)[0].rows, "\t")], { type:"text/tab-separated-values" });
+      case "json": {
+        var data = model.data !== undefined ? model.data
+          : (model.sheets ? rowsToObjects(model.sheets[0].rows)
+             : blocks.map(function(b){ return b.text || ""; }).filter(Boolean));
+        return new Blob([JSON.stringify(data, null, 2)], { type:"application/json" });
+      }
+      case "xml": {
+        var rows = modelSheets(model)[0].rows;
+        var objects = rowsToObjects(rows);
+        var xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rows>\n' + objects.map(function(o){
+          return "  <row>" + Object.keys(o).map(function(k){
+            var tag = k.replace(/[^\w.-]/g, "_") || "col";
+            return "<" + tag + ">" + esc(o[k]) + "</" + tag + ">";
+          }).join("") + "</row>";
+        }).join("\n") + "\n</rows>";
+        return new Blob([xml], { type:"application/xml" });
+      }
+      default: throw new Error("unsupported-output");
+    }
+  });
+}
+window.__abmConvert = { convertFile:convertFile, outputsFor:convOutputsFor, category:convCategory };
+
+/* ---------- واجهة التحويل ---------- */
+var convFile = null, convResultUrl = null;
+function convFillSelect(sel, values, selected){
+  sel.innerHTML = "";
+  values.forEach(function(v){
+    var opt = document.createElement("option");
+    opt.value = v; opt.textContent = v.toUpperCase();
+    sel.appendChild(opt);
+  });
+  if(values.indexOf(selected) >= 0) sel.value = selected;
+}
+function convRefreshOutputs(){
+  var from = $("convFrom").value;
+  var outputs = convOutputsFor(from);
+  var previous = $("convTo").value;
+  convFillSelect($("convTo"), outputs, outputs.indexOf(previous) >= 0 ? previous : outputs[0]);
+  $("convBtn").disabled = !convFile || !outputs.length;
+}
+function convSetFile(file){
+  convFile = file;
+  var nameEl = $("convFileName");
+  nameEl.textContent = "📄 " + file.name + " · " + fmtSize(file.size);
+  nameEl.classList.remove("hidden");
+  var ext = convNormExt(extOf(file.name));
+  var fromSel = $("convFrom");
+  if(CONV_INPUTS.indexOf(ext) < 0 && ext){
+    convFillSelect(fromSel, CONV_INPUTS.concat([ext]), ext);
+  } else {
+    convFillSelect(fromSel, CONV_INPUTS, ext || "txt");
+  }
+  $("convStatus").textContent = "";
+  $("convDownload").classList.add("hidden");
+  convRefreshOutputs();
+}
+function initConverter(){
+  if(!$("convFrom")) return;
+  convFillSelect($("convFrom"), CONV_INPUTS, "pdf");
+  convRefreshOutputs();
+  $("convPickBtn").addEventListener("click", function(){ $("convFileInput").click(); });
+  $("convFileInput").addEventListener("change", function(e){
+    var f = e.target.files[0];
+    e.target.value = "";
+    if(f) convSetFile(f);
+  });
+  $("convFrom").addEventListener("change", convRefreshOutputs);
+  $("convTo").addEventListener("change", function(){
+    $("convDownload").classList.add("hidden");
+    $("convStatus").textContent = "";
+  });
+  $("convBtn").addEventListener("click", function(){
+    if(!convFile) return;
+    var from = $("convFrom").value, to = $("convTo").value;
+    var btn = $("convBtn"), status = $("convStatus"), link = $("convDownload");
+    btn.disabled = true;
+    link.classList.add("hidden");
+    status.textContent = t("converting", { from:from.toUpperCase(), to:to.toUpperCase() });
+    convertFile(convFile, from, to).then(function(blob){
+      if(convResultUrl) URL.revokeObjectURL(convResultUrl);
+      convResultUrl = URL.createObjectURL(blob);
+      var outName = convBaseName(convFile.name) + "." + to;
+      link.href = convResultUrl;
+      link.download = outName;
+      link.textContent = t("convDownload") + " (" + outName + " · " + fmtSize(blob.size) + ")";
+      link.classList.remove("hidden");
+      status.textContent = t("converted");
+      btn.disabled = false;
+    }).catch(function(err){
+      status.textContent = err && err.message === "pdf-no-text" ? t("convPdfNoText") : t("convFail");
+      btn.disabled = false;
+    });
+  });
+}
+initConverter();
+
+/* بعد رفع الملف: اختيار فتحه أو تحويله */
+var pendingFile = null;
+function showFileChoice(file){
+  pendingFile = file;
+  $("choiceFileName").textContent = "📄 " + file.name + " · " + fmtSize(file.size);
+  $("fileChoice").classList.remove("hidden");
+  $("fileChoice").scrollIntoView({ behavior:"smooth", block:"center" });
+}
+$("choiceOpenBtn").addEventListener("click", function(){
+  if(!pendingFile) return;
+  var file = pendingFile; pendingFile = null;
+  $("fileChoice").classList.add("hidden");
+  savedScroll = 0;
+  openFile(file, true);
+});
+$("choiceConvertBtn").addEventListener("click", function(){
+  if(!pendingFile) return;
+  var file = pendingFile; pendingFile = null;
+  $("fileChoice").classList.add("hidden");
+  convSetFile(file);
+  $("convertSection").scrollIntoView({ behavior:"smooth", block:"start" });
+});
+$("choiceCancelBtn").addEventListener("click", function(){
+  pendingFile = null;
+  $("fileChoice").classList.add("hidden");
+});
+
+
 /* ================= الأحداث ================= */
 var langSel=$("langSelect"); if(langSel) langSel.addEventListener("change",function(){ applyLanguage(langSel.value,true); });
 $("pickFileBtn").addEventListener("click", function(){ $("fileInput").click(); });
+$("rateBtn").addEventListener("click", function(){
+  if(ABM_PLAY_PACKAGE){
+    window.open("https://play.google.com/store/apps/details?id=" +
+      encodeURIComponent(ABM_PLAY_PACKAGE), "_blank", "noopener");
+    return;
+  }
+  var hint = $("rateHint");
+  hint.textContent = t("rateSoon");
+  hint.classList.remove("hidden");
+});
 $("changeBtn").addEventListener("click", function(){ setStatus(""); showStart(); });
 $("backBtn").addEventListener("click", function(){
   startEl.classList.add("hidden");
@@ -1491,7 +3595,7 @@ $("backBtn").addEventListener("click", function(){
 $("fileInput").addEventListener("change", function(e){
   var f = e.target.files[0];
   e.target.value = "";
-  if(f){ savedScroll = 0; openFile(f, true); }
+  if(f){ showFileChoice(f); }
 });
 $("clearBtn").addEventListener("click", function(){
   var btn = $("clearBtn");
@@ -1502,7 +3606,8 @@ $("clearBtn").addEventListener("click", function(){
     return;
   }
   clearTimeout(clearTimer); clearArmed = false; btn.textContent = t("clear");
-  Promise.all([idbDel("last"), idbDel("meta")]).then(function(){
+  Promise.all([idbDel("last"), idbDel("meta"), idbDel("recent")]).then(function(){
+    recentFiles = []; renderRecent();
     btn.classList.add("hidden");
     savedScroll = 0;
     setStatus(t("cleared"));
@@ -1562,9 +3667,17 @@ if("launchQueue" in window && window.launchQueue && window.launchQueue.setConsum
 /* ================= البداية: افتح آخر ملف لوحده ================= */
 (function init(){
   Promise.all([idbGet("meta").catch(function(){ return null; }),
-               idbGet("last").catch(function(){ return null; })])
+               idbGet("last").catch(function(){ return null; }),
+               idbGet("recent").catch(function(){ return null; })])
   .then(function(res){
     var meta = res[0], last = res[1];
+    recentFiles = normalizeRecent(res[2]);
+    if(!recentFiles.length && last && last.kind === "file" && last.file){
+      recentFiles = [recentItem(last.file, Date.now())];
+      persistRecent(recentFiles).catch(function(){});
+    }
+    renderRecent();
+    if(recentFiles.length) $("clearBtn").classList.remove("hidden");
     if(meta){
       if(meta.fontScale) fontScale = meta.fontScale;
       if(meta.scroll) savedScroll = meta.scroll;
