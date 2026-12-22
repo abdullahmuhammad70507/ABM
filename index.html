@@ -1582,7 +1582,18 @@ if("launchQueue" in window && window.launchQueue && window.launchQueue.setConsum
   var deferred=null, btn=document.getElementById('installBtn'), hint=document.getElementById('installHint');
   function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
   if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
+    // Auto-update like OWNWRLD: always check for a new version, and reload
+    // once when it takes control — no need to uninstall/reinstall.
+    var hadController=!!navigator.serviceWorker.controller, reloaded=false;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(hadController && !reloaded){ reloaded=true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(function(reg){
+      reg.update().catch(function(){});
+      document.addEventListener('visibilitychange',function(){
+        if(document.visibilityState==='visible') reg.update().catch(function(){});
+      });
+    }).catch(function(){});
   }
   if(standalone()){ btn.classList.add('hidden'); return; }
   window.addEventListener('beforeinstallprompt',function(e){
