@@ -1,0 +1,1490 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b7fb8">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ABM">
+<link rel="icon" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>ABM | قارئ الملفات</title>
+<style>
+  :root{
+    --bg:#e8f4fc; --surface:#fffdf6; --surface2:#eef7fd; --ink:#102a3a; --muted:#5b7180;
+    --line:#cfe3f0; --teal:#0b7fb8; --teal-dark:#075a86; --navy:#123a52; --amber:#f2a81d;
+    --amber-ink:#3d2a00; --danger:#b3261e; --mark:#ffe08a; --mark-active:#f2a81d;
+    --shadow:0 10px 30px rgba(10,45,60,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c161d; --surface:#14242e; --surface2:#1a2f3b; --ink:#eef6f8; --muted:#a7bfca;
+      --line:#2b4553; --teal:#19a7b4; --teal-dark:#0d7d89; --navy:#0e2c40; --amber:#f5b63f;
+      --mark:#7a5b00; --mark-active:#f2a81d; --shadow:0 10px 30px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;
+    display:flex; flex-direction:column; height:100dvh;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{font:inherit}
+  button{cursor:pointer; border:0; border-radius:14px; min-height:44px; padding:10px 16px;
+    background:var(--surface2); color:var(--ink); border:1px solid var(--line); font-weight:700}
+  button:active{transform:scale(.98)}
+  button.primary{background:var(--teal); border-color:var(--teal); color:#fff}
+  button.amber{background:var(--amber); border-color:var(--amber); color:var(--amber-ink)}
+  button.danger{color:var(--danger)}
+  button:disabled{opacity:.45; cursor:default}
+  .hidden{display:none !important}
+
+  header{
+    display:flex; align-items:center; gap:10px; padding:10px 14px;
+    background:var(--surface); border-bottom:1px solid var(--line); flex:0 0 auto;
+  }
+  header .logo{width:44px; height:44px; flex:0 0 auto}
+  header .brand{line-height:1.15; min-width:0}
+  header .brand b{font-size:22px; letter-spacing:2px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ header .brand b{color:var(--teal)} }
+  header .brand span{display:block; font-size:13px; color:var(--muted); font-weight:700}
+  header .spacer{flex:1}
+  header button{padding:8px 12px; font-size:14px}
+
+  main{flex:1; min-height:0; display:flex; flex-direction:column}
+
+  /* ===== شاشة البداية ===== */
+  #start{flex:1; overflow:auto; display:flex; flex-direction:column; align-items:center;
+    justify-content:flex-start; text-align:center; padding:24px 18px 34px; gap:6px}
+  #start>*{flex:0 0 auto}
+  #start .logo-big{width:100px; height:100px; margin-top:auto; filter:drop-shadow(0 12px 22px rgba(8,60,75,.28))}
+  #start h1{margin:6px 0 0; font-size:40px; letter-spacing:6px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ #start h1{color:var(--teal)} }
+  #start .sub{margin:0 0 18px; font-size:18px; font-weight:700; color:var(--muted)}
+  .big-btns{display:flex; flex-direction:column; gap:14px; width:100%; max-width:420px}
+  .big-btns button{min-height:68px; font-size:20px; border-radius:18px; box-shadow:var(--shadow)}
+  .big-btns .hint{display:block; font-size:13px; font-weight:600; opacity:.85; margin-top:2px}
+  #backBtn{min-height:52px; font-size:16px}
+  .privacy{margin:20px 0 0; font-size:15px; font-weight:700; color:var(--teal-dark);
+    background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:12px 16px; max-width:460px}
+  @media (prefers-color-scheme: dark){ .privacy{color:var(--teal)} }
+  .formats{margin:14px 0 0; max-width:560px; color:var(--muted); font-size:13px; line-height:1.9}
+  .formats .chip{display:inline-block; background:var(--surface); border:1px solid var(--line);
+    border-radius:999px; padding:1px 10px; margin:2px; font-weight:700; color:var(--ink); direction:ltr}
+  #downloadBtn{margin-top:18px; margin-bottom:auto; min-height:52px; font-size:16px}
+
+  /* ===== شريط الأدوات ===== */
+  #toolbar{flex:0 0 auto; background:var(--surface); border-bottom:1px solid var(--line); padding:8px 10px}
+  #fileName{font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    direction:ltr; text-align:right; margin-bottom:8px}
+  .tools{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+  .tools button{min-height:44px; padding:8px 13px; font-size:15px}
+  .searchbox{display:flex; gap:8px; flex:1 1 220px; min-width:0}
+  .searchbox input{flex:1; min-width:0; min-height:44px; border-radius:14px; border:1px solid var(--line);
+    background:var(--surface2); color:var(--ink); padding:8px 14px; font-size:16px}
+  #searchInfo{font-size:13px; color:var(--muted); font-weight:700; width:100%}
+  #searchInfo:empty{display:none}
+
+  #status{flex:0 0 auto; padding:0 14px; font-size:14px; font-weight:700; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ #status{color:var(--teal)} }
+  #status:not(:empty){padding:8px 14px 0}
+
+  /* ===== العارض ===== */
+  #viewerWrap{flex:1; min-height:0; padding:10px}
+  #viewer{height:100%; overflow:auto; background:var(--surface); border:1px solid var(--line);
+    border-radius:18px; box-shadow:var(--shadow); -webkit-overflow-scrolling:touch}
+  #viewer iframe{width:100%; height:100%; border:0; display:block; background:#fff}
+  .doc{padding:18px; line-height:1.9; font-size:16px; overflow-wrap:anywhere}
+  .doc pre{white-space:pre-wrap; overflow-wrap:anywhere; font-family:inherit; margin:0}
+  .doc img{max-width:100%; height:auto; border-radius:10px}
+  .doc table{border-collapse:collapse; width:100%; margin:10px 0; font-size:.92em}
+  .doc th,.doc td{border:1px solid var(--line); padding:7px 9px; text-align:right; vertical-align:top; overflow-wrap:anywhere}
+  .doc th{background:var(--surface2)}
+  .doc h1,.doc h2,.doc h3{line-height:1.5}
+  .slide{border:1px solid var(--line); border-radius:14px; padding:16px; margin:0 0 16px; background:var(--surface2)}
+  .slide h3{margin:0 0 8px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ .slide h3{color:var(--teal)} }
+  .media-box{display:flex; flex-direction:column; align-items:center; gap:14px; padding:18px}
+  .media-box img{max-width:100%; max-height:100%; border-radius:12px}
+  .media-box video{max-width:100%; max-height:calc(100dvh - 260px); border-radius:12px; background:#000}
+  .media-box audio{width:100%; max-width:520px}
+  .file-list{display:flex; flex-direction:column; gap:10px; padding:16px}
+  .file-list button{display:flex; justify-content:space-between; gap:12px; align-items:center;
+    text-align:right; min-height:56px; font-size:15px; border-radius:14px}
+  .file-list .fname{direction:ltr; text-align:left; overflow-wrap:anywhere; font-weight:700}
+  .file-list .fsize{color:var(--muted); font-size:13px; white-space:nowrap}
+  .notice{padding:26px 20px; text-align:center; line-height:1.9; font-size:17px}
+  .notice .big{font-size:52px; line-height:1}
+  .notice a.btn{display:inline-block; margin-top:14px; background:var(--teal); color:#fff; text-decoration:none;
+    font-weight:800; border-radius:14px; padding:12px 22px; min-height:48px}
+  mark{background:var(--mark); color:inherit; border-radius:3px; padding:0 1px}
+  mark.active{background:var(--mark-active); color:#000}
+  .banner{background:#fff3d6; color:#6b4e00; border-bottom:1px solid #ecd28a; padding:10px 16px; font-weight:700; font-size:14px; line-height:1.7}
+  @media (prefers-color-scheme: dark){ .banner{background:#3d3208; color:#ffd97a; border-color:#6b5a14} }
+
+  /* ===== محادثة واتساب ===== */
+  .wa-wrap{background:linear-gradient(180deg,#fdf8ec,#eef7fd); min-height:100%; padding:14px 10px 26px}
+  .wa-head{text-align:center; margin:4px 0 16px}
+  .wa-head b{display:block; font-size:20px; color:var(--teal-dark)}
+  .wa-head span{font-size:13px; color:var(--muted); font-weight:700}
+  .wa-date{text-align:center; margin:16px 0 10px}
+  .wa-date span{background:#fff; border:1px solid var(--line); color:var(--muted);
+    border-radius:999px; padding:3px 14px; font-size:13px; font-weight:800; box-shadow:0 2px 8px rgba(10,45,60,.08)}
+  .wa-row{display:flex; margin:5px 0}
+  .wa-row.side-a{justify-content:flex-start}
+  .wa-row.side-b{justify-content:flex-end}
+  .wa-bubble{max-width:84%; width:fit-content; padding:9px 13px 7px; border-radius:19px;
+    font-size:1em; line-height:1.65; overflow-wrap:anywhere; box-shadow:0 2px 7px rgba(10,45,60,.10)}
+  .side-a .wa-bubble{background:#cdeafe; border-start-start-radius:6px}
+  .side-b .wa-bubble{background:#ffffff; border-start-end-radius:6px}
+  .wa-sender{display:block; font-size:.78em; font-weight:900; margin-bottom:2px}
+  .wa-time{display:block; text-align:left; font-size:.68em; color:var(--muted); margin-top:3px; direction:ltr}
+  .wa-text{white-space:pre-wrap}
+  .wa-text a{color:var(--teal-dark); font-weight:700}
+  .wa-system{text-align:center; margin:10px auto; max-width:88%}
+  .wa-system span{display:inline-block; background:#fff3d6; color:#6b4e00; border-radius:12px;
+    padding:6px 14px; font-size:.85em; font-weight:700; line-height:1.7}
+  .wa-media img,.wa-media video{max-width:100%; max-height:430px; border-radius:14px; display:block; background:#dfeaf2}
+  .wa-media img.sticker{width:160px; max-height:160px; object-fit:contain; background:transparent}
+  .wa-media audio{width:262px; max-width:100%; display:block}
+  .wa-media .loading,.wa-media .missing{border:2px dashed var(--line); border-radius:14px;
+    padding:16px; text-align:center; color:var(--muted); font-weight:700; min-width:190px}
+  .wa-media a.doc-link{display:inline-block; background:var(--surface2); border:1px solid var(--line);
+    border-radius:12px; padding:10px 14px; color:var(--teal-dark); font-weight:800; text-decoration:none; direction:ltr}
+  .wa-caption{margin-top:6px}
+  @media (max-width:480px){
+    header button{padding:8px 9px; font-size:13px}
+    #start h1{font-size:38px}
+    .doc{padding:14px}
+  }
+</style>
+</head>
+<body>
+
+<!-- لوجو ABM: كتاب مفتوح بعلامة ذهبية -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="abmGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0d93a1"/><stop offset="1" stop-color="#123a52"/>
+    </linearGradient>
+    <symbol id="abm-logo" viewBox="0 0 96 96">
+      <rect x="3" y="3" width="90" height="90" rx="23" fill="url(#abmGrad)"/>
+      <path d="M48 31c-8-7-20-9-30-6v43c10-3 22-1 30 6 8-7 20-9 30-6V25c-10-3-22-1-30 6z" fill="#ffffff"/>
+      <path d="M48 31v43" stroke="#0b7a85" stroke-width="3" stroke-linecap="round"/>
+      <path d="M26 35c6-1.6 11-.8 15 1.8M26 44c6-1.6 11-.8 15 1.8M26 53c6-1.6 11-.8 15 1.8" fill="none" stroke="#0b7a85" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M70 35c-6-1.6-11-.8-15 1.8M70 53c-6-1.6-11-.8-15 1.8" fill="none" stroke="#0b7a85" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M63 25h9v17l-4.5-4.5L63 42z" fill="#f2a81d"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <svg class="logo" aria-hidden="true"><use href="#abm-logo"/></svg>
+  <div class="brand"><b>ABM</b><span>قارئ الملفات</span></div>
+  <div class="spacer"></div>
+  <button id="changeBtn" class="hidden" type="button">تغيير الملف</button>
+  <button id="clearBtn" class="hidden danger" type="button">مسح المحفوظ</button>
+</header>
+
+<main>
+  <!-- شاشة البداية -->
+  <section id="start">
+    <svg class="logo-big" role="img" aria-label="لوجو ABM"><use href="#abm-logo"/></svg>
+    <h1>ABM</h1>
+    <p class="sub">اختار ملف، وهو يفتحه لوحده</p>
+    <div class="big-btns">
+      <button id="pickFileBtn" class="primary" type="button">📄 اختار ملف
+        <span class="hint">محادثة واتساب مضغوطة ZIP، أو أي ملف تاني</span></button>
+      <button id="backBtn" class="hidden" type="button">↩ ارجع للملف المفتوح</button>
+    </div>
+    <p class="privacy">🔒 ملفاتك بتتفتح على موبايلك بس، ومبتترفعش لأي مكان. وآخر ملف بتفتحه هيتفتح لوحده كل مرة.</p>
+    <p class="formats">الصيغ اللي بيقراها:<br>
+      <span class="chip">WhatsApp ZIP</span><span class="chip">HTML</span><span class="chip">PDF</span><span class="chip">DOCX</span><span class="chip">XLSX</span><span class="chip">PPTX</span><span class="chip">EPUB</span><span class="chip">ZIP</span><span class="chip">TXT</span><span class="chip">MD</span><span class="chip">JSON</span><span class="chip">CSV</span><span class="chip">JPG / PNG / WEBP / GIF</span><span class="chip">MP3 / M4A / OGG / WAV</span><span class="chip">MP4 / WEBM</span>
+    </p>
+    <button id="installBtn" class="amber hidden" type="button">⬇ تثبيت تطبيق ABM</button>
+    <p id="installHint" class="privacy hidden"></p>
+    <button id="downloadBtn" type="button">⬇ تحميل تطبيق ABM (ملف واحد يشتغل من غير نت)</button>
+  </section>
+
+  <!-- أدوات القراءة -->
+  <section id="toolbar" class="hidden">
+    <div id="fileName"></div>
+    <div class="tools">
+      <div class="searchbox">
+        <input id="searchInput" type="search" placeholder="ابحث جوه الملف…" aria-label="بحث داخل الملف">
+        <button id="searchBtn" class="primary" type="button">بحث</button>
+      </div>
+      <button id="prevHitBtn" type="button" aria-label="النتيجة اللي قبلها">▲</button>
+      <button id="nextHitBtn" type="button" aria-label="النتيجة اللي بعدها">▼</button>
+      <button id="fontMinusBtn" type="button" aria-label="تصغير الخط">A−</button>
+      <button id="fontPlusBtn" type="button" aria-label="تكبير الخط">A+</button>
+      <button id="topBtn" type="button">⬆ الأول</button>
+      <button id="bottomBtn" type="button">⬇ الآخر</button>
+      <div id="searchInfo" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div id="status" aria-live="polite"></div>
+
+  <section id="viewerWrap" class="hidden">
+    <div id="viewer"></div>
+  </section>
+</main>
+
+<input id="fileInput" type="file" class="hidden">
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var viewer = $("viewer"), startEl = $("start"), toolbar = $("toolbar"), viewerWrap = $("viewerWrap");
+var statusEl = $("status"), fileNameEl = $("fileName");
+var blobUrls = [];
+var current = null;          // {name, kind:'iframe'|'doc'|'media'}
+var fontScale = 1;
+var savedScroll = 0;
+var hits = [], hitIndex = -1, lastQuery = "";
+var clearArmed = false, clearTimer = null;
+
+function setStatus(msg){ statusEl.textContent = msg || ""; }
+function newBlobUrl(blob){ var u = URL.createObjectURL(blob); blobUrls.push(u); return u; }
+function revokeBlobs(){ blobUrls.forEach(function(u){ try{ URL.revokeObjectURL(u); }catch(e){} }); blobUrls = []; }
+function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function fmtSize(n){
+  if(n == null) return "";
+  if(n < 1024) return n + " بايت";
+  if(n < 1024*1024) return (n/1024).toFixed(1) + " KB";
+  if(n < 1024*1024*1024) return (n/1048576).toFixed(1) + " MB";
+  return (n/1073741824).toFixed(2) + " GB";
+}
+function extOf(name){ var m = /\.([^.\\/]+)$/.exec(name || ""); return m ? m[1].toLowerCase() : ""; }
+
+/* ================= IndexedDB: حفظ آخر ملف/مجلد + مكان التمرير والخط ================= */
+var DB_NAME = "abm-reader", STORE = "state";
+function idb(){
+  return new Promise(function(resolve, reject){
+    var req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = function(){ req.result.createObjectStore(STORE); };
+    req.onsuccess = function(){ resolve(req.result); };
+    req.onerror = function(){ reject(req.error); };
+  });
+}
+function idbGet(key){
+  return idb().then(function(db){ return new Promise(function(resolve, reject){
+    var r = db.transaction(STORE, "readonly").objectStore(STORE).get(key);
+    r.onsuccess = function(){ resolve(r.result); };
+    r.onerror = function(){ reject(r.error); };
+  }); });
+}
+function idbSet(key, val){
+  return idb().then(function(db){ return new Promise(function(resolve, reject){
+    var tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).put(val, key);
+    tx.oncomplete = function(){ resolve(); };
+    tx.onerror = function(){ reject(tx.error); };
+    tx.onabort = function(){ reject(tx.error); };
+  }); });
+}
+function idbDel(key){
+  return idb().then(function(db){ return new Promise(function(resolve, reject){
+    var tx = db.transaction(STORE, "readwrite");
+    tx.objectStore(STORE).delete(key);
+    tx.oncomplete = function(){ resolve(); };
+    tx.onerror = function(){ reject(tx.error); };
+  }); });
+}
+function saveLast(data){
+  // الحفظ في الخلفية عشان الفتح ما يتعطلش، خصوصًا مع مجلد محادثة كبير
+  idbSet("last", data).then(function(){
+    $("clearBtn").classList.remove("hidden");
+  }).catch(function(){
+    setStatus("الملف اتفتح، بس مقدرتش أحفظه عشان يفتح لوحده المرة الجاية (ممكن يكون كبير).");
+  });
+}
+var metaTimer = null;
+function saveMeta(){
+  clearTimeout(metaTimer);
+  metaTimer = setTimeout(function(){
+    idbSet("meta", { scroll: currentScroll(), fontScale: fontScale }).catch(function(){});
+  }, 350);
+}
+
+/* ================= التمرير والخط ================= */
+function frameDoc(){
+  var f = viewer.querySelector("iframe");
+  try{ return f && f.contentDocument ? f.contentDocument : null; }catch(e){ return null; }
+}
+function currentScroll(){
+  var d = frameDoc();
+  if(d && d.scrollingElement) return d.scrollingElement.scrollTop || 0;
+  return viewer.scrollTop || 0;
+}
+function scrollToPos(y){
+  var d = frameDoc();
+  if(d && d.defaultView){ d.defaultView.scrollTo(0, y); }
+  else viewer.scrollTop = y;
+}
+function scrollToEnd(){
+  var d = frameDoc();
+  if(d && d.scrollingElement){ d.defaultView.scrollTo(0, d.scrollingElement.scrollHeight); }
+  else viewer.scrollTop = viewer.scrollHeight;
+}
+function applyFont(){
+  viewer.style.fontSize = (16 * fontScale) + "px";
+  Array.prototype.forEach.call(viewer.querySelectorAll(".media-box img"), function(img){
+    img.style.width = (fontScale * 100) + "%"; img.style.maxWidth = "none";
+  });
+  var d = frameDoc();
+  if(d && d.body){ try{ d.body.style.zoom = fontScale; }catch(e){} }
+}
+viewer.addEventListener("scroll", function(){ if(current) saveMeta(); }, { passive:true });
+function watchFrameScroll(){
+  var d = frameDoc();
+  if(d && d.defaultView){
+    d.defaultView.addEventListener("scroll", function(){ if(current) saveMeta(); }, { passive:true });
+  }
+}
+
+/* ================= فك ZIP محليًا ================= */
+function readZipEntries(buf){
+  var view = new DataView(buf), bytes = new Uint8Array(buf);
+  var eocd = -1;
+  for(var i = buf.byteLength - 22; i >= Math.max(0, buf.byteLength - 22 - 65536); i--){
+    if(view.getUint32(i, true) === 0x06054b50){ eocd = i; break; }
+  }
+  if(eocd < 0) throw new Error("مش ملف ZIP سليم");
+  var count = view.getUint16(eocd + 10, true);
+  var pos = view.getUint32(eocd + 16, true);
+  var dec = new TextDecoder("utf-8");
+  var entries = [];
+  for(var n = 0; n < count; n++){
+    if(view.getUint32(pos, true) !== 0x02014b50) break;
+    var method = view.getUint16(pos + 10, true);
+    var compSize = view.getUint32(pos + 20, true);
+    var size = view.getUint32(pos + 24, true);
+    var nameLen = view.getUint16(pos + 28, true);
+    var extraLen = view.getUint16(pos + 30, true);
+    var commentLen = view.getUint16(pos + 32, true);
+    var offset = view.getUint32(pos + 42, true);
+    var name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+    // ZIP64: الأحجام الحقيقية في الـ extra field
+    var extraStart = pos + 46 + nameLen, extraEnd = extraStart + extraLen, p = extraStart;
+    while(p + 4 <= extraEnd){
+      var tag = view.getUint16(p, true), len = view.getUint16(p + 2, true);
+      if(tag === 0x0001){
+        var q = p + 4;
+        if(size === 0xFFFFFFFF){ size = Number(view.getBigUint64(q, true)); q += 8; }
+        if(compSize === 0xFFFFFFFF){ compSize = Number(view.getBigUint64(q, true)); q += 8; }
+        if(offset === 0xFFFFFFFF){ offset = Number(view.getBigUint64(q, true)); }
+      }
+      p += 4 + len;
+    }
+    entries.push({ name:name, method:method, compSize:compSize, size:size, offset:offset });
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+  return entries;
+}
+function extractEntry(buf, entry){
+  var view = new DataView(buf);
+  var pos = entry.offset;
+  if(view.getUint32(pos, true) !== 0x04034b50) return Promise.reject(new Error("مدخل تالف"));
+  var nameLen = view.getUint16(pos + 26, true);
+  var extraLen = view.getUint16(pos + 28, true);
+  var start = pos + 30 + nameLen + extraLen;
+  var comp = buf.slice(start, start + entry.compSize);
+  if(entry.method === 0) return Promise.resolve(comp);
+  if(entry.method === 8){
+    if(typeof DecompressionStream === "undefined") return Promise.reject(new Error("المتصفح مش بيدعم فك الضغط"));
+    var stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    return new Response(stream).arrayBuffer();
+  }
+  return Promise.reject(new Error("طريقة ضغط غير مدعومة"));
+}
+function zipMap(buf){
+  var map = {};
+  readZipEntries(buf).forEach(function(e){ map[e.name] = e; });
+  return map;
+}
+function entryText(buf, map, name){
+  var e = map[name];
+  if(!e) return Promise.resolve(null);
+  return extractEntry(buf, e).then(function(ab){ return decodeText(new Uint8Array(ab)); });
+}
+function decodeText(bytes){
+  var text = new TextDecoder("utf-8").decode(bytes);
+  var bad = (text.match(/�/g) || []).length;
+  if(bad > 3){
+    try{
+      var alt = new TextDecoder("windows-1256").decode(bytes);
+      if(((alt.match(/�/g) || []).length) < bad) return alt;
+    }catch(e){}
+  }
+  return text;
+}
+
+/* ================= أدوات XML ومسارات ================= */
+function parseXml(text){ return new DOMParser().parseFromString(text, "text/xml"); }
+function els(node, local){ return Array.prototype.slice.call(node.getElementsByTagNameNS("*", local)); }
+function firstEl(node, local){ var a = els(node, local); return a.length ? a[0] : null; }
+function attr(node, local){
+  if(!node) return null;
+  for(var i = 0; i < node.attributes.length; i++){
+    var a = node.attributes[i];
+    if(a.localName === local || a.name === local) return a.value;
+  }
+  return null;
+}
+function xmlText(node, local){
+  return els(node, local).map(function(e){ return e.textContent; }).join("");
+}
+function normPath(path){
+  var parts = String(path || "").replace(/\\/g, "/").split("/");
+  var out = [];
+  parts.forEach(function(part){
+    if(part === "" || part === ".") return;
+    if(part === "..") out.pop(); else out.push(part);
+  });
+  return out.join("/");
+}
+function dirOf(path){ var i = path.lastIndexOf("/"); return i < 0 ? "" : path.slice(0, i); }
+function resolvePath(baseDir, rel){
+  var clean = String(rel || "").split("#")[0].split("?")[0];
+  try{ clean = decodeURIComponent(clean); }catch(e){}
+  if(clean.charAt(0) === "/") return normPath(clean.slice(1));
+  return normPath((baseDir ? baseDir + "/" : "") + clean);
+}
+function relsMap(buf, map, relsName, baseDir){
+  return entryText(buf, map, relsName).then(function(text){
+    var out = {};
+    if(!text) return out;
+    els(parseXml(text), "Relationship").forEach(function(r){
+      var id = r.getAttribute("Id"), target = r.getAttribute("Target");
+      if(id && target) out[id] = resolvePath(baseDir, target);
+    });
+    return out;
+  });
+}
+function zipImageUrl(buf, map, path){
+  var e = map[path];
+  if(!e) return Promise.resolve(null);
+  return extractEntry(buf, e).then(function(ab){
+    return newBlobUrl(new Blob([ab], { type: mimeOf(path) }));
+  }).catch(function(){ return null; });
+}
+function mimeOf(name){
+  var ext = extOf(name);
+  var table = { jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", gif:"image/gif", webp:"image/webp",
+    svg:"image/svg+xml", bmp:"image/bmp", avif:"image/avif", mp3:"audio/mpeg", m4a:"audio/mp4",
+    ogg:"audio/ogg", opus:"audio/ogg", aac:"audio/aac", flac:"audio/flac", wav:"audio/wav", mp4:"video/mp4", webm:"video/webm", mov:"video/quicktime",
+    pdf:"application/pdf", html:"text/html", htm:"text/html", txt:"text/plain" };
+  return table[ext] || "application/octet-stream";
+}
+
+/* ================= عرض عام ================= */
+function showViewer(name, kind){
+  current = { name:name, kind:kind };
+  hits = []; hitIndex = -1; lastQuery = "";
+  $("searchInput").value = ""; $("searchInfo").textContent = "";
+  fileNameEl.textContent = name;
+  startEl.classList.add("hidden");
+  toolbar.classList.remove("hidden");
+  viewerWrap.classList.remove("hidden");
+  $("changeBtn").classList.remove("hidden");
+  viewer.scrollTop = 0;
+}
+function showStart(){
+  startEl.classList.remove("hidden");
+  toolbar.classList.add("hidden");
+  viewerWrap.classList.add("hidden");
+  $("backBtn").classList.toggle("hidden", !current);
+}
+function setDocHtml(html){
+  viewer.innerHTML = '<div class="doc">' + html + "</div>";
+  applyFont();
+  restoreScrollSoon();
+}
+function restoreScrollSoon(){
+  if(savedScroll > 0){
+    var y = savedScroll;
+    setTimeout(function(){ scrollToPos(y); }, 60);
+    setTimeout(function(){ scrollToPos(y); }, 450);
+  }
+}
+function showIframe(html, banner){
+  viewer.innerHTML = (banner ? '<div class="banner">' + esc(banner) + "</div>" : "") +
+    // من غير allow-scripts: أي كود جوه الملف المفتوح ما بيشتغلش ولا يقدر يوصل للتطبيق،
+    // وallow-same-origin بس عشان أدوات البحث والتمرير والخط تشتغل على المحتوى.
+    '<iframe title="محتوى الملف" sandbox="allow-same-origin"></iframe>';
+  var frame = viewer.querySelector("iframe");
+  if(banner) frame.style.height = "calc(100% - 52px)";
+  frame.addEventListener("load", function(){
+    applyFont(); watchFrameScroll(); restoreScrollSoon();
+  });
+  frame.srcdoc = html;
+}
+
+/* ================= HTML ومجلد المحادثة ================= */
+// تنضيف أي HTML جاي من ملف: شيل السكربتات والأحداث والروابط الخطرة،
+// وامنع التحميل التلقائي من النت عشان الملف يفضل خاص وعلى الموبايل بس.
+function sanitizeDoc(doc){
+  var blocked = 0;
+  Array.prototype.forEach.call(
+    doc.querySelectorAll("script,iframe,object,embed,form,base,link[rel='import']"),
+    function(el){ el.remove(); });
+  Array.prototype.forEach.call(doc.querySelectorAll("meta[http-equiv]"), function(el){
+    if(/refresh/i.test(el.getAttribute("http-equiv") || "")) el.remove();
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll("style"), function(el){
+    el.textContent = el.textContent.replace(/@import[^;]+;/gi, "")
+      .replace(/url\(\s*(['"]?)(https?:)?\/\/[^)]*\)/gi, "none");
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll("*"), function(el){
+    Array.prototype.slice.call(el.attributes || []).forEach(function(a){
+      var name = a.name.toLowerCase(), val = (a.value || "").trim();
+      var compact = val.replace(/[\t\n\r]/g, "");
+      if(name.indexOf("on") === 0 || name === "ping"){ el.removeAttribute(a.name); return; }
+      if(name === "style"){
+        el.setAttribute(a.name, val.replace(/url\(\s*(['"]?)(https?:)?\/\/[^)]*\)/gi, "none")
+          .replace(/expression\s*\([^)]*\)/gi, ""));
+        return;
+      }
+      if(["href","src","xlink:href","action","formaction","poster","background","cite"].indexOf(name) >= 0 &&
+         /^(javascript:|vbscript:|data:text\/html)/i.test(compact)){ el.removeAttribute(a.name); return; }
+      // تحميل تلقائي من بره (صور/صوت/فيديو/ستايل) يتمنع؛ اللينكات العادية تفضل لاختيارك
+      var autoLoad = /^(IMG|VIDEO|AUDIO|SOURCE|TRACK|LINK|INPUT)$/.test(el.tagName) &&
+                     (name === "src" || name === "href" || name === "poster");
+      if(autoLoad && /^(https?:)?\/\//i.test(val)){ el.removeAttribute(a.name); blocked++; }
+    });
+  });
+  return blocked;
+}
+function rewriteHtml(html, fileMap, baseDir){
+  // fileMap: مسار مُطبَّع -> File ; بيرجع {html, missing, blocked}
+  var doc = new DOMParser().parseFromString(html, "text/html");
+  var baseEl = doc.querySelector("base[href]");
+  if(baseEl && !/^(https?:)?\/\//i.test(baseEl.getAttribute("href") || "")){
+    baseDir = resolvePath(baseDir || "", baseEl.getAttribute("href"));
+  }
+  var blocked = sanitizeDoc(doc);
+  var missing = 0;
+  var urlCache = {};
+  function lookup(rel){
+    if(!rel) return null;
+    var r = String(rel).trim();
+    if(!r || r.charAt(0) === "#" || /^(https?:|data:|blob:|mailto:|tel:|javascript:)/i.test(r)) return null;
+    var path = resolvePath(baseDir, r);
+    var file = fileMap[path] || fileMap[path.toLowerCase()] ||
+      fileMap[path.split("/").pop()] || fileMap[path.split("/").pop().toLowerCase()];
+    if(!file){ missing++; return null; }
+    if(!urlCache[path]) urlCache[path] = newBlobUrl(file);
+    return urlCache[path];
+  }
+  ["src","href","poster","data-src","data-original","background"].forEach(function(a){
+    Array.prototype.forEach.call(doc.querySelectorAll("[" + a + "]"), function(el){
+      var url = lookup(el.getAttribute(a));
+      if(url) el.setAttribute(a, url);
+    });
+  });
+  Array.prototype.forEach.call(doc.querySelectorAll("[srcset]"), function(el){
+    var parts = el.getAttribute("srcset").split(",").map(function(part){
+      var bits = part.trim().split(/\s+/);
+      var url = lookup(bits[0]);
+      if(url) bits[0] = url;
+      return bits.join(" ");
+    });
+    el.setAttribute("srcset", parts.join(", "));
+  });
+  function fixCss(css){
+    css = css.replace(/@import[^;]+;/gi, "");
+    return css.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g, function(m, q, rel){
+      if(/^(https?:)?\/\//i.test(rel.trim())){ blocked++; return "none"; }
+      var url = lookup(rel);
+      return url ? "url(" + url + ")" : m;
+    });
+  }
+  Array.prototype.forEach.call(doc.querySelectorAll("style"), function(el){ el.textContent = fixCss(el.textContent); });
+  Array.prototype.forEach.call(doc.querySelectorAll("[style]"), function(el){
+    el.setAttribute("style", fixCss(el.getAttribute("style")));
+  });
+  return { html:"<!doctype html>\n" + doc.documentElement.outerHTML, missing:missing, blocked:blocked };
+}
+
+function openHtmlText(html, name, fileMap, baseDir){
+  showViewer(name, "iframe");
+  var out = rewriteHtml(html, fileMap || {}, baseDir || "");
+  var banner = "";
+  if(out.missing > 0 && !fileMap){
+    banner = "الملف ده بيشاور على صور/وسائط مش موجودة معاه. عشان تظهر، اختار الملف المضغوط ZIP اللي فيه المحادثة ووسائطها.";
+  } else if(out.missing > 0){
+    banner = "في " + out.missing + " صورة/ملف وسائط مش لاقيهم، فممكن ما يظهروش.";
+  }
+  if(out.blocked > 0){
+    banner = (banner ? banner + " " : "") +
+      "ومنعت " + out.blocked + " حاجة كانت هتتحمّل من النت، عشان ملفك يفضل خاص.";
+  }
+  showIframe(out.html, banner);
+}
+
+function openFolder(items, save){
+  // items: [{file, path}]
+  if(!items.length){ setStatus("المجلد فاضي."); return; }
+  var fileMap = {};
+  items.forEach(function(it){
+    var p = normPath(it.path);
+    fileMap[p] = it.file;
+    fileMap[p.toLowerCase()] = it.file;
+    var base = p.split("/").pop();
+    if(!fileMap[base]) fileMap[base] = it.file;
+    if(!fileMap[base.toLowerCase()]) fileMap[base.toLowerCase()] = it.file;
+  });
+  var htmls = items.filter(function(it){ return /^(html?|xhtml)$/.test(extOf(it.path)); });
+  var indexes = htmls.filter(function(it){ return /(^|\/)index\.html?$/i.test(it.path); });
+  indexes.sort(function(a, b){ return a.path.split("/").length - b.path.split("/").length; });
+  var chosen = indexes[0] || (htmls.length === 1 ? htmls[0] : null);
+  var folderName = (items[0].path.split("/")[0] || "مجلد");
+  if(save !== false) saveLast({ kind:"folder", items:items, name:folderName });
+  if(chosen){
+    setStatus("بيفتح المحادثة…");
+    chosen.file.arrayBuffer().then(function(ab){
+      var html = decodeText(new Uint8Array(ab));
+      openHtmlText(html, chosen.path, fileMap, dirOf(normPath(chosen.path)));
+      setStatus("");
+    }).catch(function(){ setStatus("مقدرتش أقرأ ملف المحادثة."); });
+  } else {
+    // مفيش index.html: اعرض ملفات المجلد واختار منها
+    showViewer(folderName, "doc");
+    var list = items.slice().sort(function(a, b){ return a.path.localeCompare(b.path); });
+    viewer.innerHTML = '<div class="file-list"><p style="margin:0;font-weight:700">مفيش ملف index.html في المجلد ده. اختار ملف تفتحه:</p>' +
+      list.map(function(it, i){
+        return '<button type="button" data-i="' + i + '"><span class="fname">' + esc(it.path) +
+          '</span><span class="fsize">' + fmtSize(it.file.size) + "</span></button>";
+      }).join("") + "</div>";
+    Array.prototype.forEach.call(viewer.querySelectorAll("button[data-i]"), function(btn){
+      btn.addEventListener("click", function(){
+        var it = list[Number(btn.getAttribute("data-i"))];
+        savedScroll = 0;
+        if(/^(html?|xhtml)$/.test(extOf(it.path))){
+          it.file.arrayBuffer().then(function(ab){
+            openHtmlText(decodeText(new Uint8Array(ab)), it.path, fileMap, dirOf(normPath(it.path)));
+          });
+        } else {
+          openFile(it.file, false);
+        }
+      });
+    });
+  }
+}
+
+/* ================= صيغ المستندات ================= */
+function paraHtml(p, rels, buf, map){
+  var styleEl = firstEl(p, "pStyle");
+  var style = styleEl ? (attr(styleEl, "val") || "") : "";
+  var inner = "";
+  var jobs = [];
+  els(p, "r").forEach(function(r){
+    els(r, "t").forEach(function(t){ inner += esc(t.textContent); });
+    if(firstEl(r, "tab")) inner += " ";
+    if(firstEl(r, "br")) inner += "<br>";
+    els(r, "blip").forEach(function(blip){
+      var embed = attr(blip, "embed");
+      if(embed && rels[embed]){
+        var marker = "%%IMG" + jobs.length + "%%";
+        inner += marker;
+        jobs.push(zipImageUrl(buf, map, rels[embed]).then(function(url){
+          return { marker:marker, html: url ? '<img src="' + url + '" alt="">' : "" };
+        }));
+      }
+    });
+  });
+  // فقرات من غير runs (نص مباشر)
+  if(!inner && !jobs.length) inner = esc(xmlText(p, "t"));
+  return Promise.all(jobs).then(function(reps){
+    reps.forEach(function(r){ inner = inner.split(r.marker).join(r.html); });
+    if(!inner.trim()) return "";
+    var h = /heading\s*([1-6])/i.exec(style) || /عنوان\s*([1-6])/.exec(style);
+    if(h) return "<h" + h[1] + ">" + inner + "</h" + h[1] + ">";
+    return "<p>" + inner + "</p>";
+  });
+}
+
+function openDocx(buf, name){
+  var map = zipMap(buf);
+  return Promise.all([
+    entryText(buf, map, "word/document.xml"),
+    relsMap(buf, map, "word/_rels/document.xml.rels", "word")
+  ]).then(function(res){
+    if(!res[0]) throw new Error("docx");
+    var body = firstEl(parseXml(res[0]), "body");
+    var jobs = [];
+    Array.prototype.forEach.call(body.children, function(node){
+      if(node.localName === "p"){
+        jobs.push(paraHtml(node, res[1], buf, map));
+      } else if(node.localName === "tbl"){
+        var rows = els(node, "tr").map(function(tr){
+          var cells = els(tr, "tc").map(function(tc){
+            return Promise.all(els(tc, "p").map(function(p){ return paraHtml(p, res[1], buf, map); }))
+              .then(function(ps){ return "<td>" + ps.join("") + "</td>"; });
+          });
+          return Promise.all(cells).then(function(cs){ return "<tr>" + cs.join("") + "</tr>"; });
+        });
+        jobs.push(Promise.all(rows).then(function(rs){ return "<table>" + rs.join("") + "</table>"; }));
+      }
+    });
+    return Promise.all(jobs);
+  }).then(function(parts){
+    showViewer(name, "doc");
+    setDocHtml(parts.join("") || "<p>المستند فاضي.</p>");
+  });
+}
+
+function colIndex(ref){
+  var letters = /^[A-Z]+/.exec(ref || "");
+  if(!letters) return 0;
+  var n = 0;
+  for(var i = 0; i < letters[0].length; i++) n = n * 26 + (letters[0].charCodeAt(i) - 64);
+  return n - 1;
+}
+function openXlsx(buf, name){
+  var map = zipMap(buf);
+  return Promise.all([
+    entryText(buf, map, "xl/workbook.xml"),
+    relsMap(buf, map, "xl/_rels/workbook.xml.rels", "xl"),
+    entryText(buf, map, "xl/sharedStrings.xml")
+  ]).then(function(res){
+    if(!res[0]) throw new Error("xlsx");
+    var shared = [];
+    if(res[2]) els(parseXml(res[2]), "si").forEach(function(si){ shared.push(xmlText(si, "t")); });
+    var sheets = els(parseXml(res[0]), "sheet").map(function(s){
+      return { name:s.getAttribute("name") || "ورقة", path:res[1][attr(s, "id")] };
+    }).filter(function(s){ return s.path && map[s.path]; });
+    if(!sheets.length) throw new Error("xlsx");
+    return Promise.all(sheets.map(function(sheet){
+      return entryText(buf, map, sheet.path).then(function(text){
+        var rowsHtml = els(parseXml(text), "row").map(function(row){
+          var cells = [];
+          els(row, "c").forEach(function(c){
+            var idx = colIndex(c.getAttribute("r"));
+            var t = c.getAttribute("t");
+            var val = "";
+            if(t === "s"){ var v = firstEl(c, "v"); val = v ? (shared[Number(v.textContent)] || "") : ""; }
+            else if(t === "inlineStr"){ val = xmlText(c, "t"); }
+            else if(t === "b"){ var bv = firstEl(c, "v"); val = bv && bv.textContent === "1" ? "نعم" : "لا"; }
+            else { var vv = firstEl(c, "v"); val = vv ? vv.textContent : xmlText(c, "t"); }
+            cells[idx] = val;
+          });
+          var max = cells.length;
+          var tds = "";
+          for(var i = 0; i < max; i++) tds += "<td>" + esc(cells[i] || "") + "</td>";
+          return "<tr>" + tds + "</tr>";
+        }).join("");
+        return "<h2>" + esc(sheet.name) + "</h2><table>" + rowsHtml + "</table>";
+      });
+    }));
+  }).then(function(parts){
+    showViewer(name, "doc");
+    setDocHtml(parts.join(""));
+  });
+}
+
+function openPptx(buf, name){
+  var map = zipMap(buf);
+  var slides = Object.keys(map).filter(function(p){ return /^ppt\/slides\/slide\d+\.xml$/.test(p); })
+    .sort(function(a, b){ return Number(/\d+/.exec(a.split("/").pop())[0]) - Number(/\d+/.exec(b.split("/").pop())[0]); });
+  if(!slides.length) return Promise.reject(new Error("pptx"));
+  return Promise.all(slides.map(function(path, i){
+    var relsName = "ppt/slides/_rels/" + path.split("/").pop() + ".rels";
+    return Promise.all([entryText(buf, map, path), relsMap(buf, map, relsName, "ppt/slides")])
+      .then(function(res){
+        var doc = parseXml(res[0]);
+        var paras = els(doc, "p").map(function(p){ return xmlText(p, "t"); })
+          .filter(function(t){ return t.trim(); });
+        var imgJobs = els(doc, "blip").map(function(blip){
+          var embed = attr(blip, "embed");
+          return embed && res[1][embed] ? zipImageUrl(buf, map, res[1][embed]) : Promise.resolve(null);
+        });
+        return Promise.all(imgJobs).then(function(urls){
+          var imgs = urls.filter(Boolean).map(function(u){ return '<img src="' + u + '" alt="">'; }).join("");
+          return '<div class="slide"><h3>شريحة ' + (i + 1) + "</h3>" +
+            paras.map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") + imgs + "</div>";
+        });
+      });
+  })).then(function(parts){
+    showViewer(name, "doc");
+    setDocHtml(parts.join(""));
+  });
+}
+
+function openEpub(buf, name){
+  var map = zipMap(buf);
+  return entryText(buf, map, "META-INF/container.xml").then(function(container){
+    if(!container) throw new Error("epub");
+    var root = firstEl(parseXml(container), "rootfile");
+    var opfPath = root && root.getAttribute("full-path");
+    if(!opfPath || !map[opfPath]) throw new Error("epub");
+    var opfDir = dirOf(opfPath);
+    return entryText(buf, map, opfPath).then(function(opfText){
+      var opf = parseXml(opfText);
+      var manifest = {};
+      els(opf, "item").forEach(function(item){
+        manifest[item.getAttribute("id")] = resolvePath(opfDir, item.getAttribute("href") || "");
+      });
+      var spine = els(opf, "itemref").map(function(r){ return manifest[r.getAttribute("idref")]; })
+        .filter(function(p){ return p && map[p]; });
+      if(!spine.length) throw new Error("epub");
+      return Promise.all(spine.map(function(path){
+        return entryText(buf, map, path).then(function(text){
+          var doc = new DOMParser().parseFromString(text, "text/html");
+          sanitizeDoc(doc); // شيل سكربتات/أحداث/روابط خطرة قبل العرض في الـ iframe المعزول
+          var jobs = [];
+          Array.prototype.forEach.call(doc.querySelectorAll("img[src],image"), function(img){
+            var src = img.getAttribute("src") || attr(img, "href");
+            if(!src) return;
+            var imgPath = resolvePath(dirOf(path), src);
+            jobs.push(zipImageUrl(buf, map, imgPath).then(function(url){
+              if(url && img.tagName.toLowerCase() === "img") img.setAttribute("src", url);
+            }));
+          });
+          return Promise.all(jobs).then(function(){
+            return "<section>" + (doc.body ? doc.body.innerHTML : "") + "</section><hr>";
+          });
+        });
+      }));
+    });
+  }).then(function(chapters){
+    // مرور تنضيف تاني على الكتاب كله، وبعدين العرض في iframe معزول من غير سكربتات
+    // (showIframe) — محتوى EPUB عمره ما بيتحط في صفحة التطبيق نفسها.
+    var bookDoc = new DOMParser().parseFromString(
+      "<!doctype html><html><head></head><body>" + chapters.join("") + "
+<script>
+(function(){
+  var deferred=null, btn=document.getElementById('installBtn'), hint=document.getElementById('installHint');
+  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  if(standalone()){ btn.classList.add('hidden'); return; }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; btn.classList.remove('hidden'); hint.classList.add('hidden');
+  });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){
+      if(c.outcome==='accepted'){ btn.classList.add('hidden'); }
+      deferred=null;
+    });
+  });
+  window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); deferred=null; });
+  // Fallback hint when opened from a local file (install needs https hosting)
+  if(location.protocol==='file:'){
+    hint.textContent='للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، وبعدين دوس «تثبيت». الملف ده لوحده بيشتغل من غير نت.';
+    hint.classList.remove('hidden');
+  }
+})();
+</script>
+</body></html>", "text/html");
+    sanitizeDoc(bookDoc);
+    showViewer(name, "iframe");
+    showIframe('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+      "<style>body{font-family:system-ui,Tahoma,sans-serif;line-height:1.9;padding:18px;font-size:17px}" +
+      "img{max-width:100%;height:auto}</style></head><body>" + bookDoc.body.innerHTML + "
+<script>
+(function(){
+  var deferred=null, btn=document.getElementById('installBtn'), hint=document.getElementById('installHint');
+  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  if(standalone()){ btn.classList.add('hidden'); return; }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; btn.classList.remove('hidden'); hint.classList.add('hidden');
+  });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){
+      if(c.outcome==='accepted'){ btn.classList.add('hidden'); }
+      deferred=null;
+    });
+  });
+  window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); deferred=null; });
+  // Fallback hint when opened from a local file (install needs https hosting)
+  if(location.protocol==='file:'){
+    hint.textContent='للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، وبعدين دوس «تثبيت». الملف ده لوحده بيشتغل من غير نت.';
+    hint.classList.remove('hidden');
+  }
+})();
+</script>
+</body></html>", "");
+  });
+}
+
+
+/* ================= محادثة واتساب من ملف مضغوط ================= */
+// بيقرأ _chat.txt أو WhatsApp Chat.txt جوه الـ ZIP ويرتب الرسائل زي ما هي،
+// والصور والصوت والفيديو والاستيكر في مكانهم بالظبط.
+var WA_START_IOS = /^\[(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}),?\s+([^\]]{3,30})\]\s*(.*)$/;
+var WA_START_AND = /^(\d{1,2}[\/.\-]\d{1,2}[\/.\-]\d{2,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?\s*(?:[AaPp]\.?[Mm]\.?|ص|م)?)\s*[-–—]\s*(.*)$/;
+function waDigits(s){
+  return String(s).replace(/[٠-٩]/g, function(c){ return "٠١٢٣٤٥٦٧٨٩".indexOf(c); })
+                  .replace(/[۰-۹]/g, function(c){ return "۰۱۲۳۴۵۶۷۸۹".indexOf(c); });
+}
+function waAttachment(text){
+  var m = /<attached:\s*([^>]+)>/i.exec(text) || /<مرفق:\s*([^>]+)>/i.exec(text);
+  if(m) return { file:m[1].trim(), rest:text.replace(m[0], "").trim() };
+  m = /^(.+\.[A-Za-z0-9]{2,6})\s*\((?:file attached|تم إرفاق الملف|الملف مرفق|archivo adjunto|arquivo anexado|fichier joint)\)\s*([\s\S]*)$/i.exec(text.trim());
+  if(m) return { file:m[1].trim(), rest:(m[2] || "").trim() };
+  return null;
+}
+function parseWhatsApp(raw){
+  var lines = String(raw || "").replace(/^\ufeff/, "").split(/\r?\n/);
+  var msgs = [], cur = null;
+  lines.forEach(function(line){
+    var clean = waDigits(line).replace(/[\u200e\u200f\u202a-\u202e]/g, "");
+    var m = WA_START_IOS.exec(clean) || WA_START_AND.exec(clean);
+    if(m){
+      var rest = m[3] || "";
+      var sep = rest.indexOf(": ");
+      cur = { date:m[1], time:String(m[2]).trim(), sender:null, text:"", file:null };
+      if(sep > 0 && sep < 80){ cur.sender = rest.slice(0, sep).trim(); cur.text = rest.slice(sep + 2); }
+      else { cur.text = rest; }
+      msgs.push(cur);
+    } else if(cur){
+      cur.text += "\n" + clean;
+    }
+  });
+  msgs.forEach(function(msg){
+    var att = waAttachment(msg.text);
+    if(att){ msg.file = att.file; msg.text = att.rest; }
+    msg.text = msg.text
+      .replace(/<This message was edited>/gi, "")
+      .replace(/<تم تعديل هذه الرسالة>/g, "").trim();
+  });
+  return msgs;
+}
+function waTextHtml(text){
+  var html = esc(text);
+  html = html.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>');
+  html = html.replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>")
+             .replace(/_([^_\n]+)_/g, "<em>$1</em>")
+             .replace(/~([^~\n]+)~/g, "<s>$1</s>");
+  return html;
+}
+var waObserver = null;
+function renderWhatsApp(msgs, title, buf, entryByBase){
+  showViewer(title, "doc");
+  var senders = [];
+  msgs.forEach(function(m){ if(m.sender && senders.indexOf(m.sender) < 0) senders.push(m.sender); });
+  var colors = ["#075a86","#b26a00","#1e7d46","#7b3fa0","#b3261e","#0b7a85"];
+  var mediaCount = msgs.filter(function(m){ return m.file; }).length;
+  var html = '<div class="wa-wrap"><div class="wa-head"><b>' + esc(title) + "</b><span>" +
+    msgs.length + " رسالة" + (mediaCount ? " • " + mediaCount + " وسائط" : "") + "</span></div>";
+  var lastDate = "";
+  msgs.forEach(function(m){
+    if(m.date !== lastDate){
+      lastDate = m.date;
+      html += '<div class="wa-date"><span>' + esc(m.date) + "</span></div>";
+    }
+    if(!m.sender){
+      if(m.text) html += '<div class="wa-system"><span>' + waTextHtml(m.text) + "</span></div>";
+      return;
+    }
+    var idx = senders.indexOf(m.sender);
+    var side = idx % 2 === 0 ? "side-a" : "side-b";
+    html += '<div class="wa-row ' + side + '"><div class="wa-bubble">';
+    if(senders.length > 1)
+      html += '<span class="wa-sender" style="color:' + colors[idx % colors.length] + '">' + esc(m.sender) + "</span>";
+    if(m.file){
+      var base = m.file.split("/").pop();
+      var entry = entryByBase ? entryByBase[base.toLowerCase()] : null;
+      html += '<div class="wa-media" data-entry="' + esc(entry ? entry.name : "") +
+        '" data-file="' + esc(base) + '"><div class="loading">⏳ ' + esc(base) + "</div></div>";
+    }
+    if(m.text){
+      var omitted = /^<(Media omitted|وسائط محذوفة|تم حذف الوسائط)>$/i.test(m.text) ||
+                    /^(image|video|audio|sticker|document) omitted$/i.test(m.text);
+      html += '<div class="wa-text' + (m.file ? " wa-caption" : "") + '">' +
+        (omitted ? "📎 وسائط مش موجودة في الملف" : waTextHtml(m.text)) + "</div>";
+    }
+    html += '<span class="wa-time">' + esc(m.time) + "</span></div></div>";
+  });
+  html += "</div>";
+  viewer.innerHTML = html;
+  applyFont();
+  // الوسائط تتفك وتظهر لما تقرب منها وانت بتقلب، عشان المحادثة الكبيرة ما تتقلش
+  if(waObserver) waObserver.disconnect();
+  var boxes = Array.prototype.slice.call(viewer.querySelectorAll(".wa-media"));
+  function loadBox(box){
+    var entryName = box.getAttribute("data-entry"), base = box.getAttribute("data-file");
+    var entry = entryName && buf ? zipMapCache[entryName] : null;
+    if(!entry){
+      box.innerHTML = '<div class="missing">📎 ' + esc(base) + "<br>الملف ده مش موجود جوه المضغوط</div>";
+      return;
+    }
+    extractEntry(buf, entry).then(function(ab){
+      var url = newBlobUrl(new Blob([ab], { type: mimeOf(base) }));
+      var ext = extOf(base);
+      if(IMG_EXTS.indexOf(ext) >= 0)
+        box.innerHTML = '<img loading="lazy" class="' + (/^STK-|sticker/i.test(base) ? "sticker" : "") +
+          '" alt="' + esc(base) + '" src="' + url + '">';
+      else if(VID_EXTS.indexOf(ext) >= 0)
+        box.innerHTML = '<video controls playsinline preload="metadata" src="' + url + '"></video>';
+      else if(AUD_EXTS.indexOf(ext) >= 0 || ext === "opus")
+        box.innerHTML = '<audio controls preload="metadata" src="' + url + '"></audio>';
+      else
+        box.innerHTML = '<a class="doc-link" href="' + url + '" download="' + esc(base) + '">📎 ' + esc(base) + "</a>";
+    }).catch(function(){
+      box.innerHTML = '<div class="missing">📎 ' + esc(base) + "<br>مقدرتش أفك الملف ده</div>";
+    });
+  }
+  if(typeof IntersectionObserver !== "undefined"){
+    waObserver = new IntersectionObserver(function(list){
+      list.forEach(function(item){
+        if(item.isIntersecting){ waObserver.unobserve(item.target); loadBox(item.target); }
+      });
+    }, { root: viewer, rootMargin: "700px 0px" });
+    boxes.forEach(function(b){ waObserver.observe(b); });
+  } else {
+    boxes.forEach(loadBox);
+  }
+  restoreScrollSoon();
+}
+var zipMapCache = {};
+function waTitle(zipName, chatName){
+  var m = /WhatsApp Chat (?:with|-)\s*(.+)\.txt$/i.exec(chatName || "");
+  if(m) return m[1].trim();
+  return (zipName || "المحادثة").replace(/\.zip$/i, "").replace(/^WhatsApp Chat (?:with|-)\s*/i, "") || "المحادثة";
+}
+function openWhatsAppZip(buf, name, entries){
+  var chat = entries.filter(function(e){
+    return /(^|\/)_chat\.txt$/i.test(e.name) || /whatsapp.*\.txt$/i.test(e.name.split("/").pop());
+  })[0] || entries.filter(function(e){ return /\.txt$/i.test(e.name); })[0];
+  if(!chat) return Promise.resolve(false);
+  return extractEntry(buf, chat).then(function(ab){
+    var msgs = parseWhatsApp(decodeText(new Uint8Array(ab)));
+    if(msgs.length < 2) return false;
+    zipMapCache = zipMap(buf);
+    var byBase = {};
+    entries.forEach(function(e){ byBase[e.name.split("/").pop().toLowerCase()] = e; });
+    // ملف مرفق مكتوب باسمه بس من غير علامة إرفاق
+    msgs.forEach(function(m){
+      if(!m.file && m.text && byBase[m.text.trim().toLowerCase()]){
+        m.file = m.text.trim(); m.text = "";
+      }
+    });
+    renderWhatsApp(msgs, waTitle(name, chat.name.split("/").pop()), buf, byBase);
+    return true;
+  }).catch(function(){ return false; });
+}
+function openHtmlZip(buf, name, entries){
+  var index = entries.filter(function(e){ return /(^|\/)index\.html?$/i.test(e.name); })
+    .sort(function(a, b){ return a.name.split("/").length - b.name.split("/").length; })[0];
+  if(!index) return Promise.resolve(false);
+  setStatus("بيفك المحادثة ووسائطها…");
+  return Promise.all(entries.map(function(e){
+    return extractEntry(buf, e).then(function(ab){
+      return { entry:e, file:new File([ab], e.name.split("/").pop(), { type:mimeOf(e.name) }) };
+    }).catch(function(){ return null; });
+  })).then(function(items){
+    items = items.filter(Boolean);
+    var fileMap = {}, indexItem = null;
+    items.forEach(function(it){
+      var p = normPath(it.entry.name);
+      fileMap[p] = it.file; fileMap[p.toLowerCase()] = it.file;
+      var base = p.split("/").pop();
+      if(!fileMap[base]) fileMap[base] = it.file;
+      if(!fileMap[base.toLowerCase()]) fileMap[base.toLowerCase()] = it.file;
+      if(it.entry === index) indexItem = it;
+    });
+    return indexItem.file.arrayBuffer().then(function(ab){
+      openHtmlText(decodeText(new Uint8Array(ab)), waTitle(name, ""), fileMap,
+        dirOf(normPath(index.name)));
+      return true;
+    });
+  }).catch(function(){ return false; });
+}
+
+function openZip(buf, name){
+  var entries = readZipEntries(buf).filter(function(e){ return !/\/$/.test(e.name); });
+  setStatus("بيفك الملف المضغوط…");
+  return openWhatsAppZip(buf, name, entries).then(function(doneWa){
+    if(doneWa){ setStatus(""); return; }
+    return openHtmlZip(buf, name, entries).then(function(doneHtml){
+      setStatus("");
+      if(!doneHtml) openZipList(buf, name, entries);
+    });
+  });
+}
+function openZipList(buf, name, entries){
+  showViewer(name, "doc");
+  viewer.innerHTML = '<div class="file-list"><p style="margin:0;font-weight:700">الملف المضغوط فيه ' +
+    entries.length + ' ملف. دوس على أي ملف عشان تفتحه:</p>' +
+    entries.map(function(e, i){
+      return '<button type="button" data-i="' + i + '"><span class="fname">' + esc(e.name) +
+        '</span><span class="fsize">' + fmtSize(e.size) + "</span></button>";
+    }).join("") + "</div>";
+  Array.prototype.forEach.call(viewer.querySelectorAll("button[data-i]"), function(btn){
+    btn.addEventListener("click", function(){
+      var e = entries[Number(btn.getAttribute("data-i"))];
+      setStatus("بيفك " + e.name + "…");
+      extractEntry(buf, e).then(function(ab){
+        setStatus("");
+        savedScroll = 0;
+        var f = new File([ab], e.name.split("/").pop(), { type: mimeOf(e.name) });
+        openFile(f, false);
+      }).catch(function(){ setStatus("مقدرتش أفك الملف ده من جوه المضغوط."); });
+    });
+  });
+  applyFont();
+}
+
+/* ================= نصوص ================= */
+function parseCsv(text, delim){
+  var rows = [], row = [], cell = "", inQ = false;
+  for(var i = 0; i < text.length; i++){
+    var c = text[i];
+    if(inQ){
+      if(c === '"'){ if(text[i + 1] === '"'){ cell += '"'; i++; } else inQ = false; }
+      else cell += c;
+    } else if(c === '"'){ inQ = true; }
+    else if(c === delim){ row.push(cell); cell = ""; }
+    else if(c === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if(c !== "\r"){ cell += c; }
+  }
+  if(cell !== "" || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function mdHtml(text){
+  var lines = text.split(/\r?\n/), out = [], inList = false, inCode = false;
+  function inline(s){
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+      .replace(/`([^`]+)`/g, "<code>$1</code>");
+  }
+  lines.forEach(function(line){
+    if(/^```/.test(line)){ out.push(inCode ? "</pre>" : "<pre>"); inCode = !inCode; return; }
+    if(inCode){ out.push(esc(line)); return; }
+    var h = /^(#{1,6})\s+(.*)$/.exec(line);
+    var li = /^\s*[-*+]\s+(.*)$/.exec(line);
+    if(h){ if(inList){ out.push("</ul>"); inList = false; }
+      out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); }
+    else if(li){ if(!inList){ out.push("<ul>"); inList = true; } out.push("<li>" + inline(li[1]) + "</li>"); }
+    else if(!line.trim()){ if(inList){ out.push("</ul>"); inList = false; } }
+    else { if(inList){ out.push("</ul>"); inList = false; } out.push("<p>" + inline(line) + "</p>"); }
+  });
+  if(inList) out.push("</ul>");
+  if(inCode) out.push("</pre>");
+  return out.join("\n");
+}
+
+/* ================= فتح ملف واحد ================= */
+var TEXT_EXTS = ["txt","log","md","markdown","json","csv","tsv","xml","ini","cfg","yaml","yml","srt","vtt","css","js","py","java","c","cpp","sh"];
+var IMG_EXTS = ["jpg","jpeg","png","gif","webp","svg","bmp","avif","ico"];
+var AUD_EXTS = ["mp3","m4a","ogg","oga","wav","aac","flac","opus"];
+var VID_EXTS = ["mp4","webm","mov","m4v","3gp"];
+
+function unsupported(file){
+  showViewer(file.name, "doc");
+  var url = newBlobUrl(file);
+  viewer.innerHTML = '<div class="notice"><div class="big">🤔</div>' +
+    "<p><b>الصيغة دي (." + esc(extOf(file.name) || "؟") + ") مش بعرف أقراها جوه التطبيق.</b></p>" +
+    "<p>حجم الملف: " + fmtSize(file.size) + "<br>ممكن تحمّله وتفتحه بالتطبيق المخصص ليه على موبايلك.</p>" +
+    '<a class="btn" href="' + url + '" download="' + esc(file.name) + '">⬇ تحميل الملف</a></div>';
+  applyFont();
+}
+
+function openFile(file, save){
+  if(!file) return;
+  revokeBlobs();
+  var ext = extOf(file.name), type = file.type || "";
+  if(save !== false) saveLast({ kind:"file", file:file, name:file.name });
+  setStatus("بيفتح " + file.name + "…");
+
+  function done(){ setStatus(""); }
+  function fail(msg){ setStatus(msg || "حصلت مشكلة وأنا بفتح الملف."); }
+
+  if(ext === "html" || ext === "htm" || ext === "xhtml" || type === "text/html"){
+    file.arrayBuffer().then(function(ab){
+      openHtmlText(decodeText(new Uint8Array(ab)), file.name, null, ""); done();
+    }).catch(function(){ fail(); });
+    return;
+  }
+  if(ext === "pdf" || type === "application/pdf"){
+    showViewer(file.name, "pdf");
+    var url = newBlobUrl(file);
+    viewer.innerHTML = '<iframe title="PDF" src="' + url + '"></iframe>';
+    done(); return;
+  }
+  if(IMG_EXTS.indexOf(ext) >= 0 || type.indexOf("image/") === 0){
+    showViewer(file.name, "media");
+    viewer.innerHTML = '<div class="media-box"><img alt="' + esc(file.name) + '" src="' + newBlobUrl(file) + '"></div>';
+    applyFont(); done(); return;
+  }
+  if(AUD_EXTS.indexOf(ext) >= 0 || type.indexOf("audio/") === 0){
+    showViewer(file.name, "media");
+    viewer.innerHTML = '<div class="media-box"><div style="font-size:64px">🎵</div>' +
+      '<audio controls src="' + newBlobUrl(file) + '"></audio></div>';
+    done(); return;
+  }
+  if(VID_EXTS.indexOf(ext) >= 0 || type.indexOf("video/") === 0){
+    showViewer(file.name, "media");
+    viewer.innerHTML = '<div class="media-box"><video controls playsinline src="' + newBlobUrl(file) + '"></video></div>';
+    done(); return;
+  }
+  if(["docx","xlsx","pptx","epub","zip"].indexOf(ext) >= 0){
+    file.arrayBuffer().then(function(buf){
+      var job = ext === "docx" ? openDocx(buf, file.name)
+        : ext === "xlsx" ? openXlsx(buf, file.name)
+        : ext === "pptx" ? openPptx(buf, file.name)
+        : ext === "epub" ? openEpub(buf, file.name)
+        : openZip(buf, file.name);
+      return job;
+    }).then(done).catch(function(){
+      fail("مقدرتش أقرأ الملف ده، ممكن يكون تالف أو بصيغة مختلفة عن امتداده.");
+      unsupported(file);
+    });
+    return;
+  }
+  if(TEXT_EXTS.indexOf(ext) >= 0 || type.indexOf("text/") === 0 || type === "application/json"){
+    file.arrayBuffer().then(function(ab){
+      var text = decodeText(new Uint8Array(ab));
+      if(ext === "txt"){
+        var waMsgs = parseWhatsApp(text);
+        if(waMsgs.length >= 2 && waMsgs.some(function(m){ return m.sender; })){
+          zipMapCache = {};
+          renderWhatsApp(waMsgs, waTitle(file.name.replace(/\.txt$/i, ""), file.name), null, null);
+          done(); return;
+        }
+      }
+      showViewer(file.name, "doc");
+      if(ext === "csv" || ext === "tsv"){
+        var firstLine = text.split(/\r?\n/)[0] || "";
+        var delim = ext === "tsv" ? "\t"
+          : (firstLine.split(";").length > firstLine.split(",").length ? ";" : ",");
+        var rows = parseCsv(text, delim);
+        var html = "<table>" + rows.map(function(r, ri){
+          var tag = ri === 0 ? "th" : "td";
+          return "<tr>" + r.map(function(c){ return "<" + tag + ">" + esc(c) + "</" + tag + ">"; }).join("") + "</tr>";
+        }).join("") + "</table>";
+        setDocHtml(html);
+      } else if(ext === "md" || ext === "markdown"){
+        setDocHtml(mdHtml(text));
+      } else if(ext === "json"){
+        var pretty = text;
+        try{ pretty = JSON.stringify(JSON.parse(text), null, 2); }catch(e){}
+        setDocHtml("<pre dir=\"ltr\" style=\"text-align:left\">" + esc(pretty) + "</pre>");
+      } else {
+        setDocHtml("<pre>" + esc(text) + "</pre>");
+      }
+      done();
+    }).catch(function(){ fail(); });
+    return;
+  }
+  if(ext === "rtf"){
+    file.arrayBuffer().then(function(ab){
+      var raw = decodeText(new Uint8Array(ab));
+      var text = raw.replace(/\\par[d]?\b/g, "\n").replace(/\\'[0-9a-fA-F]{2}/g, "")
+        .replace(/\\[a-zA-Z]+-?\d* ?/g, "").replace(/[{}]/g, "");
+      showViewer(file.name, "doc");
+      setDocHtml("<pre>" + esc(text.trim()) + "</pre>");
+      done();
+    }).catch(function(){ fail(); });
+    return;
+  }
+  setStatus("");
+  unsupported(file);
+}
+
+/* ================= البحث ================= */
+function clearMarks(doc){
+  Array.prototype.forEach.call(doc.querySelectorAll("mark[data-abm]"), function(m){
+    m.replaceWith(doc.createTextNode(m.textContent));
+  });
+}
+function highlight(doc, root, query){
+  clearMarks(doc);
+  var q = query.toLowerCase();
+  var walker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(node){
+      var tag = node.parentNode && node.parentNode.nodeName;
+      if(tag === "SCRIPT" || tag === "STYLE" || tag === "MARK") return NodeFilter.FILTER_REJECT;
+      return node.nodeValue.toLowerCase().indexOf(q) >= 0 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var nodes = [], n;
+  while((n = walker.nextNode()) && nodes.length < 2000) nodes.push(n);
+  var marks = [];
+  nodes.forEach(function(node){
+    var text = node.nodeValue, lower = text.toLowerCase(), frag = doc.createDocumentFragment(), i = 0, at;
+    while((at = lower.indexOf(q, i)) >= 0 && marks.length < 500){
+      if(at > i) frag.appendChild(doc.createTextNode(text.slice(i, at)));
+      var mark = doc.createElement("mark");
+      mark.setAttribute("data-abm", "1");
+      mark.textContent = text.slice(at, at + q.length);
+      frag.appendChild(mark);
+      marks.push(mark);
+      i = at + q.length;
+    }
+    if(i < text.length) frag.appendChild(doc.createTextNode(text.slice(i)));
+    node.parentNode.replaceChild(frag, node);
+  });
+  return marks;
+}
+function gotoHit(i){
+  if(!hits.length) return;
+  hitIndex = ((i % hits.length) + hits.length) % hits.length;
+  hits.forEach(function(m, j){ m.classList.toggle("active", j === hitIndex); });
+  hits[hitIndex].scrollIntoView({ block:"center", behavior:"smooth" });
+  $("searchInfo").textContent = "نتيجة " + (hitIndex + 1) + " من " + hits.length;
+}
+function doSearch(backwards){
+  var q = $("searchInput").value.trim();
+  if(!q){ $("searchInfo").textContent = "اكتب كلمة تدور عليها الأول."; return; }
+  if(current && (current.kind === "pdf" || current.kind === "media")){
+    $("searchInfo").textContent = "البحث بالنص مش متاح في النوع ده من الملفات.";
+    return;
+  }
+  if(q === lastQuery && hits.length){ gotoHit(hitIndex + (backwards ? -1 : 1)); return; }
+  lastQuery = q;
+  var d = frameDoc();
+  var doc = d || document;
+  var root = d ? d.body : viewer;
+  if(!root){ $("searchInfo").textContent = "البحث مش متاح في النوع ده من الملفات."; return; }
+  if(d && !doc.querySelector("style[data-abm]")){
+    var st = doc.createElement("style");
+    st.setAttribute("data-abm", "1");
+    st.textContent = "mark[data-abm]{background:#ffe08a;color:inherit;border-radius:3px}" +
+      "mark[data-abm].active{background:#f2a81d;color:#000}";
+    (doc.head || doc.body).appendChild(st);
+  }
+  hits = highlight(doc, root, q);
+  if(!hits.length){ $("searchInfo").textContent = "مش لاقي «" + q + "» في الملف."; hitIndex = -1; return; }
+  gotoHit(backwards ? hits.length - 1 : 0);
+}
+
+/* ================= الأحداث ================= */
+$("pickFileBtn").addEventListener("click", function(){ $("fileInput").click(); });
+$("changeBtn").addEventListener("click", function(){ setStatus(""); showStart(); });
+$("backBtn").addEventListener("click", function(){
+  startEl.classList.add("hidden");
+  toolbar.classList.remove("hidden");
+  viewerWrap.classList.remove("hidden");
+});
+$("fileInput").addEventListener("change", function(e){
+  var f = e.target.files[0];
+  e.target.value = "";
+  if(f){ savedScroll = 0; openFile(f, true); }
+});
+$("clearBtn").addEventListener("click", function(){
+  var btn = $("clearBtn");
+  if(!clearArmed){
+    clearArmed = true;
+    btn.textContent = "متأكد؟ دوس تاني للمسح";
+    clearTimer = setTimeout(function(){ clearArmed = false; btn.textContent = "مسح المحفوظ"; }, 3500);
+    return;
+  }
+  clearTimeout(clearTimer); clearArmed = false; btn.textContent = "مسح المحفوظ";
+  Promise.all([idbDel("last"), idbDel("meta")]).then(function(){
+    btn.classList.add("hidden");
+    savedScroll = 0;
+    setStatus("اتمسح المحفوظ. المرة الجاية هتختار ملف من الأول.");
+  }).catch(function(){ setStatus("مقدرتش أمسح المحفوظ."); });
+});
+$("searchBtn").addEventListener("click", function(){ doSearch(false); });
+$("nextHitBtn").addEventListener("click", function(){ doSearch(false); });
+$("prevHitBtn").addEventListener("click", function(){ doSearch(true); });
+$("searchInput").addEventListener("keydown", function(e){ if(e.key === "Enter") doSearch(false); });
+$("searchInput").addEventListener("input", function(){ lastQuery = ""; });
+$("fontPlusBtn").addEventListener("click", function(){
+  fontScale = Math.min(2.2, Math.round((fontScale + 0.1) * 10) / 10); applyFont(); saveMeta();
+});
+$("fontMinusBtn").addEventListener("click", function(){
+  fontScale = Math.max(0.6, Math.round((fontScale - 0.1) * 10) / 10); applyFont(); saveMeta();
+});
+$("topBtn").addEventListener("click", function(){ scrollToPos(0); saveMeta(); });
+$("bottomBtn").addEventListener("click", function(){ scrollToEnd(); saveMeta(); });
+
+document.addEventListener("dragover", function(e){ e.preventDefault(); });
+document.addEventListener("drop", function(e){
+  e.preventDefault();
+  var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if(f){ savedScroll = 0; openFile(f, true); }
+});
+
+/* تحميل التطبيق نفسه كملف واحد يشتغل أوفلاين */
+$("downloadBtn").addEventListener("click", function(){
+  var clone = document.documentElement.cloneNode(true);
+  var v = clone.querySelector("#viewer"); if(v) v.innerHTML = "";
+  var s = clone.querySelector("#status"); if(s) s.textContent = "";
+  var fn = clone.querySelector("#fileName"); if(fn) fn.textContent = "";
+  var si = clone.querySelector("#searchInput"); if(si) si.value = "";
+  var info = clone.querySelector("#searchInfo"); if(info) info.textContent = "";
+  clone.querySelector("#start").classList.remove("hidden");
+  clone.querySelector("#toolbar").classList.add("hidden");
+  clone.querySelector("#viewerWrap").classList.add("hidden");
+  clone.querySelector("#changeBtn").classList.add("hidden");
+  clone.querySelector("#clearBtn").classList.add("hidden");
+  clone.querySelector("#backBtn").classList.add("hidden");
+  var html = "<!doctype html>\n" + clone.outerHTML;
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([html], { type:"text/html" }));
+  a.download = "ABM.html";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  setStatus("اتحمّل ملف ABM.html — افتحه من موبايلك في أي وقت، حتى من غير نت.");
+});
+
+/* ================= البداية: افتح آخر ملف لوحده ================= */
+(function init(){
+  Promise.all([idbGet("meta").catch(function(){ return null; }),
+               idbGet("last").catch(function(){ return null; })])
+  .then(function(res){
+    var meta = res[0], last = res[1];
+    if(meta){
+      if(meta.fontScale) fontScale = meta.fontScale;
+      if(meta.scroll) savedScroll = meta.scroll;
+    }
+    if(last && last.kind === "file" && last.file){
+      $("clearBtn").classList.remove("hidden");
+      openFile(last.file, false);
+    }
+  }).catch(function(){ /* أول مرة: شاشة الاختيار */ });
+})();
+</script>
+
+<script>
+(function(){
+  var deferred=null, btn=document.getElementById('installBtn'), hint=document.getElementById('installHint');
+  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
+  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  }
+  if(standalone()){ btn.classList.add('hidden'); return; }
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault(); deferred=e; btn.classList.remove('hidden'); hint.classList.add('hidden');
+  });
+  btn.addEventListener('click',function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){
+      if(c.outcome==='accepted'){ btn.classList.add('hidden'); }
+      deferred=null;
+    });
+  });
+  window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); deferred=null; });
+  // Fallback hint when opened from a local file (install needs https hosting)
+  if(location.protocol==='file:'){
+    hint.textContent='للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، وبعدين دوس «تثبيت». الملف ده لوحده بيشتغل من غير نت.';
+    hint.classList.remove('hidden');
+  }
+})();
+</script>
+</body>
+</html>
