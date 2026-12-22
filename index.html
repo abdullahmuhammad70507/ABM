@@ -860,68 +860,12 @@ function openEpub(buf, name){
     // مرور تنضيف تاني على الكتاب كله، وبعدين العرض في iframe معزول من غير سكربتات
     // (showIframe) — محتوى EPUB عمره ما بيتحط في صفحة التطبيق نفسها.
     var bookDoc = new DOMParser().parseFromString(
-      "<!doctype html><html><head></head><body>" + chapters.join("") + "
-<script>
-(function(){
-  var deferred=null, btn=document.getElementById('installBtn'), hint=document.getElementById('installHint');
-  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
-  }
-  if(standalone()){ btn.classList.add('hidden'); return; }
-  window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault(); deferred=e; btn.classList.remove('hidden'); hint.classList.add('hidden');
-  });
-  btn.addEventListener('click',function(){
-    if(!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(c){
-      if(c.outcome==='accepted'){ btn.classList.add('hidden'); }
-      deferred=null;
-    });
-  });
-  window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); deferred=null; });
-  // Fallback hint when opened from a local file (install needs https hosting)
-  if(location.protocol==='file:'){
-    hint.textContent='للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، وبعدين دوس «تثبيت». الملف ده لوحده بيشتغل من غير نت.';
-    hint.classList.remove('hidden');
-  }
-})();
-</script>
-</body></html>", "text/html");
+      "<!doctype html><html><head></head><body>" + chapters.join("") + "</body></html>", "text/html");
     sanitizeDoc(bookDoc);
     showViewer(name, "iframe");
     showIframe('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
       "<style>body{font-family:system-ui,Tahoma,sans-serif;line-height:1.9;padding:18px;font-size:17px}" +
-      "img{max-width:100%;height:auto}</style></head><body>" + bookDoc.body.innerHTML + "
-<script>
-(function(){
-  var deferred=null, btn=document.getElementById('installBtn'), hint=document.getElementById('installHint');
-  function standalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;}
-  if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
-    navigator.serviceWorker.register('sw.js').catch(function(){});
-  }
-  if(standalone()){ btn.classList.add('hidden'); return; }
-  window.addEventListener('beforeinstallprompt',function(e){
-    e.preventDefault(); deferred=e; btn.classList.remove('hidden'); hint.classList.add('hidden');
-  });
-  btn.addEventListener('click',function(){
-    if(!deferred) return;
-    deferred.prompt();
-    deferred.userChoice.then(function(c){
-      if(c.outcome==='accepted'){ btn.classList.add('hidden'); }
-      deferred=null;
-    });
-  });
-  window.addEventListener('appinstalled',function(){ btn.classList.add('hidden'); deferred=null; });
-  // Fallback hint when opened from a local file (install needs https hosting)
-  if(location.protocol==='file:'){
-    hint.textContent='للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، وبعدين دوس «تثبيت». الملف ده لوحده بيشتغل من غير نت.';
-    hint.classList.remove('hidden');
-  }
-})();
-</script>
-</body></html>", "");
+      "img{max-width:100%;height:auto}</style></head><body>" + bookDoc.body.innerHTML + "</body></html>", "");
   });
 }
 
