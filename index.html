@@ -79,6 +79,44 @@
     border-radius:999px; padding:1px 10px; margin:2px; font-weight:700; color:var(--ink); direction:ltr}
   #downloadBtn{margin-top:18px; margin-bottom:auto; min-height:52px; font-size:16px}
 
+
+  /* ===== شاشة بداية ABM: صيغ بتلف حوالين ملف ===== */
+  #splash{position:fixed; inset:0; z-index:60; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:4px; text-align:center; padding:20px;
+    background:linear-gradient(180deg,#dff1fc 0%,#e8f4fc 55%,#fff6df 130%);
+    transition:opacity .55s ease; cursor:pointer}
+  @media (prefers-color-scheme: dark){
+    #splash{background:linear-gradient(180deg,#0e2231 0%,#0c161d 60%,#1d1a0c 130%)}
+  }
+  #splash.gone{opacity:0; pointer-events:none}
+  #splash .orbit-wrap{position:relative; width:min(78vw,320px); aspect-ratio:1; margin-bottom:6px}
+  #splash .ring{position:absolute; inset:0; border:2px dashed rgba(11,127,184,.35); border-radius:50%}
+  #splash .ring.r2{inset:17%; border-color:rgba(242,168,29,.45)}
+  #splash .orbit{position:absolute; inset:0; animation:abm-spin 16s linear infinite}
+  #splash .orbit.rev{inset:17%; animation:abm-spin-rev 11s linear infinite}
+  @keyframes abm-spin{to{transform:rotate(360deg)}}
+  @keyframes abm-spin-rev{to{transform:rotate(-360deg)}}
+  #splash .orb{position:absolute; top:50%; left:50%; width:52px; height:52px; margin:-26px;
+    display:flex; align-items:center; justify-content:center; border-radius:50%;
+    background:var(--surface); border:2px solid var(--amber); color:var(--teal-dark);
+    font-size:11px; font-weight:900; letter-spacing:.4px; direction:ltr;
+    box-shadow:0 8px 18px rgba(10,45,60,.18)}
+  #splash .orbit .orb{animation:abm-spin-rev 16s linear infinite}
+  #splash .orbit.rev .orb{width:44px; height:44px; margin:-22px; font-size:10px;
+    border-color:var(--teal); animation:abm-spin 11s linear infinite}
+  @media (prefers-color-scheme: dark){ #splash .orb{color:var(--teal)} }
+  #splash .center-file{position:absolute; top:50%; left:50%; width:104px; height:104px;
+    transform:translate(-50%,-50%); filter:drop-shadow(0 14px 24px rgba(8,60,75,.30));
+    animation:abm-float 2.6s ease-in-out infinite}
+  @keyframes abm-float{0%,100%{transform:translate(-50%,-53%)}50%{transform:translate(-50%,-47%)}}
+  #splash h1{margin:2px 0 0; font-size:52px; letter-spacing:10px; color:var(--teal-dark); text-indent:10px}
+  @media (prefers-color-scheme: dark){ #splash h1{color:var(--teal)} }
+  #splash .tag{margin:0; font-size:19px; font-weight:800; color:var(--muted)}
+  #splash .tap{margin:14px 0 0; font-size:13px; font-weight:700; color:var(--muted); opacity:.8}
+  @media (prefers-reduced-motion: reduce){
+    #splash .orbit,#splash .orbit .orb,#splash .center-file{animation:none}
+  }
+
   /* ===== شريط الأدوات ===== */
   #toolbar{flex:0 0 auto; background:var(--surface); border-bottom:1px solid var(--line); padding:8px 10px}
   #fileName{font-weight:800; font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
@@ -192,21 +230,49 @@
   <button id="clearBtn" class="hidden danger" type="button">مسح المحفوظ</button>
 </header>
 
+
+<!-- شاشة بداية ABM -->
+<div id="splash" role="button" aria-label="ABM قارئ الملفات — دوس عشان تكمل" tabindex="0">
+  <div class="orbit-wrap" aria-hidden="true">
+    <div class="ring"></div>
+    <div class="ring r2"></div>
+    <div class="orbit">
+      <span class="orb" style="left:50.0%;top:0.0%">PDF</span>
+      <span class="orb" style="left:85.4%;top:14.6%">ZIP</span>
+      <span class="orb" style="left:100.0%;top:50.0%">DOCX</span>
+      <span class="orb" style="left:85.4%;top:85.4%">XLSX</span>
+      <span class="orb" style="left:50.0%;top:100.0%">PPTX</span>
+      <span class="orb" style="left:14.6%;top:85.4%">EPUB</span>
+      <span class="orb" style="left:0.0%;top:50.0%">HTML</span>
+      <span class="orb" style="left:14.6%;top:14.6%">TXT</span>
+    </div>
+    <div class="orbit rev">
+      <span class="orb" style="left:50.0%;top:0.0%">JPG</span>
+      <span class="orb" style="left:93.3%;top:25.0%">MP3</span>
+      <span class="orb" style="left:93.3%;top:75.0%">MP4</span>
+      <span class="orb" style="left:50.0%;top:100.0%">CSV</span>
+      <span class="orb" style="left:6.7%;top:75.0%">JSON</span>
+      <span class="orb" style="left:6.7%;top:25.0%">MD</span>
+    </div>
+    <svg class="center-file" viewBox="0 0 96 96" aria-hidden="true"><path d="M26 8h30l16 16v60a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#0b7fb8" stroke-width="3"/><path d="M56 8v16h16" fill="#ffe3a8" stroke="#f2a81d" stroke-width="3" stroke-linejoin="round"/><path d="M33 40h28M33 52h28M33 64h18" stroke="#0b7a85" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <h1>ABM</h1>
+  <p class="tag">قارئ الملفات</p>
+  <p class="tap">دوس في أي حتة عشان تكمل</p>
+</div>
+
 <main>
   <!-- شاشة البداية -->
   <section id="start">
     <svg class="logo-big" role="img" aria-label="لوجو ABM"><use href="#abm-logo"/></svg>
     <h1>ABM</h1>
-    <p class="sub">اختار ملف، وهو يفتحه لوحده</p>
+    <p class="sub">ارفع ملف، وهو يفتحه لوحده</p>
     <div class="big-btns">
-      <button id="pickFileBtn" class="primary" type="button">📄 اختار ملف
-        <span class="hint">محادثة واتساب مضغوطة ZIP، أو أي ملف تاني</span></button>
+      <button id="pickFileBtn" class="primary" type="button">⬆ رفع ملف
+        <span class="hint">اختار أي ملف من موبايلك، وهو يفتحه لوحده</span></button>
       <button id="backBtn" class="hidden" type="button">↩ ارجع للملف المفتوح</button>
     </div>
     <p class="privacy">🔒 ملفاتك بتتفتح على موبايلك بس، ومبتترفعش لأي مكان. وآخر ملف بتفتحه هيتفتح لوحده كل مرة.</p>
-    <p class="formats">الصيغ اللي بيقراها:<br>
-      <span class="chip">WhatsApp ZIP</span><span class="chip">HTML</span><span class="chip">PDF</span><span class="chip">DOCX</span><span class="chip">XLSX</span><span class="chip">PPTX</span><span class="chip">EPUB</span><span class="chip">ZIP</span><span class="chip">TXT</span><span class="chip">MD</span><span class="chip">JSON</span><span class="chip">CSV</span><span class="chip">JPG / PNG / WEBP / GIF</span><span class="chip">MP3 / M4A / OGG / WAV</span><span class="chip">MP4 / WEBM</span>
-    </p>
     <button id="installBtn" class="amber hidden" type="button">⬇ تثبيت تطبيق ABM</button>
     <p id="installHint" class="privacy hidden"></p>
     <button id="downloadBtn" type="button">⬇ تحميل تطبيق ABM (ملف واحد يشتغل من غير نت)</button>
@@ -1370,6 +1436,7 @@ $("downloadBtn").addEventListener("click", function(){
   var si = clone.querySelector("#searchInput"); if(si) si.value = "";
   var info = clone.querySelector("#searchInfo"); if(info) info.textContent = "";
   clone.querySelector("#start").classList.remove("hidden");
+  var sp2 = clone.querySelector("#splash"); if(sp2) sp2.classList.remove("gone","hidden");
   clone.querySelector("#toolbar").classList.add("hidden");
   clone.querySelector("#viewerWrap").classList.add("hidden");
   clone.querySelector("#changeBtn").classList.add("hidden");
@@ -1384,6 +1451,37 @@ $("downloadBtn").addEventListener("click", function(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 4000);
   setStatus("اتحمّل ملف ABM.html — افتحه من موبايلك في أي وقت، حتى من غير نت.");
 });
+
+
+/* ================= شاشة البداية + Open with ================= */
+(function splash(){
+  var sp = $("splash");
+  if(!sp) return;
+  var done = false;
+  function hide(){
+    if(done) return; done = true;
+    sp.classList.add("gone");
+    setTimeout(function(){ sp.classList.add("hidden"); }, 600);
+  }
+  sp.addEventListener("click", hide);
+  sp.addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " ") hide(); });
+  setTimeout(hide, 2600);
+})();
+/* لما تختار ABM من «Open with / فتح باستخدام» بعد تثبيته، الملف يوصل هنا ويتفتح على طول */
+if("launchQueue" in window && window.launchQueue && window.launchQueue.setConsumer){
+  window.launchQueue.setConsumer(function(params){
+    if(!params || !params.files || !params.files.length) return;
+    var handle = params.files[0];
+    if(handle && handle.getFile){
+      handle.getFile().then(function(f){
+        var sp = $("splash");
+        if(sp){ sp.classList.add("gone","hidden"); }
+        savedScroll = 0;
+        openFile(f, true);
+      }).catch(function(){ setStatus("مقدرتش أفتح الملف اللي اخترته."); });
+    }
+  });
+}
 
 /* ================= البداية: افتح آخر ملف لوحده ================= */
 (function init(){
