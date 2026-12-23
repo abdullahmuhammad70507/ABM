@@ -263,6 +263,39 @@
     background:var(--surface2); color:var(--ink); padding:10px 14px; font-size:18px}
   #editModal .row{display:flex; gap:8px; margin-top:13px}
   #editModal .row button{flex:1; min-height:48px; font-size:15.5px}
+  /* ===== توقيع PDF + دمج PDF ===== */
+  #signModal,#mergeSheet{position:fixed; inset:0; z-index:95; display:flex; align-items:center; justify-content:center;
+    padding:16px; background:rgba(8,30,45,.55)}
+  #signModal .card,#mergeSheet .card{width:100%; max-width:440px; max-height:92dvh; overflow:auto;
+    background:var(--surface); border-radius:18px; padding:18px; box-shadow:var(--shadow)}
+  #signModal h2,#mergeSheet h2{margin:0 0 6px; font-size:19px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ #signModal h2,#mergeSheet h2{color:var(--teal)} }
+  .sheet-hint{margin:0 0 12px; color:var(--muted); font-size:13.5px; font-weight:700; line-height:1.6}
+  #signPad{width:100%; height:190px; display:block; background:#fff; border:2px dashed var(--teal);
+    border-radius:14px; touch-action:none; cursor:crosshair}
+  #signModal .row,#mergeSheet .row{display:flex; gap:8px; margin-top:12px}
+  #signModal .row button,#mergeSheet .row button{flex:1; min-height:48px; font-size:15.5px}
+  #signSizeRow{display:flex; align-items:center; gap:10px; margin-top:12px; font-weight:800; color:var(--muted)}
+  #signSize{flex:1; accent-color:var(--teal); min-height:36px}
+  .pdf-sign-box{position:absolute; pointer-events:auto; touch-action:none; cursor:move;
+    outline:2px dashed rgba(11,127,184,.75); outline-offset:1px}
+  .pdf-sign-box img{width:100%; height:100%; display:block; pointer-events:none}
+  .pdf-sign-handle{position:absolute; inset-inline-end:-13px; bottom:-13px; width:28px; height:28px;
+    border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center;
+    justify-content:center; font-size:15px; box-shadow:var(--shadow); touch-action:none; cursor:nwse-resize}
+  #mergePickBtn{width:100%; min-height:50px; font-size:16.5px; border-radius:14px}
+  #mergeList{display:flex; flex-direction:column; gap:8px; margin-top:12px}
+  .merge-item{display:flex; align-items:center; gap:6px; background:var(--surface2);
+    border:1px solid var(--line); border-radius:13px; padding:7px 8px}
+  .merge-item .mname{flex:1; min-width:0; font-weight:800; font-size:13.5px; direction:ltr;
+    text-align:start; overflow-wrap:anywhere}
+  .merge-item button{flex:0 0 40px; min-height:42px; padding:0; border-radius:11px; font-size:16px}
+  #mergeStatus{margin:10px 0 0; font-size:13.5px; font-weight:800; color:var(--teal-dark); line-height:1.6}
+  @media (prefers-color-scheme: dark){ #mergeStatus{color:var(--teal)} }
+  #mergeStatus:empty{display:none}
+  #mergeDownload{display:block; margin-top:10px; min-height:50px; padding:12px 14px; border-radius:14px;
+    background:var(--amber); color:var(--amber-ink); text-decoration:none; text-align:center;
+    font-size:16.5px; font-weight:900}
   /* ===== عارض PDF: الصفحات تترسم داخل التطبيق كما هي في الملف ===== */
   .pdf-wrap{direction:ltr; padding:12px 10px 20px; margin:0 auto; box-sizing:border-box}
   .pdf-page{position:relative; background:#fff; margin:0 auto 14px; width:100%;
@@ -462,6 +495,7 @@
     <p class="privacy" data-i18n="privacy">🔒 تُفتح ملفاتك على هاتفك فقط، ولا تُرفع إلى أي مكان. وسيُفتح آخر ملف تلقائيًا في كل مرة.</p>
     <div class="rate-row">
       <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM</button>
+      <button id="mergeBtn" class="amber" type="button" data-i18n="mergePdf">📑 دمج PDF</button>
       <button id="rateBtn" class="amber" type="button" data-i18n="rate">⭐ قيّم التطبيق</button>
     </div>
     <p id="installHint" class="privacy hidden"></p>
@@ -494,6 +528,7 @@
       <button id="editModeReplace" type="button" class="active" data-i18n="editReplace">✏️ تغيير كلمة</button>
       <button id="editModeAdd" type="button" data-i18n="editAdd">➕ إضافة نص</button>
       <button id="editModeErase" type="button" data-i18n="editErase">🧽 مسح</button>
+      <button id="editModeSign" type="button" data-i18n="editSign">✍️ توقيع</button>
       <button id="editUndoBtn" type="button" data-i18n="editUndo">↩ تراجع</button>
       <button id="editSaveBtn" type="button" class="primary" data-i18n="editSave">💾 حفظ</button>
       <button id="editCloseBtn" type="button" data-i18n="editClose">✕ إغلاق</button>
@@ -515,10 +550,39 @@
       <button id="fsBtn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة"></button>
     </div>
   </section>
+<div id="signModal" class="hidden" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 data-i18n="signTitle">✍️ ارسم توقيعك</h2>
+    <p class="sheet-hint" data-i18n="signHint">ارسم بإصبعك داخل المربع، ثم اضغط «وضع التوقيع». بعدها يمكنك سحبه وتكبيره على الصفحة.</p>
+    <canvas id="signPad" width="720" height="300"></canvas>
+    <div id="signSizeRow"><span data-i18n="signSize">الحجم</span>
+      <input id="signSize" type="range" min="18" max="70" value="38" aria-label="Size"></div>
+    <div class="row">
+      <button id="signPlaceBtn" type="button" class="primary" data-i18n="signPlace" disabled>وضع التوقيع</button>
+      <button id="signClearBtn" type="button" data-i18n="signClear">مسح الرسم</button>
+      <button id="signCancelBtn" type="button" data-i18n="cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+<div id="mergeSheet" class="hidden" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 data-i18n="mergeTitle">📑 دمج ملفات PDF</h2>
+    <p class="sheet-hint" data-i18n="mergeHint">اختر ملفين أو أكثر، ورتّبهم بالأسهم، ثم ادمجهم في ملف واحد. كل ذلك على هاتفك.</p>
+    <button id="mergePickBtn" type="button" class="primary" data-i18n="mergePick">📂 اختر ملفات PDF</button>
+    <div id="mergeList"></div>
+    <p id="mergeStatus" aria-live="polite"></p>
+    <a id="mergeDownload" class="hidden" href="#" download="ABM-merged.pdf">⬇ تحميل الملف المدمج</a>
+    <div class="row">
+      <button id="mergeDoBtn" type="button" class="primary" data-i18n="mergeDo" disabled>📑 ادمج الآن</button>
+      <button id="mergeCloseBtn" type="button" data-i18n="editClose">✕ إغلاق</button>
+    </div>
+  </div>
+</div>
 </main>
 
 <input id="fileInput" type="file" class="hidden">
 <input id="convFileInput" type="file" class="hidden">
+<input id="mergeFileInput" type="file" class="hidden" accept="application/pdf,.pdf" multiple>
 
 <script>
 "use strict";
@@ -623,6 +687,25 @@ editApply:["تطبيق","Apply","لاگو کریں","اعمال","Appliquer","Ap
 editDeleteWord:["حذف الكلمة","Delete word","لفظ حذف کریں","حذف کلمه","Supprimer le mot","Apagar palavra","Borrar palabra","Wort löschen","शब्द हटाएँ","删除词语","Удалить слово","Kelimeyi sil"],
 editSaved:["تم حفظ الملف المعدّل. الملف الأصلي لم يتغير.","Edited PDF saved. The original is unchanged.","ترمیم شدہ فائل محفوظ ہو گئی۔ اصل فائل نہیں بدلی۔","PDF ویرایش‌شده ذخیره شد. فایل اصلی دست‌نخورده است.","PDF modifié enregistré. L'original est inchangé.","PDF editado salvo. O original não mudou.","PDF editado guardado. El original no cambió.","Bearbeitetes PDF gespeichert. Das Original ist unverändert.","संपादित PDF सहेजा गया। मूल फ़ाइल नहीं बदली।","已保存修改后的 PDF，原文件未改动。","Изменённый PDF сохранён. Оригинал не изменён.","Düzenlenmiş PDF kaydedildi. Aslı değişmedi."],
 editSaveFail:["تعذّر حفظ الملف المعدّل.","Could not save the edited PDF.","محفوظ نہیں ہو سکا۔","ذخیره نشد.","Enregistrement impossible.","Não foi possível salvar.","No se pudo guardar.","Speichern fehlgeschlagen.","सहेजा नहीं जा सका।","保存失败。","Не удалось сохранить.","Kaydedilemedi."],
+mergePdf:["📑 دمج PDF","📑 Merge PDF","📑 PDF ملائیں","📑 ادغام PDF","📑 Fusionner PDF","📑 Mesclar PDF","📑 Unir PDF","📑 PDF zusammenführen","📑 PDF जोड़ें","📑 合并 PDF","📑 Объединить PDF","📑 PDF birleştir"],
+mergeTitle:["📑 دمج ملفات PDF","📑 Merge PDF files","📑 PDF فائلیں ملائیں","📑 ادغام فایل‌های PDF","📑 Fusionner des PDF","📑 Mesclar PDFs","📑 Unir archivos PDF","📑 PDF-Dateien zusammenführen","📑 PDF फ़ाइलें जोड़ें","📑 合并 PDF 文件","📑 Объединить файлы PDF","📑 PDF dosyalarını birleştir"],
+mergeHint:["اختر ملفين أو أكثر، ورتّبهم بالأسهم، ثم ادمجهم في ملف واحد. كل ذلك على هاتفك.","Pick two or more files, order them with the arrows, then merge into one file. All on your phone.","دو یا زیادہ فائلیں چنیں، تیروں سے ترتیب دیں، پھر ایک فائل بنائیں۔","دو فایل یا بیشتر انتخاب کنید، با فلش‌ها مرتب کنید و در یک فایل ادغام کنید.","Choisissez deux fichiers ou plus, ordonnez-les avec les flèches, puis fusionnez.","Escolha dois ou mais arquivos, ordene com as setas e mescle em um só.","Elige dos o más archivos, ordénalos con las flechas y únelos en uno.","Zwei oder mehr Dateien wählen, mit Pfeilen ordnen und zu einer zusammenführen.","दो या अधिक फ़ाइलें चुनें, तीरों से क्रम दें और एक फ़ाइल बनाएँ।","选择两个或更多文件，用箭头排序，再合并为一个文件。","Выберите два или более файла, упорядочьте стрелками и объедините в один.","İki veya daha fazla dosya seçin, oklarla sıralayın ve tek dosyada birleştirin."],
+mergePick:["📂 اختر ملفات PDF","📂 Pick PDF files","📂 PDF فائلیں چنیں","📂 انتخاب فایل‌های PDF","📂 Choisir des PDF","📂 Escolher PDFs","📂 Elegir archivos PDF","📂 PDF-Dateien wählen","📂 PDF फ़ाइलें चुनें","📂 选择 PDF 文件","📂 Выбрать файлы PDF","📂 PDF dosyaları seç"],
+mergeDo:["📑 ادمج الآن","📑 Merge now","📑 اب ملائیں","📑 اکنون ادغام کن","📑 Fusionner","📑 Mesclar agora","📑 Unir ahora","📑 Jetzt zusammenführen","📑 अभी जोड़ें","📑 立即合并","📑 Объединить","📑 Şimdi birleştir"],
+mergeDownload:["⬇ تحميل الملف المدمج ({n} صفحة)","⬇ Download merged file ({n} pages)","⬇ ملی ہوئی فائل ڈاؤن لوڈ کریں ({n} صفحات)","⬇ دانلود فایل ادغام‌شده ({n} صفحه)","⬇ Télécharger le fichier fusionné ({n} pages)","⬇ Baixar arquivo mesclado ({n} páginas)","⬇ Descargar archivo unido ({n} páginas)","⬇ Zusammengeführte Datei laden ({n} Seiten)","⬇ जुड़ी फ़ाइल डाउनलोड करें ({n} पृष्ठ)","⬇ 下载合并文件（{n} 页）","⬇ Скачать объединённый файл ({n} стр.)","⬇ Birleştirilmiş dosyayı indir ({n} sayfa)"],
+mergeNeed:["اختر ملفين على الأقل للدمج.","Pick at least two files to merge.","ملانے کے لیے کم از کم دو فائلیں چنیں۔","برای ادغام دست‌کم دو فایل انتخاب کنید.","Choisissez au moins deux fichiers.","Escolha pelo menos dois arquivos.","Elige al menos dos archivos.","Mindestens zwei Dateien wählen.","कम से कम दो फ़ाइलें चुनें।","请至少选择两个文件。","Выберите минимум два файла.","En az iki dosya seçin."],
+merging:["جارٍ الدمج…","Merging…","ملایا جا رہا ہے…","در حال ادغام…","Fusion en cours…","Mesclando…","Uniendo…","Zusammenführen…","जोड़ा जा रहा है…","正在合并…","Объединение…","Birleştiriliyor…"],
+mergeFail:["تعذّر دمج أحد الملفات. تأكد أنه PDF صحيح وغير محمي بكلمة مرور.","Could not merge one of the files. Check it is a valid, unprotected PDF.","ایک فائل نہیں مل سکی۔ یقینی بنائیں کہ درست PDF ہے۔","ادغام یک فایل ممکن نشد. از سالم بودن PDF مطمئن شوید.","Fusion impossible pour un fichier. Vérifiez le PDF.","Não foi possível mesclar um arquivo. Confira o PDF.","No se pudo unir un archivo. Revisa el PDF.","Eine Datei konnte nicht zusammengeführt werden. PDF prüfen.","एक फ़ाइल नहीं जुड़ सकी। PDF जाँचें।","某个文件无法合并，请检查 PDF。","Не удалось объединить файл. Проверьте PDF.","Bir dosya birleştirilemedi. PDF'yi kontrol edin."],
+moveUp:["نقل لأعلى","Move up","اوپر لے جائیں","انتقال به بالا","Monter","Mover para cima","Subir","Nach oben","ऊपर ले जाएँ","上移","Вверх","Yukarı taşı"],
+moveDown:["نقل لأسفل","Move down","نیچے لے جائیں","انتقال به پایین","Descendre","Mover para baixo","Bajar","Nach unten","नीचे ले जाएँ","下移","Вниз","Aşağı taşı"],
+removeFile:["حذف من القائمة","Remove from list","فہرست سے ہٹائیں","حذف از فهرست","Retirer de la liste","Remover da lista","Quitar de la lista","Aus Liste entfernen","सूची से हटाएँ","从列表移除","Убрать из списка","Listeden kaldır"],
+editSign:["✍️ توقيع","✍️ Sign","✍️ دستخط","✍️ امضا","✍️ Signer","✍️ Assinar","✍️ Firmar","✍️ Unterschreiben","✍️ हस्ताक्षर","✍️ 签名","✍️ Подпись","✍️ İmza"],
+signTitle:["✍️ ارسم توقيعك","✍️ Draw your signature","✍️ اپنا دستخط بنائیں","✍️ امضای خود را بکشید","✍️ Dessinez votre signature","✍️ Desenhe sua assinatura","✍️ Dibuja tu firma","✍️ Unterschrift zeichnen","✍️ अपना हस्ताक्षर बनाएँ","✍️ 绘制您的签名","✍️ Нарисуйте подпись","✍️ İmzanızı çizin"],
+signHint:["ارسم بإصبعك داخل المربع، ثم اضغط «وضع التوقيع». بعدها يمكنك سحبه وتكبيره على الصفحة.","Draw with your finger in the box, then tap Place signature. Then drag and resize it on the page.","انگلی سے خانے میں بنائیں، پھر دستخط رکھیں دبائیں۔","با انگشت در کادر بکشید، سپس «قرار دادن امضا» را بزنید.","Dessinez au doigt dans le cadre, puis touchez Placer la signature.","Desenhe com o dedo na caixa e toque em Colocar assinatura.","Dibuja con el dedo en el cuadro y toca Colocar firma.","Mit dem Finger ins Feld zeichnen, dann Unterschrift setzen tippen.","उंगली से बॉक्स में बनाएँ, फिर हस्ताक्षर रखें दबाएँ।","用手指在框内绘制，然后点按放置签名。","Нарисуйте пальцем в рамке и нажмите «Поставить подпись».","Parmağınızla kutuya çizin, sonra İmzayı yerleştir'e dokunun."],
+signClear:["مسح الرسم","Clear drawing","مٹائیں","پاک کردن","Effacer","Limpar","Borrar","Löschen","मिटाएँ","清除","Стереть","Temizle"],
+signPlace:["وضع التوقيع","Place signature","دستخط رکھیں","قرار دادن امضا","Placer la signature","Colocar assinatura","Colocar firma","Unterschrift setzen","हस्ताक्षर रखें","放置签名","Поставить подпись","İmzayı yerleştir"],
+signSize:["الحجم","Size","سائز","اندازه","Taille","Tamanho","Tamaño","Größe","आकार","大小","Размер","Boyut"],
+signHintTap:["اضغط على الصفحة في مكان التوقيع.","Tap the page where the signature should go.","صفحے پر دستخط کی جگہ ٹیپ کریں۔","روی صفحه در محل امضا ضربه بزنید.","Touchez la page à l'endroit de la signature.","Toque na página onde vai a assinatura.","Toca la página donde va la firma.","Tippen Sie auf die Stelle für die Unterschrift.","पृष्ठ पर हस्ताक्षर की जगह टैप करें।","点按页面上签名的位置。","Нажмите на место подписи на странице.","İmzanın yerine sayfaya dokunun."],
 editCount:["التعديلات: {n}","Edits: {n}","ترمیمات: {n}","ویرایش‌ها: {n}","Modifications : {n}","Edições: {n}","Ediciones: {n}","Änderungen: {n}","संपादन: {n}","修改：{n}","Изменений: {n}","Düzenleme: {n}"],
 pdfError:["تعذّر عرض ملف PDF هذا؛ فقد يكون تالفًا أو محميًا. يمكنك تحميله وفتحه في تطبيق آخر.","This PDF could not be displayed; it may be damaged or protected. You can download it and open it in another app.","یہ PDF نہیں دکھائی جا سکی؛ خراب یا محفوظ ہو سکتی ہے۔ ڈاؤن لوڈ کر کے دوسری ایپ میں کھولیں۔","این PDF نمایش داده نشد؛ شاید خراب یا محافظت‌شده است. می‌توانید آن را بارگیری و در برنامه‌ای دیگر باز کنید.","Ce PDF n'a pas pu s'afficher ; il est peut-être endommagé ou protégé. Téléchargez-le pour l'ouvrir ailleurs.","Este PDF não pôde ser exibido; pode estar danificado ou protegido. Baixe-o e abra em outro app.","Este PDF no se pudo mostrar; puede estar dañado o protegido. Descárgalo y ábrelo en otra app.","Dieses PDF konnte nicht angezeigt werden; es ist evtl. beschädigt oder geschützt. Laden Sie es herunter und öffnen Sie es in einer anderen App.","यह PDF नहीं दिख सकी; क्षतिग्रस्त या सुरक्षित हो सकती है। डाउनलोड करके दूसरे ऐप में खोलें।","此 PDF 无法显示；可能已损坏或受保护。您可以下载后在其他应用中打开。","Этот PDF не удалось показать; он может быть повреждён или защищён. Скачайте его и откройте в другом приложении.","Bu PDF gösterilemedi; bozuk veya korumalı olabilir. İndirip başka bir uygulamada açabilirsiniz."],
 pdfPassword:["هذا الملف محمي بكلمة مرور. أدخل كلمة المرور لفتحه:","This file is password-protected. Enter the password to open it:","یہ فائل پاس ورڈ سے محفوظ ہے۔ کھولنے کے لیے پاس ورڈ لکھیں:","این فایل رمز دارد. برای باز کردن رمز را وارد کنید:","Ce fichier est protégé par mot de passe. Entrez le mot de passe :","Este arquivo tem senha. Digite a senha para abrir:","Este archivo tiene contraseña. Escribe la contraseña:","Diese Datei ist passwortgeschützt. Passwort eingeben:","यह फ़ाइल पासवर्ड से सुरक्षित है। खोलने के लिए पासवर्ड लिखें:","此文件受密码保护。请输入密码打开：","Файл защищён паролем. Введите пароль:","Bu dosya parola korumalı. Açmak için parolayı girin:"],
@@ -2331,7 +2414,8 @@ function onShowViewerKind(kind){
 function updateEditHint(){
   var h = $("editHint"); if(!h || !pdfEdits) return;
   var noText = editOn && !viewer.querySelector(".pdf-text span");
-  h.textContent = (noText ? t("editNoText") + " " : "") + t("editHint") +
+  h.textContent = (editTool === "sign" ? t("signHintTap") :
+    (noText ? t("editNoText") + " " : "") + t("editHint")) +
     (pdfEdits.length ? " • " + t("editCount", { n: pdfEdits.length }) : "");
   $("editUndoBtn").disabled = !pdfEdits.length;
   $("editSaveBtn").disabled = !pdfEdits.length;
@@ -2348,12 +2432,15 @@ function setEditTool(tool){
   $("editModeReplace").classList.toggle("active", tool === "replace");
   $("editModeAdd").classList.toggle("active", tool === "add");
   $("editModeErase").classList.toggle("active", tool === "erase");
+  $("editModeSign").classList.toggle("active", tool === "sign");
+  updateEditHint();
 }
 $("editBtn").addEventListener("click", function(){ setEditMode(!editOn); });
 $("editCloseBtn").addEventListener("click", function(){ setEditMode(false); });
 $("editModeReplace").addEventListener("click", function(){ setEditTool("replace"); });
 $("editModeAdd").addEventListener("click", function(){ setEditTool("add"); });
 $("editModeErase").addEventListener("click", function(){ setEditTool("erase"); });
+$("editModeSign").addEventListener("click", function(){ setEditTool("sign"); });
 $("editUndoBtn").addEventListener("click", function(){
   pdfEdits.pop(); renderEditOverlays(); updateEditHint();
 });
@@ -2379,6 +2466,21 @@ function renderEditOverlays(){
     var layer = document.createElement("div");
     layer.className = "pdf-edit-layer";
     mine.forEach(function(e){
+      if(e.type === "sign"){
+        var sbox = document.createElement("div");
+        sbox.className = "pdf-sign-box";
+        sbox.style.left = (e.x / pw * 100) + "%";
+        sbox.style.top = ((ph - e.y - e.h) / ph * 100) + "%";
+        sbox.style.width = (e.w / pw * 100) + "%";
+        sbox.style.height = (e.h / ph * 100) + "%";
+        var simg = document.createElement("img"); simg.src = e.dataUrl; simg.alt = "";
+        var handle = document.createElement("div");
+        handle.className = "pdf-sign-handle"; handle.textContent = "⤡";
+        sbox.appendChild(simg); sbox.appendChild(handle);
+        attachSignDrag(sbox, handle, e, holder, pw, ph);
+        layer.appendChild(sbox);
+        return;
+      }
       var box = document.createElement("div");
       box.className = "pdf-edit-box";
       box.style.left = (e.x / pw * 100) + "%";
@@ -2526,6 +2628,7 @@ $("editInput").addEventListener("keydown", function(e){
 });
 viewer.addEventListener("click", function(ev){
   if(!editOn || !current || current.kind !== "pdf") return;
+  if(ev.target.closest && ev.target.closest(".pdf-sign-box")) return;
   var holder = ev.target.closest ? ev.target.closest(".pdf-page") : null;
   if(!holder) return;
   var hr = holder.getBoundingClientRect();
@@ -2533,6 +2636,10 @@ viewer.addEventListener("click", function(ev){
   var rx = (ev.clientX - hr.left) / hr.width, ry = (ev.clientY - hr.top) / hr.height;
   var bg = sampleBg(holder, Math.max(0, rx - 0.02), Math.max(0, ry - 0.02));
   var pageNo = Number(holder.dataset.page);
+  if(editTool === "sign"){
+    openSignPad({ page: pageNo, rx: rx, ry: ry, pw: pw, ph: ph });
+    return;
+  }
   if(editTool === "add"){
     var fs = 18;
     openEditModal({ page: pageNo, x: rx * pw, y: ph - ry * ph - fs, w: pw * 0.6,
@@ -2580,6 +2687,11 @@ $("editSaveBtn").addEventListener("click", function(){
       var jobs = pdfEdits.map(function(e){
         var page = pages[e.page - 1];
         if(!page) return Promise.resolve();
+        if(e.type === "sign"){
+          return doc.embedPng(e.dataUrl).then(function(img){
+            page.drawImage(img, { x: e.x, y: e.y, width: e.w, height: e.h });
+          });
+        }
         page.drawRectangle({ x: e.x, y: e.y, width: e.w, height: e.h,
           color: PDFLib.rgb(e.bg[0], e.bg[1], e.bg[2]) });
         if(!e.text) return Promise.resolve();
@@ -2606,6 +2718,202 @@ $("editSaveBtn").addEventListener("click", function(){
   }).then(function(){ updateEditHint(); });
 });
 
+
+
+/* ================= توقيع PDF ================= */
+var signPending = null, signDrawn = false, signDrawing = false, signLast = null;
+function signPadCtx(){ return $("signPad").getContext("2d"); }
+function clearSignPad(){
+  var cv = $("signPad"), ctx = signPadCtx();
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  signDrawn = false; $("signPlaceBtn").disabled = true;
+}
+function openSignPad(pending){
+  signPending = pending;
+  clearSignPad();
+  $("signModal").classList.remove("hidden");
+}
+function closeSignPad(){ signPending = null; $("signModal").classList.add("hidden"); }
+function signPos(ev){
+  var cv = $("signPad"), r = cv.getBoundingClientRect();
+  return { x: (ev.clientX - r.left) / r.width * cv.width,
+           y: (ev.clientY - r.top) / r.height * cv.height };
+}
+$("signPad").addEventListener("pointerdown", function(ev){
+  ev.preventDefault();
+  try{ $("signPad").setPointerCapture(ev.pointerId); }catch(e){}
+  signDrawing = true; signLast = signPos(ev);
+  var ctx = signPadCtx();
+  ctx.fillStyle = "#123a52"; ctx.beginPath();
+  ctx.arc(signLast.x, signLast.y, 3.2, 0, Math.PI * 2); ctx.fill();
+  signDrawn = true; $("signPlaceBtn").disabled = false;
+});
+$("signPad").addEventListener("pointermove", function(ev){
+  if(!signDrawing) return;
+  ev.preventDefault();
+  var pos = signPos(ev), ctx = signPadCtx();
+  ctx.strokeStyle = "#123a52"; ctx.lineWidth = 6.5;
+  ctx.lineCap = "round"; ctx.lineJoin = "round";
+  ctx.beginPath(); ctx.moveTo(signLast.x, signLast.y);
+  ctx.lineTo(pos.x, pos.y); ctx.stroke();
+  signLast = pos;
+});
+["pointerup","pointercancel"].forEach(function(n){
+  $("signPad").addEventListener(n, function(){ signDrawing = false; });
+});
+$("signClearBtn").addEventListener("click", clearSignPad);
+$("signCancelBtn").addEventListener("click", closeSignPad);
+$("signPlaceBtn").addEventListener("click", function(){
+  if(!signPending || !signDrawn) return;
+  var cv = $("signPad");
+  /* قصّ التوقيع على حدود الرسم الفعلية */
+  var ctx = signPadCtx(), data = ctx.getImageData(0, 0, cv.width, cv.height).data;
+  var minX = cv.width, minY = cv.height, maxX = 0, maxY = 0, found = false;
+  for(var y = 0; y < cv.height; y += 2) for(var x = 0; x < cv.width; x += 2){
+    if(data[(y * cv.width + x) * 4 + 3] > 10){
+      found = true;
+      if(x < minX) minX = x; if(x > maxX) maxX = x;
+      if(y < minY) minY = y; if(y > maxY) maxY = y;
+    }
+  }
+  if(!found) return;
+  var pad = 14;
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+  maxX = Math.min(cv.width, maxX + pad); maxY = Math.min(cv.height, maxY + pad);
+  var crop = document.createElement("canvas");
+  crop.width = maxX - minX; crop.height = maxY - minY;
+  crop.getContext("2d").drawImage(cv, minX, minY, crop.width, crop.height,
+    0, 0, crop.width, crop.height);
+  var pw = signPending.pw, ph = signPending.ph;
+  var w = pw * (Number($("signSize").value) || 38) / 100;
+  var h = w * crop.height / crop.width;
+  var ex = Math.max(0, Math.min(pw - w, signPending.rx * pw - w / 2));
+  var ey = Math.max(0, Math.min(ph - h, ph - signPending.ry * ph - h / 2));
+  pdfEdits.push({ type: "sign", page: signPending.page, x: ex, y: ey, w: w, h: h,
+    fontSize: 16, bg: [1, 1, 1], rtl: false, text: "", dataUrl: crop.toDataURL("image/png") });
+  closeSignPad();
+  renderEditOverlays(); updateEditHint();
+});
+function attachSignDrag(box, handle, e, holder, pw, ph){
+  function start(ev, resize){
+    if(!editOn) return;
+    ev.preventDefault(); ev.stopPropagation();
+    var hr = holder.getBoundingClientRect();
+    var sx = ev.clientX, sy = ev.clientY;
+    var ox = e.x, oy = e.y, ow = e.w, oh = e.h, ratio = oh / ow;
+    function move(mv){
+      var dx = (mv.clientX - sx) / hr.width * pw;
+      var dy = (mv.clientY - sy) / hr.height * ph;
+      if(resize){
+        e.w = Math.max(pw * 0.08, Math.min(pw - e.x, ow + dx));
+        e.h = e.w * ratio;
+        e.y = Math.max(0, oy + oh - e.h);
+      } else {
+        e.x = Math.max(0, Math.min(pw - e.w, ox + dx));
+        e.y = Math.max(0, Math.min(ph - e.h, oy - dy));
+      }
+      box.style.left = (e.x / pw * 100) + "%";
+      box.style.top = ((ph - e.y - e.h) / ph * 100) + "%";
+      box.style.width = (e.w / pw * 100) + "%";
+      box.style.height = (e.h / ph * 100) + "%";
+    }
+    function up(){
+      document.removeEventListener("pointermove", move);
+      document.removeEventListener("pointerup", up);
+      document.removeEventListener("pointercancel", up);
+    }
+    document.addEventListener("pointermove", move);
+    document.addEventListener("pointerup", up);
+    document.addEventListener("pointercancel", up);
+  }
+  box.addEventListener("pointerdown", function(ev){ start(ev, false); });
+  handle.addEventListener("pointerdown", function(ev){ start(ev, true); });
+}
+
+/* ================= دمج ملفات PDF ================= */
+var mergeFiles = [], mergeUrl = null;
+function renderMergeList(){
+  var list = $("mergeList"); list.innerHTML = "";
+  mergeFiles.forEach(function(f, i){
+    var row = document.createElement("div"); row.className = "merge-item";
+    var name = document.createElement("span"); name.className = "mname";
+    name.textContent = (i + 1) + ". " + f.name + " (" + fmtSize(f.size) + ")";
+    row.appendChild(name);
+    [["▲","moveUp",-1],["▼","moveDown",1],["✕","removeFile",0]].forEach(function(cfg){
+      var b = document.createElement("button"); b.type = "button";
+      b.textContent = cfg[0]; b.setAttribute("aria-label", t(cfg[1])); b.title = t(cfg[1]);
+      if(cfg[2] === -1 && i === 0) b.disabled = true;
+      if(cfg[2] === 1 && i === mergeFiles.length - 1) b.disabled = true;
+      b.addEventListener("click", function(){
+        if(cfg[2] === 0) mergeFiles.splice(i, 1);
+        else {
+          var j = i + cfg[2], tmp = mergeFiles[i];
+          mergeFiles[i] = mergeFiles[j]; mergeFiles[j] = tmp;
+        }
+        renderMergeList();
+      });
+      row.appendChild(b);
+    });
+    list.appendChild(row);
+  });
+  $("mergeDoBtn").disabled = mergeFiles.length < 2;
+  if(mergeFiles.length && mergeFiles.length < 2)
+    $("mergeStatus").textContent = t("mergeNeed");
+  else if($("mergeStatus").textContent === t("mergeNeed"))
+    $("mergeStatus").textContent = "";
+}
+$("mergeBtn").addEventListener("click", function(){
+  $("mergeSheet").classList.remove("hidden");
+  renderMergeList();
+});
+$("mergeCloseBtn").addEventListener("click", function(){
+  $("mergeSheet").classList.add("hidden");
+});
+$("mergePickBtn").addEventListener("click", function(){ $("mergeFileInput").click(); });
+$("mergeFileInput").addEventListener("change", function(ev){
+  Array.prototype.forEach.call(ev.target.files || [], function(f){
+    if(extOf(f.name) === "pdf" || f.type === "application/pdf") mergeFiles.push(f);
+  });
+  ev.target.value = "";
+  $("mergeDownload").classList.add("hidden");
+  $("mergeStatus").textContent = "";
+  renderMergeList();
+});
+$("mergeDoBtn").addEventListener("click", function(){
+  if(mergeFiles.length < 2) return;
+  var btn = $("mergeDoBtn"); btn.disabled = true;
+  $("mergeStatus").textContent = t("merging");
+  $("mergeDownload").classList.add("hidden");
+  ensurePdfLib().then(function(PDFLib){
+    return PDFLib.PDFDocument.create().then(function(out){
+      var chain = Promise.resolve(), total = 0;
+      mergeFiles.forEach(function(f){
+        chain = chain.then(function(){
+          return f.arrayBuffer().then(function(ab){
+            return PDFLib.PDFDocument.load(ab);
+          }).then(function(src){
+            return out.copyPages(src, src.getPageIndices()).then(function(pages){
+              pages.forEach(function(pg){ out.addPage(pg); total++; });
+            });
+          });
+        });
+      });
+      return chain.then(function(){
+        return out.save().then(function(bytes){ return { bytes: bytes, total: total }; });
+      });
+    });
+  }).then(function(res){
+    if(mergeUrl) URL.revokeObjectURL(mergeUrl);
+    mergeUrl = URL.createObjectURL(new Blob([res.bytes], { type: "application/pdf" }));
+    var a = $("mergeDownload");
+    a.href = mergeUrl; a.download = "ABM-merged.pdf";
+    a.textContent = t("mergeDownload", { n: res.total });
+    a.classList.remove("hidden");
+    $("mergeStatus").textContent = "";
+  }).catch(function(){
+    $("mergeStatus").textContent = t("mergeFail");
+  }).then(function(){ renderMergeList(); });
+});
 
 /* ================= فتح ملف واحد ================= */
 var TEXT_EXTS = ["txt","log","md","markdown","json","csv","tsv","xml","ini","cfg","yaml","yml","srt","vtt","css","js","py","java","c","cpp","sh"];
