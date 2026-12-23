@@ -1,9 +1,9 @@
-/* ABM service worker v7: never serve stale code (same approach as OWNWRLD).
+/* ABM service worker v10: never serve stale code (same approach as OWNWRLD).
    Everything is network-first with no-store; cache is offline-only fallback.
    New versions activate immediately and old caches are deleted, so the
    installed app updates itself without uninstalling. */
-const CACHE='abm-v9';
-const ASSETS=['./','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','privacy.html'];
+const CACHE='abm-v10';
+const ASSETS=['./','index.html','manifest.json','icons/icon-192.png','icons/icon-512.png','icons/icon-maskable-512.png','privacy.html','vendor/pdf.min.js','vendor/pdf.worker.min.js'];
 function precache(){
   return caches.open(CACHE).then(c=>Promise.all(ASSETS.map(a=>
     fetch(new Request(a,{cache:'no-store'})).then(r=>{ if(r.ok) return c.put(a,r); }).catch(()=>{})

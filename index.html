@@ -226,6 +226,24 @@
   #viewer{height:100%; overflow:auto; background:var(--surface); border:1px solid var(--line);
     border-radius:18px; box-shadow:var(--shadow); -webkit-overflow-scrolling:touch}
   #viewer iframe{width:100%; height:100%; border:0; display:block; background:#fff}
+  /* ===== عارض PDF: الصفحات تترسم داخل التطبيق كما هي في الملف ===== */
+  .pdf-wrap{direction:ltr; padding:12px 10px 20px; margin:0 auto; box-sizing:border-box}
+  .pdf-page{position:relative; background:#fff; margin:0 auto 14px; width:100%;
+    box-shadow:0 4px 18px rgba(10,45,60,.22); border-radius:4px; overflow:hidden;
+    container-type:inline-size}
+  .pdf-page canvas{display:block; width:100%; height:auto}
+  .pdf-page .pdf-wait{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#7a8a94; font-weight:800; font-size:15px}
+  .pdf-text{position:absolute; inset:0; overflow:hidden; line-height:1; pointer-events:none}
+  .pdf-text span{position:absolute; white-space:pre; color:transparent; transform-origin:0 0;
+    font-family:sans-serif}
+  .pdf-text mark{background:rgba(242,168,29,.55); color:transparent; border-radius:2px; padding:0}
+  .pdf-text mark.active{background:rgba(242,120,29,.85)}
+  .pdf-pageno{text-align:center; color:var(--muted); font-size:13px; font-weight:800; margin:-6px 0 14px}
+  .pdf-loading{padding:44px 20px; text-align:center; font-size:17px; font-weight:800; color:var(--muted)}
+  .pdf-spin{width:44px; height:44px; margin:0 auto 16px; border-radius:50%;
+    border:5px solid var(--line); border-top-color:var(--teal); animation:abm-pdf-spin .8s linear infinite}
+  @keyframes abm-pdf-spin{to{transform:rotate(360deg)}}
   .doc{padding:18px; line-height:1.9; font-size:16px; overflow-wrap:anywhere}
   .doc pre{white-space:pre-wrap; overflow-wrap:anywhere; font-family:inherit; margin:0}
   .doc img{max-width:100%; height:auto; border-radius:10px}
@@ -524,6 +542,13 @@ resultOf:["نتيجة {i} من {n}","Result {i} of {n}","نتیجہ {i} از {n}
 typeWord:["اكتب أولًا كلمة للبحث عنها.","Type a word to search for first.","پہلے تلاش کے لیے لفظ لکھیں۔","اول کلمه‌ای برای جستجو بنویسید.","Écrivez d'abord un mot à rechercher.","Digite primeiro uma palavra para buscar.","Escribe primero una palabra para buscar.","Gib zuerst ein Suchwort ein.","पहले खोजने के लिए शब्द लिखें।","请先输入要搜索的词。","Сначала введите слово для поиска.","Önce aranacak kelimeyi yazın."],
 searchUnavailable:["البحث في النص غير متاح لهذا النوع من الملفات.","Text search isn't available for this file type.","اس قسم کی فائل میں متن تلاش دستیاب نہیں ہے۔","جستجوی متن برای این نوع فایل در دسترس نیست.","La recherche de texte n'est pas disponible pour ce type de fichier.","A busca de texto não está disponível para este tipo de arquivo.","La búsqueda de texto no está disponible para este tipo de archivo.","Textsuche ist für diesen Dateityp nicht verfügbar.","इस फ़ाइल प्रकार में पाठ खोज उपलब्ध नहीं है।","此文件类型不支持文本搜索。","Поиск по тексту недоступен для этого типа файлов.","Bu dosya türünde metin arama yok."],
 notFound:["لم يتم العثور على «{q}» في الملف.","Couldn't find “{q}” in the file.","فائل میں «{q}» نہیں ملا۔","«{q}» در فایل پیدا نشد.","« {q} » introuvable dans le fichier.","Não encontrei “{q}” no arquivo.","No encontré «{q}» en el archivo.","„{q}“ wurde in der Datei nicht gefunden.","फ़ाइल में «{q}» नहीं मिला।","在文件中找不到“{q}”。","«{q}» не найдено в файле.","Dosyada «{q}» bulunamadı."],
+pdfLoading:["جارٍ تجهيز صفحات PDF…","Preparing PDF pages…","PDF صفحات تیار ہو رہے ہیں…","در حال آماده‌سازی صفحات PDF…","Préparation des pages PDF…","Preparando páginas do PDF…","Preparando páginas del PDF…","PDF-Seiten werden vorbereitet…","PDF पृष्ठ तैयार हो रहे हैं…","正在准备 PDF 页面…","Подготовка страниц PDF…","PDF sayfaları hazırlanıyor…"],
+pdfPages:["عدد الصفحات: {n}","Pages: {n}","صفحات: {n}","تعداد صفحات: {n}","Pages : {n}","Páginas: {n}","Páginas: {n}","Seiten: {n}","पृष्ठ: {n}","页数：{n}","Страниц: {n}","Sayfa sayısı: {n}"],
+pdfPageOf:["صفحة {i} من {n}","Page {i} of {n}","صفحہ {i} از {n}","صفحهٔ {i} از {n}","Page {i} sur {n}","Página {i} de {n}","Página {i} de {n}","Seite {i} von {n}","पृष्ठ {i} / {n}","第 {i} 页，共 {n} 页","Страница {i} из {n}","Sayfa {i} / {n}"],
+pdfError:["تعذّر عرض ملف PDF هذا؛ فقد يكون تالفًا أو محميًا. يمكنك تحميله وفتحه في تطبيق آخر.","This PDF could not be displayed; it may be damaged or protected. You can download it and open it in another app.","یہ PDF نہیں دکھائی جا سکی؛ خراب یا محفوظ ہو سکتی ہے۔ ڈاؤن لوڈ کر کے دوسری ایپ میں کھولیں۔","این PDF نمایش داده نشد؛ شاید خراب یا محافظت‌شده است. می‌توانید آن را بارگیری و در برنامه‌ای دیگر باز کنید.","Ce PDF n'a pas pu s'afficher ; il est peut-être endommagé ou protégé. Téléchargez-le pour l'ouvrir ailleurs.","Este PDF não pôde ser exibido; pode estar danificado ou protegido. Baixe-o e abra em outro app.","Este PDF no se pudo mostrar; puede estar dañado o protegido. Descárgalo y ábrelo en otra app.","Dieses PDF konnte nicht angezeigt werden; es ist evtl. beschädigt oder geschützt. Laden Sie es herunter und öffnen Sie es in einer anderen App.","यह PDF नहीं दिख सकी; क्षतिग्रस्त या सुरक्षित हो सकती है। डाउनलोड करके दूसरे ऐप में खोलें।","此 PDF 无法显示；可能已损坏或受保护。您可以下载后在其他应用中打开。","Этот PDF не удалось показать; он может быть повреждён или защищён. Скачайте его и откройте в другом приложении.","Bu PDF gösterilemedi; bozuk veya korumalı olabilir. İndirip başka bir uygulamada açabilirsiniz."],
+pdfPassword:["هذا الملف محمي بكلمة مرور. أدخل كلمة المرور لفتحه:","This file is password-protected. Enter the password to open it:","یہ فائل پاس ورڈ سے محفوظ ہے۔ کھولنے کے لیے پاس ورڈ لکھیں:","این فایل رمز دارد. برای باز کردن رمز را وارد کنید:","Ce fichier est protégé par mot de passe. Entrez le mot de passe :","Este arquivo tem senha. Digite a senha para abrir:","Este archivo tiene contraseña. Escribe la contraseña:","Diese Datei ist passwortgeschützt. Passwort eingeben:","यह फ़ाइल पासवर्ड से सुरक्षित है। खोलने के लिए पासवर्ड लिखें:","此文件受密码保护。请输入密码打开：","Файл защищён паролем. Введите пароль:","Bu dosya parola korumalı. Açmak için parolayı girin:"],
+pdfPasswordWrong:["كلمة المرور غير صحيحة. حاول مرة أخرى:","Wrong password. Try again:","غلط پاس ورڈ۔ دوبارہ کوشش کریں:","رمز نادرست است. دوباره تلاش کنید:","Mot de passe incorrect. Réessayez :","Senha incorreta. Tente de novo:","Contraseña incorrecta. Inténtalo otra vez:","Falsches Passwort. Erneut versuchen:","गलत पासवर्ड। फिर कोशिश करें:","密码不正确。请重试：","Неверный пароль. Попробуйте ещё раз:","Parola yanlış. Tekrar deneyin:"],
+pdfSearchPreparing:["جارٍ تجهيز نص PDF للبحث… حاول بعد لحظات.","Preparing the PDF text for search… try again in a moment.","تلاش کے لیے PDF متن تیار ہو رہا ہے… تھوڑی دیر بعد کوشش کریں۔","متن PDF برای جستجو آماده می‌شود… کمی بعد تلاش کنید.","Préparation du texte PDF pour la recherche… réessayez dans un instant.","Preparando o texto do PDF para busca… tente em instantes.","Preparando el texto del PDF para buscar… inténtalo en un momento.","PDF-Text wird für die Suche vorbereitet… gleich erneut versuchen.","खोज के लिए PDF पाठ तैयार हो रहा है… थोड़ी देर में कोशिश करें।","正在准备 PDF 文本以供搜索…稍后再试。","Текст PDF готовится к поиску… попробуйте через момент.","Arama için PDF metni hazırlanıyor… birazdan tekrar deneyin."],
 cleared:["حُذف المحفوظ. في المرة التالية ستختار ملفًا من البداية.","Saved file cleared. Next time you'll pick a file from scratch.","محفوظ مٹ گیا۔ اگلی بار فائل شروع سے چنیں گے۔","ذخیره پاک شد. دفعهٔ بعد فایل را از اول انتخاب می‌کنید.","Enregistrement effacé. La prochaine fois, vous choisirez un fichier.","Salvo apagado. Da próxima vez você escolherá um arquivo.","Guardado borrado. La próxima vez elegirás un archivo.","Gespeichertes gelöscht. Nächstes Mal wählst du eine Datei neu.","सहेजा मिट गया। अगली बार फ़ाइल शुरू से चुनेंगे।","已清除保存。下次您将重新选择文件。","Сохранённое очищено. В следующий раз выберете файл заново.","Kaydedilen silindi. Sonraki sefer dosyayı baştan seçeceksiniz."],
 clearFail:["تعذّر حذف المحفوظ.","I couldn't clear the saved file.","محفوظ نہیں مٹا سکا۔","نتوانستم ذخیره را پاک کنم.","Impossible d'effacer l'enregistrement.","Não consegui apagar o salvo.","No pude borrar lo guardado.","Gespeichertes konnte nicht gelöscht werden.","सहेजा नहीं मिटा सका।","无法清除已保存文件。","Не удалось очистить сохранённое.","Kaydedilen silinemedi."],
 chosenFail:["تعذّر فتح الملف الذي اخترته.","I couldn't open the file you picked.","منتخب فائل نہیں کھول سکا۔","نتوانستم فایل انتخابی را باز کنم.","Impossible d'ouvrir le fichier choisi.","Não consegui abrir o arquivo escolhido.","No pude abrir el archivo elegido.","Die gewählte Datei konnte nicht geöffnet werden.","चुनी हुई फ़ाइल नहीं खोल सका।","无法打开您选择的文件。","Не удалось открыть выбранный файл.","Seçtiğiniz dosya açılamadı."],
@@ -758,6 +783,10 @@ function applyFont(){
   Array.prototype.forEach.call(viewer.querySelectorAll(".media-box img"), function(img){
     img.style.width = (fontScale * 100) + "%"; img.style.maxWidth = "none";
   });
+  Array.prototype.forEach.call(viewer.querySelectorAll(".pdf-wrap"), function(w){
+    w.style.width = (fontScale * 100) + "%";
+    w.style.margin = fontScale > 1 ? "0" : "0 auto";
+  });
   var d = frameDoc();
   if(d && d.body){ try{ d.body.style.zoom = fontScale; }catch(e){} }
 }
@@ -835,6 +864,13 @@ function entryText(buf, map, name){
   return extractEntry(buf, e).then(function(ab){ return decodeText(new Uint8Array(ab)); });
 }
 function decodeText(bytes){
+  // ترميز الملف كما هو: UTF-16 (شائع في ملفات نصية عربية من ويندوز) وBOM أولًا
+  if(bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE)
+    return new TextDecoder("utf-16le").decode(bytes).replace(/^\ufeff/, "");
+  if(bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF)
+    return new TextDecoder("utf-16be").decode(bytes).replace(/^\ufeff/, "");
+  if(bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF)
+    return new TextDecoder("utf-8").decode(bytes.subarray(3));
   var text = new TextDecoder("utf-8").decode(bytes);
   var bad = (text.match(/�/g) || []).length;
   if(bad > 3){
@@ -924,7 +960,7 @@ function showStart(){
   $("backBtn").classList.toggle("hidden", !current);
 }
 function setDocHtml(html){
-  viewer.innerHTML = '<div class="doc">' + html + "</div>";
+  viewer.innerHTML = '<div class="doc" dir="auto">' + html + "</div>";
   applyFont();
   restoreScrollSoon();
 }
@@ -1101,59 +1137,206 @@ function openFolder(items, save){
 }
 
 /* ================= صيغ المستندات ================= */
-function paraHtml(p, rels, buf, map){
-  var styleEl = firstEl(p, "pStyle");
-  var style = styleEl ? (attr(styleEl, "val") || "") : "";
+function docxRunHtml(r, rels, buf, map, jobs){
+  var rPr = null;
+  Array.prototype.forEach.call(r.children, function(c){ if(c.localName === "rPr") rPr = c; });
+  function on(name){
+    if(!rPr) return false;
+    var el = null;
+    Array.prototype.forEach.call(rPr.children, function(c){ if(c.localName === name) el = c; });
+    if(!el) return false;
+    var v = attr(el, "val");
+    return v === null || !/^(0|false|off|none)$/i.test(v);
+  }
   var inner = "";
-  var jobs = [];
-  els(p, "r").forEach(function(r){
-    els(r, "t").forEach(function(t){ inner += esc(t.textContent); });
-    if(firstEl(r, "tab")) inner += " ";
-    if(firstEl(r, "br")) inner += "<br>";
-    els(r, "blip").forEach(function(blip){
-      var embed = attr(blip, "embed");
-      if(embed && rels[embed]){
-        var marker = "%%IMG" + jobs.length + "%%";
-        inner += marker;
-        jobs.push(zipImageUrl(buf, map, rels[embed]).then(function(url){
-          return { marker:marker, html: url ? '<img src="' + url + '" alt="">' : "" };
-        }));
+  // المحتوى بترتيبه داخل الـrun بالظبط: نص/تاب/سطر/صورة
+  (function walk(node){
+    Array.prototype.forEach.call(node.childNodes, function(c){
+      if(c.nodeType !== 1) return;
+      var ln = c.localName;
+      if(ln === "t") inner += esc(c.textContent);
+      else if(ln === "tab") inner += "\t";
+      else if(ln === "br" || ln === "cr") inner += "<br>";
+      else if(ln === "blip"){
+        var embed = attr(c, "embed");
+        if(embed && rels[embed]){
+          var marker = "%%IMG" + jobs.length + "%%";
+          inner += marker;
+          jobs.push(zipImageUrl(buf, map, rels[embed]).then(function(url){
+            return { marker:marker, html: url ? '<img src="' + url + '" alt="">' : "" };
+          }));
+        }
       }
+      else if(ln === "Fallback" || ln === "rPr" || ln === "instrText") return;
+      else walk(c);
+    });
+  })(r);
+  if(!inner) return "";
+  var styles = [];
+  if(rPr){
+    var color = null, sz = null, vert = null;
+    Array.prototype.forEach.call(rPr.children, function(c){
+      if(c.localName === "color") color = attr(c, "val");
+      if(c.localName === "sz") sz = Number(attr(c, "val"));
+      if(c.localName === "vertAlign") vert = attr(c, "val");
+    });
+    if(color && /^[0-9a-fA-F]{6}$/.test(color) && color.toLowerCase() !== "000000")
+      styles.push("color:#" + color);
+    if(sz && sz > 0) styles.push("font-size:" + Math.min(3, Math.max(.6, sz / 24)).toFixed(2) + "em");
+    if(vert === "superscript") inner = "<sup>" + inner + "</sup>";
+    if(vert === "subscript") inner = "<sub>" + inner + "</sub>";
+  }
+  if(on("strike") || on("dstrike")) inner = "<s>" + inner + "</s>";
+  if(on("u")) inner = "<u>" + inner + "</u>";
+  if(on("i") || on("iCs")) inner = "<em>" + inner + "</em>";
+  if(on("b") || on("bCs")) inner = "<strong>" + inner + "</strong>";
+  if(styles.length) inner = '<span style="' + styles.join(";") + '">' + inner + "</span>";
+  return inner;
+}
+function paraHtml(p, rels, buf, map, ctx){
+  var pPr = null;
+  Array.prototype.forEach.call(p.children, function(c){ if(c.localName === "pPr") pPr = c; });
+  var style = "", align = "", numId = null, ilvl = 0;
+  if(pPr) Array.prototype.forEach.call(pPr.children, function(c){
+    if(c.localName === "pStyle") style = attr(c, "val") || "";
+    if(c.localName === "jc") align = attr(c, "val") || "";
+    if(c.localName === "numPr") Array.prototype.forEach.call(c.children, function(n){
+      if(n.localName === "numId") numId = attr(n, "val");
+      if(n.localName === "ilvl") ilvl = Number(attr(n, "val")) || 0;
     });
   });
-  // فقرات من غير runs (نص مباشر)
-  if(!inner && !jobs.length) inner = esc(xmlText(p, "t"));
+  var jobs = [], inner = "";
+  (function walk(node){
+    Array.prototype.forEach.call(node.childNodes, function(c){
+      if(c.nodeType !== 1) return;
+      var ln = c.localName;
+      if(ln === "pPr" || ln === "bookmarkStart" || ln === "bookmarkEnd" ||
+         ln === "proofErr" || ln === "commentRangeStart" || ln === "commentRangeEnd" ||
+         ln === "del" || ln === "Fallback") return;
+      if(ln === "r"){ inner += docxRunHtml(c, rels, buf, map, jobs); return; }
+      walk(c);   // hyperlink/smartTag/ins وغيرها: محتواها بترتيبه
+    });
+  })(p);
+  if(numId === null && ctx && ctx.styles && style){
+    var seen = {}, sid = style;
+    while(sid && ctx.styles[sid] && !seen[sid]){
+      seen[sid] = true;
+      if(ctx.styles[sid].numId !== null && ctx.styles[sid].numId !== undefined){
+        numId = ctx.styles[sid].numId; ilvl = ctx.styles[sid].ilvl || 0; break;
+      }
+      sid = ctx.styles[sid].basedOn;
+    }
+  }
+  var prefix = "";
+  if(numId !== null && ctx && ctx.numbering){
+    var fmt = ctx.numbering[numId + ":" + ilvl] || ctx.numbering[numId + ":0"] || "bullet";
+    var indent = "";
+    for(var k = 0; k < ilvl; k++) indent += "&nbsp;&nbsp;&nbsp;&nbsp;";
+    if(fmt === "bullet") prefix = indent + "•&nbsp;";
+    else {
+      var key = numId + ":" + ilvl;
+      ctx.counters[key] = (ctx.counters[key] || 0) + 1;
+      prefix = indent + ctx.counters[key] + ".&nbsp;";
+    }
+  }
   return Promise.all(jobs).then(function(reps){
     reps.forEach(function(r){ inner = inner.split(r.marker).join(r.html); });
-    if(!inner.trim()) return "";
+    if(!inner.trim() && inner.indexOf("<img") < 0) return "";
+    var alignStyle = align === "center" ? ' style="text-align:center"'
+      : align === "right" || align === "end" ? ' style="text-align:end"'
+      : align === "both" || align === "distribute" ? ' style="text-align:justify"' : "";
     var h = /heading\s*([1-6])/i.exec(style) || /عنوان\s*([1-6])/.exec(style);
-    if(h) return "<h" + h[1] + ">" + inner + "</h" + h[1] + ">";
-    return "<p>" + inner + "</p>";
+    if(h) return "<h" + h[1] + ' dir="auto"' + alignStyle + ">" + prefix + inner + "</h" + h[1] + ">";
+    if(/^title$/i.test(style)) return '<h1 dir="auto"' + alignStyle + ">" + inner + "</h1>";
+    if(/quote/i.test(style)) return '<blockquote dir="auto"' + alignStyle + ">" + prefix + inner + "</blockquote>";
+    return '<p dir="auto"' + alignStyle + ">" + prefix + inner + "</p>";
   });
 }
-
+function docxNumbering(text){
+  var out = {};
+  if(!text) return out;
+  var doc = parseXml(text), abstracts = {};
+  els(doc, "abstractNum").forEach(function(ab){
+    var id = attr(ab, "abstractNumId"), levels = {};
+    Array.prototype.forEach.call(ab.children, function(lvl){
+      if(lvl.localName !== "lvl") return;
+      var fmt = firstEl(lvl, "numFmt");
+      levels[attr(lvl, "ilvl") || "0"] = fmt ? (attr(fmt, "val") || "bullet") : "bullet";
+    });
+    abstracts[id] = levels;
+  });
+  els(doc, "num").forEach(function(num){
+    var abs = firstEl(num, "abstractNumId");
+    var levels = abs ? abstracts[attr(abs, "val")] : null;
+    if(!levels) return;
+    Object.keys(levels).forEach(function(l){ out[attr(num, "numId") + ":" + l] = levels[l]; });
+  });
+  return out;
+}
+function docxTableHtml(tbl, rels, buf, map, ctx){
+  var rows = [];
+  Array.prototype.forEach.call(tbl.children, function(tr){
+    if(tr.localName !== "tr") return;
+    var cells = [];
+    Array.prototype.forEach.call(tr.children, function(tc){
+      if(tc.localName !== "tc") return;
+      var span = 1, vMerge = null;
+      var tcPr = null;
+      Array.prototype.forEach.call(tc.children, function(c){ if(c.localName === "tcPr") tcPr = c; });
+      if(tcPr) Array.prototype.forEach.call(tcPr.children, function(c){
+        if(c.localName === "gridSpan") span = Number(attr(c, "val")) || 1;
+        if(c.localName === "vMerge") vMerge = attr(c, "val") || "continue";
+      });
+      if(vMerge && vMerge !== "restart") return;   // خلية مدمجة رأسيًا: محتواها في الخلية الأصلية
+      var jobs = [];
+      Array.prototype.forEach.call(tc.children, function(node){
+        if(node.localName === "p") jobs.push(paraHtml(node, rels, buf, map, ctx));
+        else if(node.localName === "tbl") jobs.push(docxTableHtml(node, rels, buf, map, ctx));
+      });
+      cells.push(Promise.all(jobs).then(function(ps){
+        return "<td" + (span > 1 ? ' colspan="' + span + '"' : "") + ">" + ps.join("") + "</td>";
+      }));
+    });
+    rows.push(Promise.all(cells).then(function(cs){ return "<tr>" + cs.join("") + "</tr>"; }));
+  });
+  return Promise.all(rows).then(function(rs){ return '<table dir="auto">' + rs.join("") + "</table>"; });
+}
+function docxStyles(text){
+  var out = {};
+  if(!text) return out;
+  els(parseXml(text), "style").forEach(function(st){
+    var id = attr(st, "styleId");
+    if(!id) return;
+    var based = firstEl(st, "basedOn");
+    var numId = null, ilvl = 0;
+    var pPr = null;
+    Array.prototype.forEach.call(st.children, function(c){ if(c.localName === "pPr") pPr = c; });
+    if(pPr){
+      var numPr = firstEl(pPr, "numPr");
+      if(numPr) Array.prototype.forEach.call(numPr.children, function(n){
+        if(n.localName === "numId") numId = attr(n, "val");
+        if(n.localName === "ilvl") ilvl = Number(attr(n, "val")) || 0;
+      });
+    }
+    out[id] = { basedOn: based ? attr(based, "val") : null, numId: numId, ilvl: ilvl };
+  });
+  return out;
+}
 function openDocx(buf, name){
   var map = zipMap(buf);
   return Promise.all([
     entryText(buf, map, "word/document.xml"),
-    relsMap(buf, map, "word/_rels/document.xml.rels", "word")
+    relsMap(buf, map, "word/_rels/document.xml.rels", "word"),
+    entryText(buf, map, "word/numbering.xml"),
+    entryText(buf, map, "word/styles.xml")
   ]).then(function(res){
     if(!res[0]) throw new Error("docx");
     var body = firstEl(parseXml(res[0]), "body");
+    var ctx = { numbering: docxNumbering(res[2]), styles: docxStyles(res[3]), counters: {} };
     var jobs = [];
     Array.prototype.forEach.call(body.children, function(node){
-      if(node.localName === "p"){
-        jobs.push(paraHtml(node, res[1], buf, map));
-      } else if(node.localName === "tbl"){
-        var rows = els(node, "tr").map(function(tr){
-          var cells = els(tr, "tc").map(function(tc){
-            return Promise.all(els(tc, "p").map(function(p){ return paraHtml(p, res[1], buf, map); }))
-              .then(function(ps){ return "<td>" + ps.join("") + "</td>"; });
-          });
-          return Promise.all(cells).then(function(cs){ return "<tr>" + cs.join("") + "</tr>"; });
-        });
-        jobs.push(Promise.all(rows).then(function(rs){ return "<table>" + rs.join("") + "</table>"; }));
-      }
+      if(node.localName === "p") jobs.push(paraHtml(node, res[1], buf, map, ctx));
+      else if(node.localName === "tbl") jobs.push(docxTableHtml(node, res[1], buf, map, ctx));
     });
     return Promise.all(jobs);
   }).then(function(parts){
@@ -1169,40 +1352,125 @@ function colIndex(ref){
   for(var i = 0; i < letters[0].length; i++) n = n * 26 + (letters[0].charCodeAt(i) - 64);
   return n - 1;
 }
+function xlsxSharedText(si){
+  var out = "";
+  (function walk(node){
+    Array.prototype.forEach.call(node.childNodes, function(c){
+      if(c.nodeType !== 1) return;
+      if(c.localName === "rPh") return;   // نطق صوتي مكرر، ليس من محتوى الخلية
+      if(c.localName === "t") out += c.textContent;
+      else walk(c);
+    });
+  })(si);
+  return out;
+}
+function xlsxFormatValue(raw, fmtId, customFmts){
+  var num = Number(raw);
+  if(raw === "" || raw === null || !isFinite(num)) return raw;
+  var fmt = customFmts[fmtId] || "";
+  var isPercent = fmtId === 9 || fmtId === 10 || /%/.test(fmt);
+  if(isPercent){
+    var pct = Math.round(num * 10000) / 100;
+    return pct + "%";
+  }
+  var dateIds = [14,15,16,17,18,19,20,21,22,27,28,29,30,31,32,33,34,35,36,45,46,47,50,57];
+  var fmtClean = fmt.replace(/"[^"]*"/g, "").replace(/\[[^\]]*\]/g, "");
+  var looksDate = dateIds.indexOf(fmtId) >= 0 ||
+    (/[ymd]/i.test(fmtClean) && /[-/]/.test(fmtClean)) ||
+    (/h/i.test(fmtClean) && /:/.test(fmtClean));
+  if(looksDate && num >= 0 && num < 2958466){
+    var ms = Math.round((num - 25569) * 86400000);   // أيام إكسل منذ 1899-12-30
+    var d = new Date(ms);
+    function pad(x){ return (x < 10 ? "0" : "") + x; }
+    var datePart = d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+    var timePart = pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
+    var hasTime = num % 1 !== 0 || /h/i.test(fmtClean) || [18,19,20,21,45,46,47].indexOf(fmtId) >= 0;
+    var dateOnly = num >= 1;
+    if(dateOnly && hasTime) return datePart + " " + timePart;
+    if(dateOnly) return datePart;
+    return timePart;
+  }
+  return raw;
+}
 function openXlsx(buf, name){
   var map = zipMap(buf);
   return Promise.all([
     entryText(buf, map, "xl/workbook.xml"),
     relsMap(buf, map, "xl/_rels/workbook.xml.rels", "xl"),
-    entryText(buf, map, "xl/sharedStrings.xml")
+    entryText(buf, map, "xl/sharedStrings.xml"),
+    entryText(buf, map, "xl/styles.xml")
   ]).then(function(res){
     if(!res[0]) throw new Error("xlsx");
     var shared = [];
-    if(res[2]) els(parseXml(res[2]), "si").forEach(function(si){ shared.push(xmlText(si, "t")); });
-    var sheets = els(parseXml(res[0]), "sheet").map(function(s){
-      return { name:s.getAttribute("name") || t("sheet"), path:res[1][attr(s, "id")] };
-    }).filter(function(s){ return s.path && map[s.path]; });
+    if(res[2]) els(parseXml(res[2]), "si").forEach(function(si){ shared.push(xlsxSharedText(si)); });
+    var customFmts = {}, xfFmtIds = [];
+    if(res[3]){
+      var styles = parseXml(res[3]);
+      els(styles, "numFmt").forEach(function(f){
+        customFmts[Number(f.getAttribute("numFmtId"))] = f.getAttribute("formatCode") || "";
+      });
+      var cellXfs = firstEl(styles, "cellXfs");
+      if(cellXfs) Array.prototype.forEach.call(cellXfs.children, function(xf){
+        xfFmtIds.push(Number(xf.getAttribute("numFmtId")) || 0);
+      });
+    }
+    var sheets = els(parseXml(res[0]), "sheet").map(function(sh){
+      return { name:sh.getAttribute("name") || t("sheet"), path:res[1][attr(sh, "id")] };
+    }).filter(function(sh){ return sh.path && map[sh.path]; });
     if(!sheets.length) throw new Error("xlsx");
     return Promise.all(sheets.map(function(sheet){
       return entryText(buf, map, sheet.path).then(function(text){
-        var rowsHtml = els(parseXml(text), "row").map(function(row){
+        var doc = parseXml(text);
+        var merges = {}, covered = {};
+        els(doc, "mergeCell").forEach(function(mc){
+          var ref = mc.getAttribute("ref") || "";
+          var m = /^([A-Z]+)(\d+):([A-Z]+)(\d+)$/.exec(ref);
+          if(!m) return;
+          merges[m[1] + m[2]] = { cols: colIndex(m[3]) - colIndex(m[1]) + 1,
+                                   rows: Number(m[4]) - Number(m[2]) + 1 };
+          for(var r = Number(m[2]); r <= Number(m[4]); r++)
+            for(var c = colIndex(m[1]); c <= colIndex(m[3]); c++)
+              if(!(r === Number(m[2]) && c === colIndex(m[1]))) covered[c + ":" + r] = true;
+        });
+        var rowsHtml = els(doc, "row").map(function(row){
+          var rowNo = Number(row.getAttribute("r")) || 0;
           var cells = [];
           els(row, "c").forEach(function(c){
-            var idx = colIndex(c.getAttribute("r"));
-            var t = c.getAttribute("t");
+            var ref = c.getAttribute("r") || "";
+            var idx = colIndex(ref);
+            var cellRow = Number((/\d+/.exec(ref) || [rowNo])[0]);
+            if(covered[idx + ":" + cellRow]) { cells[idx] = null; return; }
+            var type = c.getAttribute("t");
             var val = "";
-            if(t === "s"){ var v = firstEl(c, "v"); val = v ? (shared[Number(v.textContent)] || "") : ""; }
-            else if(t === "inlineStr"){ val = xmlText(c, "t"); }
-            else if(t === "b"){ var bv = firstEl(c, "v"); val = bv && bv.textContent === "1" ? t("yes") : t("no"); }
-            else { var vv = firstEl(c, "v"); val = vv ? vv.textContent : xmlText(c, "t"); }
-            cells[idx] = val;
+            if(type === "s"){ var v = firstEl(c, "v"); val = v ? (shared[Number(v.textContent)] || "") : ""; }
+            else if(type === "inlineStr"){ val = xlsxSharedText(c); }
+            else if(type === "b"){ var bv = firstEl(c, "v"); val = bv && bv.textContent === "1" ? t("yes") : t("no"); }
+            else {
+              var vv = firstEl(c, "v");
+              if(vv){
+                var sIdx = c.getAttribute("s");
+                var fmtId = sIdx !== null ? (xfFmtIds[Number(sIdx)] || 0) : 0;
+                val = type === "str" || type === "e" ? vv.textContent
+                    : xlsxFormatValue(vv.textContent, fmtId, customFmts);
+              } else {
+                var f = firstEl(c, "f");
+                val = f ? "=" + f.textContent : xlsxSharedText(c);
+              }
+            }
+            var merge = merges[ref];
+            cells[idx] = { val: val, cols: merge ? merge.cols : 1, rows: merge ? merge.rows : 1 };
           });
-          var max = cells.length;
-          var tds = "";
-          for(var i = 0; i < max; i++) tds += "<td>" + esc(cells[i] || "") + "</td>";
+          var max = cells.length, tds = "";
+          for(var i = 0; i < max; i++){
+            if(cells[i] === null) continue;
+            var cell = cells[i] || { val:"", cols:1, rows:1 };
+            tds += "<td" + (cell.cols > 1 ? ' colspan="' + cell.cols + '"' : "") +
+                   (cell.rows > 1 ? ' rowspan="' + cell.rows + '"' : "") + ">" +
+                   esc(cell.val) + "</td>";
+          }
           return "<tr>" + tds + "</tr>";
         }).join("");
-        return "<h2>" + esc(sheet.name) + "</h2><table>" + rowsHtml + "</table>";
+        return '<h2 dir="auto">' + esc(sheet.name) + '</h2><table dir="auto">' + rowsHtml + "</table>";
       });
     }));
   }).then(function(parts){
@@ -1211,29 +1479,107 @@ function openXlsx(buf, name){
   });
 }
 
+function pptxParaHtml(p){
+  var inner = "";
+  Array.prototype.forEach.call(p.children, function(node){
+    if(node.localName === "r" || node.localName === "fld"){
+      var rPr = null, text = "";
+      Array.prototype.forEach.call(node.children, function(c){
+        if(c.localName === "rPr") rPr = c;
+        if(c.localName === "t") text += c.textContent;
+      });
+      var html = esc(text);
+      if(rPr){
+        if(rPr.getAttribute("i") === "1") html = "<em>" + html + "</em>";
+        if(rPr.getAttribute("b") === "1") html = "<strong>" + html + "</strong>";
+        var sz = Number(rPr.getAttribute("sz"));
+        if(sz > 0) html = '<span style="font-size:' +
+          Math.min(2.6, Math.max(.7, sz / 1800)).toFixed(2) + 'em">' + html + "</span>";
+      }
+      inner += html;
+    } else if(node.localName === "br") inner += "<br>";
+  });
+  if(!inner.trim()) return "";
+  var pPr = null;
+  Array.prototype.forEach.call(p.children, function(c){ if(c.localName === "pPr") pPr = c; });
+  var bullet = "";
+  if(pPr && firstEl(pPr, "buChar")) bullet = "•&nbsp;";
+  var lvl = pPr ? (Number(pPr.getAttribute("lvl")) || 0) : 0;
+  var indent = "";
+  for(var k = 0; k < lvl; k++) indent += "&nbsp;&nbsp;&nbsp;&nbsp;";
+  return '<p dir="auto">' + indent + bullet + inner + "</p>";
+}
+function pptxShapeHtml(node, rels, buf, map){
+  var jobs = [];
+  (function walk(n){
+    Array.prototype.forEach.call(n.children, function(c){
+      var ln = c.localName;
+      if(ln === "sp"){
+        var txBody = firstEl(c, "txBody");
+        if(txBody) Array.prototype.forEach.call(txBody.children, function(p){
+          if(p.localName === "p") jobs.push(Promise.resolve(pptxParaHtml(p)));
+        });
+      } else if(ln === "pic"){
+        var blip = firstEl(c, "blip");
+        var embed = blip ? attr(blip, "embed") : null;
+        if(embed && rels[embed]) jobs.push(zipImageUrl(buf, map, rels[embed]).then(function(url){
+          return url ? '<img src="' + url + '" alt="">' : "";
+        }));
+      } else if(ln === "graphicFrame"){
+        var tbl = firstEl(c, "tbl");
+        if(tbl){
+          var rows = [];
+          Array.prototype.forEach.call(tbl.children, function(tr){
+            if(tr.localName !== "tr") return;
+            var cells = [];
+            Array.prototype.forEach.call(tr.children, function(tc){
+              if(tc.localName !== "tc") return;
+              var ps = els(tc, "p").map(pptxParaHtml).join("");
+              cells.push("<td>" + ps + "</td>");
+            });
+            rows.push("<tr>" + cells.join("") + "</tr>");
+          });
+          jobs.push(Promise.resolve('<table dir="auto">' + rows.join("") + "</table>"));
+        } else walk(c);
+      } else if(ln === "grpSp") walk(c);
+    });
+  })(node);
+  return Promise.all(jobs).then(function(parts){ return parts.join(""); });
+}
 function openPptx(buf, name){
   var map = zipMap(buf);
-  var slides = Object.keys(map).filter(function(p){ return /^ppt\/slides\/slide\d+\.xml$/.test(p); })
-    .sort(function(a, b){ return Number(/\d+/.exec(a.split("/").pop())[0]) - Number(/\d+/.exec(b.split("/").pop())[0]); });
-  if(!slides.length) return Promise.reject(new Error("pptx"));
-  return Promise.all(slides.map(function(path, i){
-    var relsName = "ppt/slides/_rels/" + path.split("/").pop() + ".rels";
-    return Promise.all([entryText(buf, map, path), relsMap(buf, map, relsName, "ppt/slides")])
-      .then(function(res){
-        var doc = parseXml(res[0]);
-        var paras = els(doc, "p").map(function(p){ return xmlText(p, "t"); })
-          .filter(function(t){ return t.trim(); });
-        var imgJobs = els(doc, "blip").map(function(blip){
-          var embed = attr(blip, "embed");
-          return embed && res[1][embed] ? zipImageUrl(buf, map, res[1][embed]) : Promise.resolve(null);
-        });
-        return Promise.all(imgJobs).then(function(urls){
-          var imgs = urls.filter(Boolean).map(function(u){ return '<img src="' + u + '" alt="">'; }).join("");
-          return '<div class="slide"><h3>' + esc(t("slide",{n:i+1})) + "</h3>" +
-            paras.map(function(t){ return "<p>" + esc(t) + "</p>"; }).join("") + imgs + "</div>";
-        });
+  // ترتيب الشرائح الحقيقي من presentation.xml، لا من أرقام أسماء الملفات
+  return Promise.all([
+    entryText(buf, map, "ppt/presentation.xml"),
+    relsMap(buf, map, "ppt/_rels/presentation.xml.rels", "ppt")
+  ]).then(function(res){
+    var slides = [];
+    if(res[0]){
+      var lst = firstEl(parseXml(res[0]), "sldIdLst");
+      if(lst) Array.prototype.forEach.call(lst.children, function(idEl){
+        var path = res[1][attr(idEl, "id")];
+        if(path && map[path]) slides.push(path);
       });
-  })).then(function(parts){
+    }
+    if(!slides.length){
+      slides = Object.keys(map).filter(function(p){ return /^ppt\/slides\/slide\d+\.xml$/.test(p); })
+        .sort(function(a, b){ return Number(/\d+/.exec(a.split("/").pop())[0]) - Number(/\d+/.exec(b.split("/").pop())[0]); });
+    }
+    if(!slides.length) throw new Error("pptx");
+    return Promise.all(slides.map(function(path, i){
+      var relsName = "ppt/slides/_rels/" + path.split("/").pop() + ".rels";
+      return Promise.all([entryText(buf, map, path), relsMap(buf, map, relsName, "ppt/slides")])
+        .then(function(r){
+          var doc = parseXml(r[0]);
+          var spTree = firstEl(doc, "spTree");
+          var body = spTree ? pptxShapeHtml(spTree, r[1], buf, map)
+            : Promise.resolve(els(doc, "p").map(pptxParaHtml).join(""));
+          return body.then(function(html){
+            return '<div class="slide"><h3>' + esc(t("slide",{n:i+1})) + "</h3>" + html + "</div>";
+          });
+        });
+    }));
+  }).then(function(parts){
     showViewer(name, "doc");
     setDocHtml(parts.join(""));
   });
@@ -1249,6 +1595,8 @@ function openEpub(buf, name){
     var opfDir = dirOf(opfPath);
     return entryText(buf, map, opfPath).then(function(opfText){
       var opf = parseXml(opfText);
+      var langEl = firstEl(opf, "language");
+      var bookLang = langEl ? (langEl.textContent || "").trim().toLowerCase() : "";
       var manifest = {};
       els(opf, "item").forEach(function(item){
         manifest[item.getAttribute("id")] = resolvePath(opfDir, item.getAttribute("href") || "");
@@ -1266,23 +1614,39 @@ function openEpub(buf, name){
             if(!src) return;
             var imgPath = resolvePath(dirOf(path), src);
             jobs.push(zipImageUrl(buf, map, imgPath).then(function(url){
-              if(url && img.tagName.toLowerCase() === "img") img.setAttribute("src", url);
+              if(!url) return;
+              if(img.tagName.toLowerCase() === "img") img.setAttribute("src", url);
+              else { img.setAttribute("href", url); img.setAttribute("xlink:href", url); }
             }));
           });
+          // روابط داخلية لملفات الفصول لا تعمل داخل العارض؛ النص يبقى كما هو
+          Array.prototype.forEach.call(doc.querySelectorAll("a[href]"), function(a){
+            var href = a.getAttribute("href") || "";
+            if(href && href.charAt(0) !== "#" && !/^(https?:|mailto:)/i.test(href))
+              a.removeAttribute("href");
+          });
+          var headStyles = "";
+          Array.prototype.forEach.call(doc.querySelectorAll("head style"), function(st){
+            headStyles += "<style>" + st.textContent.replace(/@import[^;]+;/gi, "") + "</style>";
+          });
           return Promise.all(jobs).then(function(){
-            return "<section>" + (doc.body ? doc.body.innerHTML : "") + "</section><hr>";
+            return "<section>" + headStyles + (doc.body ? doc.body.innerHTML : "") + "</section><hr>";
           });
         });
-      }));
+      })).then(function(chapters){ chapters.__lang = bookLang; return chapters; });
     });
   }).then(function(chapters){
     // مرور تنضيف تاني على الكتاب كله، وبعدين العرض في iframe معزول من غير سكربتات
     // (showIframe) — محتوى EPUB عمره ما بيتحط في صفحة التطبيق نفسها.
+    // اتجاه الكتاب ولغته من بياناته هو، لا مفروضين عليه.
+    var lang = (chapters && chapters.__lang) || "";
+    var rtl = /^(ar|ur|fa|he|yi|ps|sd|ug)(-|$)/.test(lang);
     var bookDoc = new DOMParser().parseFromString(
       "<!doctype html><html><head></head><body>" + chapters.join("") + "</body></html>", "text/html");
     sanitizeDoc(bookDoc);
     showViewer(name, "iframe");
-    showIframe('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">' +
+    showIframe('<!doctype html><html lang="' + esc(lang || curLang) + '" dir="' + (rtl ? "rtl" : "ltr") +
+      '"><head><meta charset="utf-8">' +
       "<style>body{font-family:system-ui,Tahoma,sans-serif;line-height:1.9;padding:18px;font-size:17px}" +
       "img{max-width:100%;height:auto}</style></head><body>" + bookDoc.body.innerHTML + "</body></html>", "");
   });
@@ -1523,26 +1887,243 @@ function parseCsv(text, delim){
   return rows;
 }
 function mdHtml(text){
-  var lines = text.split(/\r?\n/), out = [], inList = false, inCode = false;
+  var lines = text.split(/\r?\n/), out = [], listType = null, inCode = false;
   function inline(s){
-    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    return esc(s)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, '<img alt="$1" src="$2">')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/__([^_]+)__/g, "<strong>$1</strong>")
       .replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>")
+      .replace(/~~([^~]+)~~/g, "<s>$1</s>")
       .replace(/`([^`]+)`/g, "<code>$1</code>");
   }
-  lines.forEach(function(line){
-    if(/^```/.test(line)){ out.push(inCode ? "</pre>" : "<pre>"); inCode = !inCode; return; }
-    if(inCode){ out.push(esc(line)); return; }
+  function closeList(){ if(listType){ out.push(listType === "ol" ? "</ol>" : "</ul>"); listType = null; } }
+  for(var i = 0; i < lines.length; i++){
+    var line = lines[i];
+    if(/^```/.test(line)){ closeList(); out.push(inCode ? "</pre>" : "<pre>"); inCode = !inCode; continue; }
+    if(inCode){ out.push(esc(line)); continue; }
+    // جدول ماركداون: سطر عناوين يليه سطر فواصل |---|
+    if(/\|/.test(line) && i + 1 < lines.length && /^\s*\|?[\s:|-]+\|?\s*$/.test(lines[i + 1]) &&
+       lines[i + 1].indexOf("-") >= 0){
+      closeList();
+      function cells(row){
+        return row.replace(/^\s*\|/, "").replace(/\|\s*$/, "").split("|")
+          .map(function(c){ return c.trim(); });
+      }
+      var head = cells(line), rows = [];
+      i += 2;
+      while(i < lines.length && /\|/.test(lines[i]) && lines[i].trim()){ rows.push(cells(lines[i])); i++; }
+      i--;
+      out.push('<table dir="auto"><tr>' + head.map(function(c){ return "<th>" + inline(c) + "</th>"; }).join("") + "</tr>" +
+        rows.map(function(r){
+          return "<tr>" + head.map(function(_, ci){ return "<td>" + inline(r[ci] || "") + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</table>");
+      continue;
+    }
     var h = /^(#{1,6})\s+(.*)$/.exec(line);
-    var li = /^\s*[-*+]\s+(.*)$/.exec(line);
-    if(h){ if(inList){ out.push("</ul>"); inList = false; }
-      out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); }
-    else if(li){ if(!inList){ out.push("<ul>"); inList = true; } out.push("<li>" + inline(li[1]) + "</li>"); }
-    else if(!line.trim()){ if(inList){ out.push("</ul>"); inList = false; } }
-    else { if(inList){ out.push("</ul>"); inList = false; } out.push("<p>" + inline(line) + "</p>"); }
-  });
-  if(inList) out.push("</ul>");
+    var ul = /^\s*[-*+]\s+(.*)$/.exec(line);
+    var ol = /^\s*\d+[.)]\s+(.*)$/.exec(line);
+    var quote = /^\s*>\s?(.*)$/.exec(line);
+    if(h){ closeList(); out.push("<h" + h[1].length + ">" + inline(h[2]) + "</h" + h[1].length + ">"); }
+    else if(/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)){ closeList(); out.push("<hr>"); }
+    else if(ul){ if(listType !== "ul"){ closeList(); out.push("<ul>"); listType = "ul"; }
+      out.push("<li>" + inline(ul[1]) + "</li>"); }
+    else if(ol){ if(listType !== "ol"){ closeList(); out.push("<ol>"); listType = "ol"; }
+      out.push("<li>" + inline(ol[1]) + "</li>"); }
+    else if(quote){ closeList(); out.push("<blockquote>" + inline(quote[1]) + "</blockquote>"); }
+    else if(!line.trim()) closeList();
+    else { closeList(); out.push("<p>" + inline(line) + "</p>"); }
+  }
+  closeList();
   if(inCode) out.push("</pre>");
   return out.join("\n");
+}
+
+/* ================= عارض PDF داخل التطبيق (PDF.js محلي) =================
+   كروم أندرويد لا يعرض PDF من blob داخل iframe (يظهر أيقونة وزر Open)،
+   لذا تُرسم كل صفحة كما هي في الملف على canvas داخل ABM نفسه. */
+var pdfState = null;   // {token, doc, observer, textReady, textFailed}
+var pdfTokenSeq = 0;
+var pdfJsPromise = null;
+function ensurePdfJs(){
+  if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  if(pdfJsPromise) return pdfJsPromise;
+  pdfJsPromise = new Promise(function(resolve, reject){
+    var sc = document.createElement("script");
+    sc.src = "vendor/pdf.min.js";
+    sc.onload = function(){
+      if(window.pdfjsLib){
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = "vendor/pdf.worker.min.js";
+        resolve(window.pdfjsLib);
+      } else reject(new Error("pdfjs-missing"));
+    };
+    sc.onerror = function(){ pdfJsPromise = null; reject(new Error("pdfjs-load")); };
+    document.head.appendChild(sc);
+  });
+  return pdfJsPromise;
+}
+function destroyPdf(){
+  if(!pdfState) return;
+  var st = pdfState; pdfState = null;
+  if(st.observer) st.observer.disconnect();
+  if(st.doc) st.doc.destroy().catch(function(){});
+}
+function pdfFail(file){
+  var url = newBlobUrl(file);
+  viewer.innerHTML = '<div class="notice"><div class="big">⚠️</div>' +
+    "<p><b>" + esc(t("pdfError")) + "</b></p>" +
+    '<a class="btn" href="' + url + '" download="' + esc(file.name) + '">⬇ ' + esc(t("downloadHint")) + "</a></div>";
+  setStatus("");
+}
+function buildPdfTextLayer(page, viewport, layer, cssWidth){
+  return page.getTextContent().then(function(tc){
+    var frag = document.createDocumentFragment();
+    tc.items.forEach(function(item){
+      if(!item.str) return;
+      var tx = window.pdfjsLib.Util.transform(viewport.transform, item.transform);
+      var fontHeight = Math.hypot(tx[2], tx[3]);
+      if(!fontHeight) return;
+      var span = document.createElement("span");
+      span.textContent = item.str + (item.hasEOL ? " " : "");
+      span.style.left = (tx[4] / cssWidth * 100) + "%";
+      span.style.top = ((tx[5] - fontHeight) / cssWidth * 100) + "%";
+      span.style.fontSize = (fontHeight / cssWidth * 100) + "cqw";
+      var angle = Math.atan2(tx[1], tx[0]);
+      if(angle) span.style.transform = "rotate(" + angle + "rad)";
+      frag.appendChild(span);
+    });
+    layer.appendChild(frag);
+  });
+}
+function ensurePdfText(holder, page, viewport, cssWidth){
+  if(holder._textPromise) return holder._textPromise;
+  var layer = holder.querySelector(".pdf-text");
+  if(!layer){
+    layer = document.createElement("div");
+    layer.className = "pdf-text";
+    holder.appendChild(layer);
+  }
+  holder._textPromise = buildPdfTextLayer(page, viewport, layer, cssWidth)
+    .catch(function(){ holder._textPromise = null; });
+  return holder._textPromise;
+}
+function renderPdfPage(st, pageNo, holder){
+  if(holder.dataset.rendered || holder.dataset.rendering) return;
+  holder.dataset.rendering = "1";
+  st.doc.getPage(pageNo).then(function(page){
+    if(!pdfState || pdfState.token !== st.token) return;
+    var vp1 = page.getViewport({ scale: 1 });
+    var cssWidth = holder.clientWidth || (viewer.clientWidth - 20);
+    var scale = cssWidth / vp1.width;
+    var viewport = page.getViewport({ scale: scale });
+    holder.style.aspectRatio = vp1.width + " / " + vp1.height;
+    var out = Math.min(2, window.devicePixelRatio || 1) * 1.3;
+    if(viewport.width * out > 2400) out = 2400 / viewport.width;
+    var canvas = document.createElement("canvas");
+    canvas.width = Math.floor(viewport.width * out);
+    canvas.height = Math.floor(viewport.height * out);
+    canvas.setAttribute("role", "img");
+    canvas.setAttribute("aria-label", t("pdfPageOf", { i: pageNo, n: st.doc.numPages }));
+    var layer = holder.querySelector(".pdf-text") || document.createElement("div");
+    layer.className = "pdf-text";
+    holder.innerHTML = "";
+    holder.appendChild(canvas);
+    holder.appendChild(layer);
+    holder.dataset.rendered = "1";
+    delete holder.dataset.rendering;
+    var ctx = canvas.getContext("2d");
+    page.render({ canvasContext: ctx, viewport: viewport,
+      transform: out !== 1 ? [out, 0, 0, out, 0, 0] : null }).promise
+      .catch(function(){});
+    ensurePdfText(holder, page, viewport, cssWidth);
+  }).catch(function(){ delete holder.dataset.rendering; });
+}
+function openPdf(file){
+  showViewer(file.name, "pdf");
+  var token = ++pdfTokenSeq;
+  var st = { token: token, doc: null, observer: null, textReady: false, textFailed: false };
+  pdfState = st;
+  viewer.innerHTML = '<div class="pdf-loading"><div class="pdf-spin"></div>' + esc(t("pdfLoading")) + "</div>";
+  setStatus(t("pdfLoading"));
+  Promise.all([ensurePdfJs(), file.arrayBuffer()]).then(function(res){
+    if(!pdfState || pdfState.token !== token) return null;
+    var task = res[0].getDocument({ data: new Uint8Array(res[1]), isEvalSupported: false });
+    task.onPassword = function(updatePassword, reason){
+      var pw = window.prompt(t(reason === 2 ? "pdfPasswordWrong" : "pdfPassword"));
+      if(pw) updatePassword(pw);
+      else task.destroy().catch(function(){});
+    };
+    return task.promise;
+  }).then(function(doc){
+    if(!doc || !pdfState || pdfState.token !== token){ if(doc) doc.destroy().catch(function(){}); return; }
+    st.doc = doc;
+    var n = doc.numPages;
+    var wrap = document.createElement("div");
+    wrap.className = "pdf-wrap";
+    var holders = [];
+    for(var i = 1; i <= n; i++){
+      var holder = document.createElement("div");
+      holder.className = "pdf-page";
+      holder.style.aspectRatio = "595 / 842";
+      holder.dataset.page = i;
+      holder.innerHTML = '<div class="pdf-wait">' + esc(t("pdfPageOf", { i: i, n: n })) + "</div>";
+      var label = document.createElement("div");
+      label.className = "pdf-pageno";
+      label.textContent = t("pdfPageOf", { i: i, n: n });
+      wrap.appendChild(holder);
+      wrap.appendChild(label);
+      holders.push(holder);
+    }
+    viewer.innerHTML = "";
+    viewer.appendChild(wrap);
+    applyFont();
+    setStatus(t("pdfPages", { n: n }));
+    // مقاسات الصفحات الحقيقية أولًا (للمستندات الصغيرة/المتوسطة) حتى لا يقفز التمرير
+    var sizes = Promise.resolve();
+    if(n <= 80){
+      sizes = holders.reduce(function(chain, holder, idx){
+        return chain.then(function(){
+          if(!pdfState || pdfState.token !== token) return;
+          return doc.getPage(idx + 1).then(function(page){
+            var vp = page.getViewport({ scale: 1 });
+            holder.style.aspectRatio = vp.width + " / " + vp.height;
+          }).catch(function(){});
+        });
+      }, Promise.resolve());
+    }
+    sizes.then(function(){
+      if(!pdfState || pdfState.token !== token) return;
+      restoreScrollSoon();
+      if("IntersectionObserver" in window){
+        st.observer = new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting) renderPdfPage(st, Number(en.target.dataset.page), en.target);
+          });
+        }, { root: viewer, rootMargin: "600px 0px" });
+        holders.forEach(function(h){ st.observer.observe(h); });
+      } else {
+        holders.forEach(function(h, idx){ renderPdfPage(st, idx + 1, h); });
+      }
+      // طبقة النص لكل الصفحات في الخلفية حتى يعمل البحث في المستند كله
+      var chain = Promise.resolve();
+      holders.forEach(function(holder, idx){
+        chain = chain.then(function(){
+          if(!pdfState || pdfState.token !== token) return;
+          if(holder._textPromise) return holder._textPromise;
+          return doc.getPage(idx + 1).then(function(page){
+            var cssWidth = holder.clientWidth || (viewer.clientWidth - 20);
+            var vp1 = page.getViewport({ scale: 1 });
+            var viewport = page.getViewport({ scale: cssWidth / vp1.width });
+            return ensurePdfText(holder, page, viewport, cssWidth);
+          }).catch(function(){});
+        });
+      });
+      chain.then(function(){ if(pdfState && pdfState.token === token) st.textReady = true; });
+    });
+  }).catch(function(){
+    if(pdfState && pdfState.token === token){ destroyPdf(); pdfFail(file); }
+  });
 }
 
 /* ================= فتح ملف واحد ================= */
@@ -1564,6 +2145,7 @@ function unsupported(file){
 function openFile(file, save){
   if(!file) return;
   currentFile=file;
+  destroyPdf();
   revokeBlobs();
   var ext = extOf(file.name), type = file.type || "";
   if(save !== false){ saveLast({ kind:"file", file:file, name:file.name }); saveRecent(file); }
@@ -1579,10 +2161,8 @@ function openFile(file, save){
     return;
   }
   if(ext === "pdf" || type === "application/pdf"){
-    showViewer(file.name, "pdf");
-    var url = newBlobUrl(file);
-    viewer.innerHTML = '<iframe title="PDF" src="' + url + '"></iframe>';
-    done(); return;
+    openPdf(file);
+    return;
   }
   if(IMG_EXTS.indexOf(ext) >= 0 || type.indexOf("image/") === 0){
     showViewer(file.name, "media");
@@ -1631,7 +2211,7 @@ function openFile(file, save){
         var delim = ext === "tsv" ? "\t"
           : (firstLine.split(";").length > firstLine.split(",").length ? ";" : ",");
         var rows = parseCsv(text, delim);
-        var html = "<table>" + rows.map(function(r, ri){
+        var html = '<table dir="auto">' + rows.map(function(r, ri){
           var tag = ri === 0 ? "th" : "td";
           return "<tr>" + r.map(function(c){ return "<" + tag + ">" + esc(c) + "</" + tag + ">"; }).join("") + "</tr>";
         }).join("") + "</table>";
@@ -1709,8 +2289,12 @@ function gotoHit(i){
 function doSearch(backwards){
   var q = $("searchInput").value.trim();
   if(!q){ $("searchInfo").textContent = t("typeWord"); return; }
-  if(current && (current.kind === "pdf" || current.kind === "media")){
+  if(current && current.kind === "media"){
     $("searchInfo").textContent = t("searchUnavailable");
+    return;
+  }
+  if(current && current.kind === "pdf" && pdfState && !pdfState.textReady){
+    $("searchInfo").textContent = t("pdfSearchPreparing");
     return;
   }
   if(q === lastQuery && hits.length){ gotoHit(hitIndex + (backwards ? -1 : 1)); return; }
