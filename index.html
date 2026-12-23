@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="ABM file reader">
 <link rel="icon" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ABM file reader</title>
+<title>ABM</title>
 <script>try{var l=localStorage.getItem('abm-lang')||(navigator.language||'ar').slice(0,2);if(['ar','en','ur','fa','fr','pt','es','de','hi','zh','ru','tr'].indexOf(l)<0)l='ar';document.documentElement.lang=l;document.documentElement.dir=['ar','ur','fa'].indexOf(l)>=0?'rtl':'ltr';}catch(e){}</script>
 <style>
   :root{
@@ -55,7 +55,7 @@
   header .brand{line-height:1.15; min-width:0}
   header .brand b{font-size:18px; letter-spacing:0; white-space:nowrap; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ header .brand b{color:var(--teal)} }
-  header .brand span{display:block; font-size:13px; color:var(--muted); font-weight:700}
+  header .brand span{display:block; font-size:13px; color:var(--muted); font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:46vw}
   header .spacer{flex:1}
   header button{padding:8px 12px; font-size:14px}
 
@@ -208,9 +208,9 @@
     transform:translate(-50%,-50%); filter:drop-shadow(0 14px 24px rgba(8,60,75,.30));
     animation:abm-float 2.6s ease-in-out infinite}
   @keyframes abm-float{0%,100%{transform:translate(-50%,-53%)}50%{transform:translate(-50%,-47%)}}
-  #splash h1{margin:2px 0 0; font-size:36px; letter-spacing:0; white-space:nowrap; color:var(--teal-dark); text-indent:0}
+  #splash h1{margin:2px 0 0; font-size:54px; letter-spacing:3px; letter-spacing:0; white-space:nowrap; color:var(--teal-dark); text-indent:0}
   @media (prefers-color-scheme: dark){ #splash h1{color:var(--teal)} }
-  #splash .tag{margin:0; font-size:19px; font-weight:800; color:var(--muted)}
+  #splash .tag{margin:2px 0 0; font-size:clamp(16px,4.6vw,19px); font-weight:800; color:var(--muted); max-width:92vw; text-wrap:balance}
   #splash .tap{margin:14px 0 0; font-size:13px; font-weight:700; color:var(--muted); opacity:.8}
   @media (prefers-reduced-motion: reduce){
     #splash .orbit,#splash .orbit .orb,#splash .center-file{animation:none}
@@ -445,7 +445,7 @@
 
 <header>
   <svg class="logo" aria-hidden="true"><use href="#abm-logo"/></svg>
-  <div class="brand"><b dir="ltr">ABM file reader</b><span data-i18n="appTag">قارئ الملفات</span></div>
+  <div class="brand"><b dir="ltr">ABM</b><span data-i18n="appTag">قارئ الملفات</span></div>
   <div class="spacer"></div>
   <select id="langSelect" aria-label="Language / اللغة">
     <option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option>
@@ -459,7 +459,7 @@
 
 
 <!-- شاشة بداية ABM -->
-<div id="splash" role="button" aria-label="ABM file reader — اضغط للمتابعة" tabindex="0">
+<div id="splash" role="button" aria-label="ABM — اضغط للمتابعة" tabindex="0">
   <div class="orbit-wrap" aria-hidden="true">
     <div class="ring"></div>
     <div class="ring r2"></div>
@@ -483,7 +483,7 @@
     </div>
     <svg class="center-file" viewBox="0 0 96 96" aria-hidden="true"><path d="M26 8h30l16 16v60a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#0b7fb8" stroke-width="3"/><path d="M56 8v16h16" fill="#ffe3a8" stroke="#f2a81d" stroke-width="3" stroke-linejoin="round"/><path d="M33 40h28M33 52h28M33 64h18" stroke="#0b7a85" stroke-width="4" stroke-linecap="round"/></svg>
   </div>
-  <h1 dir="ltr">ABM file reader</h1>
+  <h1 dir="ltr">ABM</h1>
   <p class="tag" data-i18n="appTag">قارئ الملفات</p>
   <p class="tap" data-i18n="tap">اضغط في أي مكان للمتابعة</p>
 </div>
@@ -494,7 +494,7 @@
     <div class="hero">
       <svg class="logo-big" role="img" aria-label="ABM file reader"><use href="#abm-logo"/></svg>
       <div class="hero-text">
-        <h1 dir="ltr">ABM file reader</h1>
+        <h1 dir="ltr">ABM</h1>
         <p class="sub" data-i18n="sub">قم برفع ملفك، ثم اختر فتحه أو تحويله</p>
       </div>
     </div>
@@ -850,7 +850,7 @@ function applyLanguage(lang,reopen){
   try{ localStorage.setItem("abm-lang",lang); }catch(e){}
   document.documentElement.lang=lang;
   document.documentElement.dir=["ar","ur","fa"].indexOf(lang)>=0?"rtl":"ltr";
-  document.title="ABM file reader";
+  document.title="ABM";
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){ el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria"))); });
@@ -858,7 +858,7 @@ function applyLanguage(lang,reopen){
   var ih=$("installHint"); if(ih && !ih.classList.contains("hidden")) ih.textContent=t("installHint");
   var rh=$("rateHint"); if(rh && !rh.classList.contains("hidden")) rh.textContent=t("rateSoon");
   if(typeof renderRecent==="function") renderRecent();
-  var sp=$("splash"); if(sp) sp.setAttribute("aria-label","ABM file reader");
+  var sp=$("splash"); if(sp) sp.setAttribute("aria-label","ABM");
   if(typeof updateFsBtn==="function") updateFsBtn();
   if(typeof updateEditHint==="function") updateEditHint();
   if(reopen && currentFile && current && !viewerWrap.classList.contains("hidden")){
