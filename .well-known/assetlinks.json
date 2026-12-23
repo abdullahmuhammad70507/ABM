@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.abm.filereader",
+    "sha256_cert_fingerprints": ["FB:4C:61:89:3D:70:40:63:F9:24:4F:A2:CA:59:79:4F:0A:51:D2:80:12:3C:0B:F3:15:06:20:FB:E9:7F:66:52"]
+  }
+}]
