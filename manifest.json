@@ -1,6 +1,6 @@
 {
-  "name": "ABM | قارئ الملفات",
-  "short_name": "ABM",
+  "name": "ABM file reader",
+  "short_name": "ABM file reader",
   "id": "/",
   "lang": "ar",
   "dir": "rtl",

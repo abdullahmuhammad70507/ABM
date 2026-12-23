@@ -9,10 +9,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="ABM">
+<meta name="apple-mobile-web-app-title" content="ABM file reader">
 <link rel="icon" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<title>ABM | قارئ الملفات</title>
+<title>ABM file reader</title>
 <script>try{var l=localStorage.getItem('abm-lang')||(navigator.language||'ar').slice(0,2);if(['ar','en','ur','fa','fr','pt','es','de','hi','zh','ru','tr'].indexOf(l)<0)l='ar';document.documentElement.lang=l;document.documentElement.dir=['ar','ur','fa'].indexOf(l)>=0?'rtl':'ltr';}catch(e){}</script>
 <style>
   :root{
@@ -53,7 +53,7 @@
   }
   header .logo{width:44px; height:44px; flex:0 0 auto}
   header .brand{line-height:1.15; min-width:0}
-  header .brand b{font-size:22px; letter-spacing:2px; color:var(--teal-dark)}
+  header .brand b{font-size:18px; letter-spacing:0; white-space:nowrap; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ header .brand b{color:var(--teal)} }
   header .brand span{display:block; font-size:13px; color:var(--muted); font-weight:700}
   header .spacer{flex:1}
@@ -80,7 +80,7 @@
   .hero{display:flex; align-items:center; gap:12px; margin-top:2px}
   .hero-text{text-align:start}
   #start .logo-big{width:52px; height:52px; flex:0 0 auto; filter:drop-shadow(0 8px 16px rgba(8,60,75,.28))}
-  #start h1{margin:0; font-size:27px; line-height:1.1; letter-spacing:5px; color:var(--teal-dark)}
+  #start h1{margin:0; font-size:26px; line-height:1.1; letter-spacing:0; white-space:nowrap; color:var(--teal-dark)}
   @media (prefers-color-scheme: dark){ #start h1{color:var(--teal)} }
   #start .sub{margin:2px 0 0; font-size:14.5px; font-weight:700; color:var(--muted)}
   .big-btns{margin-top:8px}
@@ -208,7 +208,7 @@
     transform:translate(-50%,-50%); filter:drop-shadow(0 14px 24px rgba(8,60,75,.30));
     animation:abm-float 2.6s ease-in-out infinite}
   @keyframes abm-float{0%,100%{transform:translate(-50%,-53%)}50%{transform:translate(-50%,-47%)}}
-  #splash h1{margin:2px 0 0; font-size:52px; letter-spacing:10px; color:var(--teal-dark); text-indent:10px}
+  #splash h1{margin:2px 0 0; font-size:36px; letter-spacing:0; white-space:nowrap; color:var(--teal-dark); text-indent:0}
   @media (prefers-color-scheme: dark){ #splash h1{color:var(--teal)} }
   #splash .tag{margin:0; font-size:19px; font-weight:800; color:var(--muted)}
   #splash .tap{margin:14px 0 0; font-size:13px; font-weight:700; color:var(--muted); opacity:.8}
@@ -445,7 +445,7 @@
 
 <header>
   <svg class="logo" aria-hidden="true"><use href="#abm-logo"/></svg>
-  <div class="brand"><b>ABM</b><span data-i18n="appTag">قارئ الملفات</span></div>
+  <div class="brand"><b dir="ltr">ABM file reader</b><span data-i18n="appTag">قارئ الملفات</span></div>
   <div class="spacer"></div>
   <select id="langSelect" aria-label="Language / اللغة">
     <option value="ar">العربية</option><option value="en">English</option><option value="ur">اردو</option>
@@ -459,7 +459,7 @@
 
 
 <!-- شاشة بداية ABM -->
-<div id="splash" role="button" aria-label="ABM قارئ الملفات — اضغط للمتابعة" tabindex="0">
+<div id="splash" role="button" aria-label="ABM file reader — اضغط للمتابعة" tabindex="0">
   <div class="orbit-wrap" aria-hidden="true">
     <div class="ring"></div>
     <div class="ring r2"></div>
@@ -483,7 +483,7 @@
     </div>
     <svg class="center-file" viewBox="0 0 96 96" aria-hidden="true"><path d="M26 8h30l16 16v60a4 4 0 0 1-4 4H26a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#ffffff" stroke="#0b7fb8" stroke-width="3"/><path d="M56 8v16h16" fill="#ffe3a8" stroke="#f2a81d" stroke-width="3" stroke-linejoin="round"/><path d="M33 40h28M33 52h28M33 64h18" stroke="#0b7a85" stroke-width="4" stroke-linecap="round"/></svg>
   </div>
-  <h1>ABM</h1>
+  <h1 dir="ltr">ABM file reader</h1>
   <p class="tag" data-i18n="appTag">قارئ الملفات</p>
   <p class="tap" data-i18n="tap">اضغط في أي مكان للمتابعة</p>
 </div>
@@ -492,9 +492,9 @@
   <!-- شاشة البداية -->
   <section id="start">
     <div class="hero">
-      <svg class="logo-big" role="img" aria-label="شعار ABM"><use href="#abm-logo"/></svg>
+      <svg class="logo-big" role="img" aria-label="ABM file reader"><use href="#abm-logo"/></svg>
       <div class="hero-text">
-        <h1>ABM</h1>
+        <h1 dir="ltr">ABM file reader</h1>
         <p class="sub" data-i18n="sub">قم برفع ملفك، ثم اختر فتحه أو تحويله</p>
       </div>
     </div>
@@ -534,7 +534,7 @@
     </section>
     <p class="privacy" data-i18n="privacy">🔒 تُفتح ملفاتك على هاتفك فقط، ولا تُرفع إلى أي مكان. وسيُفتح آخر ملف تلقائيًا في كل مرة.</p>
     <div class="rate-row">
-      <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM</button>
+      <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM file reader</button>
       <button id="mergeBtn" class="amber" type="button" data-i18n="mergePdf">📑 دمج PDF</button>
       <button id="pdfToolsBtn" class="amber" type="button" data-i18n="pdfTools">🧰 أدوات PDF</button>
       <button id="rateBtn" class="amber" type="button" data-i18n="rate">⭐ قيّم التطبيق</button>
@@ -687,11 +687,11 @@ convertFileBtn:["🔄 تحويل الملف","🔄 Convert file","🔄 فائل 
 cancel:["إلغاء","Cancel","منسوخ کریں","لغو","Annuler","Cancelar","Cancelar","Abbrechen","रद्द करें","取消","Отмена","İptal"],
 back:["↩ العودة إلى الملف المفتوح","↩ Back to open file","↩ کھلی فائل پر واپس","↩ بازگشت به فایل باز","↩ Retour au fichier ouvert","↩ Voltar ao arquivo aberto","↩ Volver al archivo abierto","↩ Zurück zur offenen Datei","↩ खुली फ़ाइल पर वापस","↩ 返回已打开文件","↩ Назад к открытому файлу","↩ Açık dosyaya dön"],
 privacy:["🔒 تُفتح ملفاتك على هاتفك فقط، ولا تُرفع إلى أي مكان. وسيُفتح آخر ملف تلقائيًا في كل مرة.","🔒 Your files open only on your phone and are never uploaded. Your last file reopens automatically.","🔒 آپ کی فائلیں صرف فون پر کھلتی ہیں، کہیں اپ لوڈ نہیں ہوتیں۔ آخری فائل خود کھل جائے گی۔","🔒 فایل‌ها فقط روی گوشی شما باز می‌شوند و جایی بارگذاری نمی‌شوند. آخرین فایل خودکار باز می‌شود.","🔒 Vos fichiers s'ouvrent uniquement sur votre téléphone, sans envoi. Le dernier fichier se rouvre automatiquement.","🔒 Seus arquivos abrem só no seu celular, sem upload. O último arquivo reabre sozinho.","🔒 Tus archivos se abren solo en tu teléfono, sin subirlos. El último se reabre solo.","🔒 Dateien öffnen nur auf deinem Handy, kein Upload. Die letzte Datei öffnet sich automatisch.","🔒 आपकी फ़ाइलें केवल फ़ोन पर खुलती हैं, अपलोड नहीं होतीं। आखिरी फ़ाइल खुद खुलेगी।","🔒 文件只在您的手机上打开，不会上传。上次的文件会自动重新打开。","🔒 Файлы открываются только на телефоне и никуда не загружаются. Последний файл откроется сам.","🔒 Dosyalarınız yalnızca telefonunuzda açılır, yüklenmez. Son dosya kendiliğinden açılır."],
-install:["⬇ تثبيت تطبيق ABM","⬇ Install ABM app","⬇ ABM ایپ انسٹال کریں","⬇ نصب برنامه ABM","⬇ Installer l'app ABM","⬇ Instalar app ABM","⬇ Instalar app ABM","⬇ ABM-App installieren","⬇ ABM ऐप इंस्टॉल करें","⬇ 安装 ABM 应用","⬇ Установить приложение ABM","⬇ ABM uygulamasını kur"],
+install:["⬇ تثبيت تطبيق ABM file reader","⬇ Install ABM file reader app","⬇ ABM file reader ایپ انسٹال کریں","⬇ نصب برنامه ABM file reader","⬇ Installer l'app ABM file reader","⬇ Instalar app ABM file reader","⬇ Instalar app ABM file reader","⬇ ABM file reader-App installieren","⬇ ABM file reader ऐप इंस्टॉल करें","⬇ 安装 ABM file reader 应用","⬇ Установить приложение ABM file reader","⬇ ABM file reader uygulamasını kur"],
 recent:["🕘 الملفات الأخيرة","🕘 Recent files","🕘 حالیہ فائلیں","🕘 فایل‌های اخیر","🕘 Fichiers récents","🕘 Arquivos recentes","🕘 Archivos recientes","🕘 Letzte Dateien","🕘 हाल की फ़ाइलें","🕘 最近文件","🕘 Недавние файлы","🕘 Son dosyalar"],
 removeRecent:["إزالة من الملفات الأخيرة","Remove from recent files","حالیہ فائلوں سے ہٹائیں","حذف از فایل‌های اخیر","Retirer des fichiers récents","Remover dos arquivos recentes","Quitar de archivos recientes","Aus letzten Dateien entfernen","हाल की फ़ाइलों से हटाएँ","从最近文件中移除","Убрать из недавних файлов","Son dosyalardan kaldır"],
 rate:["⭐ قيّم التطبيق","⭐ Rate the app","⭐ ایپ کی درجہ بندی کریں","⭐ به برنامه امتیاز دهید","⭐ Noter l'app","⭐ Avaliar o app","⭐ Valorar la app","⭐ App bewerten","⭐ ऐप को रेट करें","⭐ 为应用评分","⭐ Оценить приложение","⭐ Uygulamayı değerlendir"],
-rateSoon:["⭐ سيُفتح التقييم على Google Play فور نشر ABM هناك.","⭐ Rating will open on Google Play as soon as ABM is published there.","⭐ ABM کے Google Play پر آتے ہی درجہ بندی کھل جائے گی۔","⭐ امتیازدهی به‌محض انتشار ABM در Google Play باز می‌شود.","⭐ La notation s'ouvrira sur Google Play dès la publication d'ABM.","⭐ A avaliação abrirá no Google Play assim que o ABM for publicado.","⭐ La valoración se abrirá en Google Play cuando ABM se publique.","⭐ Die Bewertung öffnet sich in Google Play, sobald ABM dort veröffentlicht ist.","⭐ ABM के Google Play पर प्रकाशित होते ही रेटिंग खुल जाएगी।","⭐ ABM 在 Google Play 发布后即可评分。","⭐ Оценка откроется в Google Play сразу после публикации ABM.","⭐ ABM Google Play'de yayınlanır yayınlanmaz değerlendirme açılacak."],
+rateSoon:["⭐ سيُفتح التقييم على Google Play فور نشر ABM file reader هناك.","⭐ Rating will open on Google Play as soon as ABM file reader is published there.","⭐ ABM file reader کے Google Play پر آتے ہی درجہ بندی کھل جائے گی۔","⭐ امتیازدهی به‌محض انتشار ABM file reader در Google Play باز می‌شود.","⭐ La notation s'ouvrira sur Google Play dès la publication d'ABM file reader.","⭐ A avaliação abrirá no Google Play assim que o ABM file reader for publicado.","⭐ La valoración se abrirá en Google Play cuando ABM file reader se publique.","⭐ Die Bewertung öffnet sich in Google Play, sobald ABM file reader dort veröffentlicht ist.","⭐ ABM file reader के Google Play पर प्रकाशित होते ही रेटिंग खुल जाएगी।","⭐ ABM file reader 在 Google Play 发布后即可评分。","⭐ Оценка откроется в Google Play сразу после публикации ABM file reader.","⭐ ABM file reader Google Play'de yayınlanır yayınlanmaz değerlendirme açılacak."],
 convertTitle:["🔄 تحويل صيغة الملف","🔄 Convert file format","🔄 فائل فارمیٹ تبدیل کریں","🔄 تبدیل قالب فایل","🔄 Convertir le format","🔄 Converter formato","🔄 Convertir formato","🔄 Dateiformat konvertieren","🔄 फ़ाइल प्रारूप बदलें","🔄 转换文件格式","🔄 Конвертировать формат","🔄 Dosya biçimini dönüştür"],
 convertHint:["حوّل PDF إلى Word والعكس، وصيغًا أخرى كثيرة — كل ذلك على هاتفك دون رفع إلى أي مكان.","Convert PDF to Word and back, plus many other formats — all on your phone, nothing uploaded.","PDF کو Word میں اور واپس تبدیل کریں، اور کئی فارمیٹس — سب فون پر، کچھ اپ لوڈ نہیں ہوتا۔","PDF را به Word و برعکس تبدیل کنید و قالب‌های زیاد دیگر — همه روی گوشی، بدون بارگذاری.","Convertissez PDF en Word et inversement, et bien d'autres formats — tout sur votre téléphone, sans envoi.","Converta PDF para Word e vice-versa, e muitos outros formatos — tudo no celular, sem upload.","Convierte PDF a Word y viceversa, y muchos formatos más — todo en tu teléfono, sin subir nada.","PDF zu Word und zurück konvertieren, plus viele Formate — alles auf dem Handy, kein Upload.","PDF को Word में और वापस बदलें, और कई प्रारूप — सब फ़ोन पर, कुछ अपलोड नहीं।","将 PDF 转为 Word 及反之，还有许多格式 — 全部在手机上完成，不上传。","Конвертируйте PDF в Word и обратно и многие другие форматы — всё на телефоне, без загрузки.","PDF'yi Word'e ve geri dönüştürün, ayrıca birçok biçim — hepsi telefonda, yükleme yok."],
 convPick:["📂 اختر ملفًا للتحويل","📂 Pick a file to convert","📂 تبدیل کے لیے فائل چنیں","📂 فایلی برای تبدیل انتخاب کنید","📂 Choisir un fichier à convertir","📂 Escolher arquivo para converter","📂 Elegir archivo para convertir","📂 Datei zum Konvertieren wählen","📂 बदलने के लिए फ़ाइल चुनें","📂 选择要转换的文件","📂 Выбрать файл для конвертации","📂 Dönüştürülecek dosyayı seç"],
@@ -832,7 +832,7 @@ pdfSearchPreparing:["جارٍ تجهيز نص PDF للبحث… حاول بعد 
 cleared:["حُذف المحفوظ. في المرة التالية ستختار ملفًا من البداية.","Saved file cleared. Next time you'll pick a file from scratch.","محفوظ مٹ گیا۔ اگلی بار فائل شروع سے چنیں گے۔","ذخیره پاک شد. دفعهٔ بعد فایل را از اول انتخاب می‌کنید.","Enregistrement effacé. La prochaine fois, vous choisirez un fichier.","Salvo apagado. Da próxima vez você escolherá um arquivo.","Guardado borrado. La próxima vez elegirás un archivo.","Gespeichertes gelöscht. Nächstes Mal wählst du eine Datei neu.","सहेजा मिट गया। अगली बार फ़ाइल शुरू से चुनेंगे।","已清除保存。下次您将重新选择文件。","Сохранённое очищено. В следующий раз выберете файл заново.","Kaydedilen silindi. Sonraki sefer dosyayı baştan seçeceksiniz."],
 clearFail:["تعذّر حذف المحفوظ.","I couldn't clear the saved file.","محفوظ نہیں مٹا سکا۔","نتوانستم ذخیره را پاک کنم.","Impossible d'effacer l'enregistrement.","Não consegui apagar o salvo.","No pude borrar lo guardado.","Gespeichertes konnte nicht gelöscht werden.","सहेजा नहीं मिटा सका।","无法清除已保存文件。","Не удалось очистить сохранённое.","Kaydedilen silinemedi."],
 chosenFail:["تعذّر فتح الملف الذي اخترته.","I couldn't open the file you picked.","منتخب فائل نہیں کھول سکا۔","نتوانستم فایل انتخابی را باز کنم.","Impossible d'ouvrir le fichier choisi.","Não consegui abrir o arquivo escolhido.","No pude abrir el archivo elegido.","Die gewählte Datei konnte nicht geöffnet werden.","चुनी हुई फ़ाइल नहीं खोल सका।","无法打开您选择的文件。","Не удалось открыть выбранный файл.","Seçtiğiniz dosya açılamadı."],
-installHint:["للتثبيت كتطبيق: افتح ABM من رابط الإنترنت، ثم اضغط «تثبيت». يعمل هذا الملف وحده دون اتصال بالإنترنت.","To install as an app: open ABM from its internet link, then tap Install. This file alone works offline.","ایپ کے طور پر انسٹال کرنے کے لیے ABM انٹرنیٹ لنک سے کھولیں، پھر انسٹال دبائیں۔ یہ فائل اکیلے آف لائن چلتی ہے۔","برای نصب به‌عنوان برنامه: ABM را از پیوند اینترنتی باز کنید و نصب را بزنید. این فایل به‌تنهایی آفلاین کار می‌کند.","Pour installer l'app : ouvrez ABM depuis son lien internet, puis touchez Installer. Ce fichier seul fonctionne hors ligne.","Para instalar como app: abra o ABM pelo link da internet e toque em Instalar. Este arquivo sozinho funciona offline.","Para instalar como app: abre ABM desde su enlace de internet y toca Instalar. Este archivo solo funciona sin conexión.","Zum Installieren: ABM über den Internetlink öffnen und Installieren tippen. Diese Datei allein funktioniert offline.","ऐप के रूप में इंस्टॉल करने के लिए ABM इंटरनेट लिंक से खोलें, फिर इंस्टॉल दबाएँ। यह फ़ाइल अकेले ऑफ़लाइन चलती है।","要安装为应用：从互联网链接打开 ABM，然后点按安装。此文件本身可离线工作。","Чтобы установить приложение: откройте ABM по интернет-ссылке и нажмите «Установить». Этот файл сам работает офлайн.","Uygulama olarak kurmak için ABM'yi internet bağlantısından açıp Kur'a dokunun. Bu dosya tek başına çevrimdışı çalışır."]
+installHint:["للتثبيت كتطبيق: افتح ABM file reader من رابط الإنترنت، ثم اضغط «تثبيت». يعمل هذا الملف وحده دون اتصال بالإنترنت.","To install as an app: open ABM file reader from its internet link, then tap Install. This file alone works offline.","ایپ کے طور پر انسٹال کرنے کے لیے ABM file reader انٹرنیٹ لنک سے کھولیں، پھر انسٹال دبائیں۔ یہ فائل اکیلے آف لائن چلتی ہے۔","برای نصب به‌عنوان برنامه: ABM file reader را از پیوند اینترنتی باز کنید و نصب را بزنید. این فایل به‌تنهایی آفلاین کار می‌کند.","Pour installer l'app : ouvrez ABM file reader depuis son lien internet, puis touchez Installer. Ce fichier seul fonctionne hors ligne.","Para instalar como app: abra o ABM file reader pelo link da internet e toque em Instalar. Este arquivo sozinho funciona offline.","Para instalar como app: abre ABM file reader desde su enlace de internet y toca Instalar. Este archivo solo funciona sin conexión.","Zum Installieren: ABM file reader über den Internetlink öffnen und Installieren tippen. Diese Datei allein funktioniert offline.","ऐप के रूप में इंस्टॉल करने के लिए ABM file reader इंटरनेट लिंक से खोलें, फिर इंस्टॉल दबाएँ। यह फ़ाइल अकेले ऑफ़लाइन चलती है।","要安装为应用：从互联网链接打开 ABM file reader，然后点按安装。此文件本身可离线工作。","Чтобы установить приложение: откройте ABM file reader по интернет-ссылке и нажмите «Установить». Этот файл сам работает офлайн.","Uygulama olarak kurmak için ABM file reader'yi internet bağlantısından açıp Kur'a dokunun. Bu dosya tek başına çevrimdışı çalışır."]
 };
 var curLang="ar";
 try{ curLang=localStorage.getItem("abm-lang")||(navigator.language||"ar").slice(0,2); }catch(e){}
@@ -850,7 +850,7 @@ function applyLanguage(lang,reopen){
   try{ localStorage.setItem("abm-lang",lang); }catch(e){}
   document.documentElement.lang=lang;
   document.documentElement.dir=["ar","ur","fa"].indexOf(lang)>=0?"rtl":"ltr";
-  document.title="ABM | "+t("appTag");
+  document.title="ABM file reader";
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"),function(el){ el.textContent=t(el.getAttribute("data-i18n")); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"),function(el){ el.placeholder=t(el.getAttribute("data-i18n-ph")); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"),function(el){ el.setAttribute("aria-label",t(el.getAttribute("data-i18n-aria"))); });
@@ -858,7 +858,7 @@ function applyLanguage(lang,reopen){
   var ih=$("installHint"); if(ih && !ih.classList.contains("hidden")) ih.textContent=t("installHint");
   var rh=$("rateHint"); if(rh && !rh.classList.contains("hidden")) rh.textContent=t("rateSoon");
   if(typeof renderRecent==="function") renderRecent();
-  var sp=$("splash"); if(sp) sp.setAttribute("aria-label","ABM "+t("appTag"));
+  var sp=$("splash"); if(sp) sp.setAttribute("aria-label","ABM file reader");
   if(typeof updateFsBtn==="function") updateFsBtn();
   if(typeof updateEditHint==="function") updateEditHint();
   if(reopen && currentFile && current && !viewerWrap.classList.contains("hidden")){
