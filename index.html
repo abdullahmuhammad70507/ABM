@@ -252,7 +252,7 @@
   .pdf-edit-layer{position:absolute; inset:0; pointer-events:none; overflow:hidden}
   .pdf-edit-box{position:absolute; display:flex; align-items:center; overflow:hidden}
   .pdf-edit-box span{white-space:nowrap; line-height:1.15; color:#111}
-  body.pdf-editing .pdf-wrap{padding-top:185px}
+  body.pdf-editing .pdf-wrap{padding-top:240px}
   body.pdf-editing #viewer .pdf-page{cursor:pointer; outline:2px dashed rgba(242,168,29,.65); outline-offset:-2px}
   #editModal{position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center;
     padding:18px; background:rgba(8,30,45,.55)}
@@ -293,6 +293,35 @@
   #mergeStatus{margin:10px 0 0; font-size:13.5px; font-weight:800; color:var(--teal-dark); line-height:1.6}
   @media (prefers-color-scheme: dark){ #mergeStatus{color:var(--teal)} }
   #mergeStatus:empty{display:none}
+  #pdfToolsSheet,#frModal{position:fixed; inset:0; z-index:96; display:flex; align-items:center; justify-content:center;
+    padding:16px; background:rgba(8,30,45,.55)}
+  #pdfToolsSheet .card,#frModal .card{width:100%; max-width:440px; max-height:92dvh; overflow:auto;
+    background:var(--surface); border-radius:18px; padding:18px; box-shadow:var(--shadow)}
+  #pdfToolsSheet h2,#frModal h2{margin:0 0 6px; font-size:19px; color:var(--teal-dark)}
+  #pdfToolsSheet h3{margin:16px 0 6px; font-size:16px; color:var(--teal-dark)}
+  @media (prefers-color-scheme: dark){ #pdfToolsSheet h2,#pdfToolsSheet h3,#frModal h2{color:var(--teal)} }
+  #pdfToolsSheet .row,#frModal .row{display:flex; gap:8px; margin-top:12px}
+  #pdfToolsSheet .row button,#frModal .row button{flex:1; min-height:48px; font-size:15px}
+  #toolsPickBtn{width:100%; min-height:50px; font-size:16.5px; border-radius:14px}
+  #toolsFileInfo{margin:10px 0 0; font-weight:800; font-size:13.5px; color:var(--muted); line-height:1.6; overflow-wrap:anywhere}
+  #toolsFileInfo:empty{display:none}
+  #splitRange{width:100%; min-height:50px; border-radius:13px; border:1.5px solid var(--line);
+    background:var(--surface2); color:var(--ink); padding:10px 14px; font-size:17px; direction:ltr; text-align:center}
+  .tools-check{display:flex; align-items:center; gap:9px; margin-top:10px; font-weight:800; font-size:14.5px}
+  .tools-check input{width:24px; height:24px; accent-color:var(--teal)}
+  #compressQuality{width:100%; min-height:50px; border-radius:13px; border:1.5px solid var(--line);
+    background:var(--surface2); color:var(--ink); padding:10px; font-size:16px; font-weight:800}
+  #toolsStatus{margin:10px 0 0; font-size:13.5px; font-weight:800; color:var(--teal-dark); line-height:1.65}
+  @media (prefers-color-scheme: dark){ #toolsStatus{color:var(--teal)} }
+  #toolsStatus:empty{display:none}
+  .tools-download{display:block; margin-top:10px; min-height:50px; padding:12px 14px; border-radius:14px;
+    background:var(--amber); color:var(--amber-ink); text-decoration:none; text-align:center;
+    font-size:16px; font-weight:900; overflow-wrap:anywhere}
+  #frModal label{display:block; margin-top:11px; font-weight:900; font-size:14px; color:var(--muted)}
+  #frModal input{width:100%; min-height:50px; margin-top:5px; border-radius:13px; border:1.5px solid var(--line);
+    background:var(--surface2); color:var(--ink); padding:10px 14px; font-size:17px}
+  #frCount{margin:11px 0 0; font-weight:900; font-size:14.5px; color:var(--teal-dark); line-height:1.6}
+  @media (prefers-color-scheme: dark){ #frCount{color:var(--teal)} }
   #mergeDownload{display:block; margin-top:10px; min-height:50px; padding:12px 14px; border-radius:14px;
     background:var(--amber); color:var(--amber-ink); text-decoration:none; text-align:center;
     font-size:16.5px; font-weight:900}
@@ -496,6 +525,7 @@
     <div class="rate-row">
       <button id="installBtn" class="amber hidden" type="button" data-i18n="install">⬇ تثبيت تطبيق ABM</button>
       <button id="mergeBtn" class="amber" type="button" data-i18n="mergePdf">📑 دمج PDF</button>
+      <button id="pdfToolsBtn" class="amber" type="button" data-i18n="pdfTools">🧰 أدوات PDF</button>
       <button id="rateBtn" class="amber" type="button" data-i18n="rate">⭐ قيّم التطبيق</button>
     </div>
     <p id="installHint" class="privacy hidden"></p>
@@ -529,6 +559,7 @@
       <button id="editModeAdd" type="button" data-i18n="editAdd">➕ إضافة نص</button>
       <button id="editModeErase" type="button" data-i18n="editErase">🧽 مسح</button>
       <button id="editModeSign" type="button" data-i18n="editSign">✍️ توقيع</button>
+      <button id="frOpenBtn" type="button" data-i18n="frBtn">🔁 بحث واستبدال</button>
       <button id="editUndoBtn" type="button" data-i18n="editUndo">↩ تراجع</button>
       <button id="editSaveBtn" type="button" class="primary" data-i18n="editSave">💾 حفظ</button>
       <button id="editCloseBtn" type="button" data-i18n="editClose">✕ إغلاق</button>
@@ -578,11 +609,51 @@
     </div>
   </div>
 </div>
+<div id="pdfToolsSheet" class="hidden" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 data-i18n="pdfToolsTitle">🧰 أدوات PDF</h2>
+    <p class="sheet-hint" data-i18n="pdfToolsHint">قسّم ملف PDF أو اضغطه على هاتفك دون رفع إلى أي مكان.</p>
+    <button id="toolsPickBtn" type="button" class="primary" data-i18n="toolsPick">📂 اختر ملف PDF</button>
+    <p id="toolsFileInfo" aria-live="polite"></p>
+    <h3 data-i18n="splitTitle">✂️ تقسيم PDF</h3>
+    <p class="sheet-hint" data-i18n="splitHint">اكتب الصفحات المطلوبة مثل 1-3,5 لتحصل على ملف واحد بها.</p>
+    <input id="splitRange" type="text" inputmode="numeric" autocomplete="off" placeholder="1-3,5" data-i18n-aria="splitRangeLabel" aria-label="الصفحات المطلوبة">
+    <label class="tools-check"><input id="splitEach" type="checkbox"><span data-i18n="splitEach">كل صفحة في ملف منفصل (ZIP)</span></label>
+    <div class="row"><button id="splitDoBtn" type="button" class="primary" data-i18n="splitDo" disabled>✂️ قسّم الآن</button></div>
+    <a id="splitDownload" class="tools-download hidden" href="#">⬇</a>
+    <h3 data-i18n="compressTitle">🗜️ ضغط PDF</h3>
+    <p class="sheet-hint" data-i18n="compressHint">يُعاد رسم الصفحات صورًا أصغر؛ لذلك لن يبقى النص قابلًا للبحث أو النسخ في النسخة المضغوطة.</p>
+    <select id="compressQuality" data-i18n-aria="compressQualityLabel" aria-label="جودة الضغط">
+      <option value="light" data-i18n="compressLight">خفيف — جودة أعلى</option>
+      <option value="medium" selected data-i18n="compressMedium">متوسط — متوازن</option>
+      <option value="strong" data-i18n="compressStrong">قوي — حجم أصغر</option>
+    </select>
+    <div class="row"><button id="compressDoBtn" type="button" class="primary" data-i18n="compressDo" disabled>🗜️ اضغط الآن</button></div>
+    <a id="compressDownload" class="tools-download hidden" href="#">⬇</a>
+    <p id="toolsStatus" aria-live="polite"></p>
+    <div class="row"><button id="pdfToolsCloseBtn" type="button" data-i18n="editClose">✕ إغلاق</button></div>
+  </div>
+</div>
+<div id="frModal" class="hidden" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 data-i18n="frTitle">🔁 بحث واستبدال</h2>
+    <p class="sheet-hint" data-i18n="frHint">يُستبدل النص في نسخة محفوظة جديدة، ويمكنك التراجع قبل الحفظ.</p>
+    <label><span data-i18n="frFind">ابحث عن</span><input id="frFind" type="text" autocomplete="off" dir="auto"></label>
+    <label><span data-i18n="frReplaceWith">استبدل بـ</span><input id="frReplace" type="text" autocomplete="off" dir="auto"></label>
+    <p id="frCount" aria-live="polite"></p>
+    <div class="row">
+      <button id="frOneBtn" type="button" data-i18n="frOne" disabled>استبدال واحد</button>
+      <button id="frAllBtn" type="button" class="primary" data-i18n="frAll" disabled>استبدال الكل</button>
+    </div>
+    <div class="row"><button id="frCloseBtn" type="button" data-i18n="editClose">✕ إغلاق</button></div>
+  </div>
+</div>
 </main>
 
 <input id="fileInput" type="file" class="hidden">
 <input id="convFileInput" type="file" class="hidden">
 <input id="mergeFileInput" type="file" class="hidden" accept="application/pdf,.pdf" multiple>
+<input id="toolsFileInput" type="file" class="hidden" accept="application/pdf,.pdf">
 
 <script>
 "use strict";
@@ -706,6 +777,42 @@ signClear:["مسح الرسم","Clear drawing","مٹائیں","پاک کردن",
 signPlace:["وضع التوقيع","Place signature","دستخط رکھیں","قرار دادن امضا","Placer la signature","Colocar assinatura","Colocar firma","Unterschrift setzen","हस्ताक्षर रखें","放置签名","Поставить подпись","İmzayı yerleştir"],
 signSize:["الحجم","Size","سائز","اندازه","Taille","Tamanho","Tamaño","Größe","आकार","大小","Размер","Boyut"],
 signHintTap:["اضغط على الصفحة في مكان التوقيع.","Tap the page where the signature should go.","صفحے پر دستخط کی جگہ ٹیپ کریں۔","روی صفحه در محل امضا ضربه بزنید.","Touchez la page à l'endroit de la signature.","Toque na página onde vai a assinatura.","Toca la página donde va la firma.","Tippen Sie auf die Stelle für die Unterschrift.","पृष्ठ पर हस्ताक्षर की जगह टैप करें।","点按页面上签名的位置。","Нажмите на место подписи на странице.","İmzanın yerine sayfaya dokunun."],
+pdfTools:["🧰 أدوات PDF", "🧰 PDF tools", "🧰 PDF ٹولز", "🧰 ابزار PDF", "🧰 Outils PDF", "🧰 Ferramentas PDF", "🧰 Herramientas PDF", "🧰 PDF-Werkzeuge", "🧰 PDF टूल", "🧰 PDF 工具", "🧰 Инструменты PDF", "🧰 PDF araçları"],
+pdfToolsTitle:["🧰 أدوات PDF", "🧰 PDF tools", "🧰 PDF ٹولز", "🧰 ابزار PDF", "🧰 Outils PDF", "🧰 Ferramentas PDF", "🧰 Herramientas PDF", "🧰 PDF-Werkzeuge", "🧰 PDF टूल", "🧰 PDF 工具", "🧰 Инструменты PDF", "🧰 PDF araçları"],
+pdfToolsHint:["قسّم ملف PDF أو اضغطه على هاتفك دون رفع إلى أي مكان.", "Split or compress a PDF on your phone, without uploading it anywhere.", "PDF کو فون پر تقسیم یا کمپریس کریں، کہیں اپ لوڈ کیے بغیر۔", "PDF را روی گوشی تقسیم یا فشرده کنید، بدون بارگذاری.", "Divisez ou compressez un PDF sur votre téléphone, sans envoi.", "Divida ou comprima um PDF no celular, sem enviar a lugar nenhum.", "Divide o comprime un PDF en tu teléfono, sin subirlo.", "PDF auf dem Handy teilen oder komprimieren, ohne Hochladen.", "PDF को फ़ोन पर बाँटें या संपीड़ित करें, कहीं अपलोड किए बिना।", "在手机上拆分或压缩 PDF，不会上传到任何地方。", "Разделяйте или сжимайте PDF на телефоне без загрузки куда-либо.", "PDF'yi telefonunuzda bölün veya sıkıştırın, hiçbir yere yüklemeden."],
+toolsPick:["📂 اختر ملف PDF", "📂 Pick a PDF file", "📂 PDF فائل چنیں", "📂 انتخاب فایل PDF", "📂 Choisir un PDF", "📂 Escolher um PDF", "📂 Elegir un PDF", "📂 PDF-Datei wählen", "📂 PDF फ़ाइल चुनें", "📂 选择 PDF 文件", "📂 Выбрать файл PDF", "📂 PDF dosyası seç"],
+toolsFileInfo:["{name} • {n} صفحة • {size}", "{name} • {n} pages • {size}", "{name} • {n} صفحات • {size}", "{name} • {n} صفحه • {size}", "{name} • {n} pages • {size}", "{name} • {n} páginas • {size}", "{name} • {n} páginas • {size}", "{name} • {n} Seiten • {size}", "{name} • {n} पृष्ठ • {size}", "{name} • {n} 页 • {size}", "{name} • {n} стр. • {size}", "{name} • {n} sayfa • {size}"],
+splitTitle:["✂️ تقسيم PDF", "✂️ Split PDF", "✂️ PDF تقسیم کریں", "✂️ تقسیم PDF", "✂️ Diviser le PDF", "✂️ Dividir PDF", "✂️ Dividir PDF", "✂️ PDF teilen", "✂️ PDF बाँटें", "✂️ 拆分 PDF", "✂️ Разделить PDF", "✂️ PDF böl"],
+splitHint:["اكتب الصفحات المطلوبة مثل 1-3,5 لتحصل على ملف واحد بها.", "Type pages like 1-3,5 to get one file with them.", "صفحات 1-3,5 جیسے لکھیں تاکہ ایک فائل ملے۔", "صفحه‌ها را مانند 1-3,5 بنویسید تا یک فایل بگیرید.", "Écrivez les pages comme 1-3,5 pour un seul fichier.", "Digite páginas como 1-3,5 para um único arquivo.", "Escribe páginas como 1-3,5 para un solo archivo.", "Seiten wie 1-3,5 eingeben für eine Datei.", "1-3,5 जैसे पृष्ठ लिखें, एक फ़ाइल मिलेगी।", "输入 1-3,5 这样的页码，得到一个文件。", "Введите страницы вида 1-3,5, чтобы получить один файл.", "Tek dosya için 1-3,5 gibi sayfalar yazın."],
+splitRangeLabel:["الصفحات المطلوبة", "Pages wanted", "مطلوبہ صفحات", "صفحه‌های خواسته‌شده", "Pages voulues", "Páginas desejadas", "Páginas deseadas", "Gewünschte Seiten", "चाहिए पृष्ठ", "需要的页码", "Нужные страницы", "İstenen sayfalar"],
+splitEach:["كل صفحة في ملف منفصل (ZIP)", "Each page as a separate file (ZIP)", "ہر صفحہ الگ فائل میں (ZIP)", "هر صفحه در فایل جدا (ZIP)", "Chaque page en fichier séparé (ZIP)", "Cada página em arquivo separado (ZIP)", "Cada página en un archivo separado (ZIP)", "Jede Seite als eigene Datei (ZIP)", "हर पृष्ठ अलग फ़ाइल में (ZIP)", "每页一个单独文件 (ZIP)", "Каждая страница отдельным файлом (ZIP)", "Her sayfa ayrı dosyada (ZIP)"],
+splitDo:["✂️ قسّم الآن", "✂️ Split now", "✂️ اب تقسیم کریں", "✂️ اکنون تقسیم کن", "✂️ Diviser", "✂️ Dividir agora", "✂️ Dividir ahora", "✂️ Jetzt teilen", "✂️ अभी बाँटें", "✂️ 立即拆分", "✂️ Разделить", "✂️ Şimdi böl"],
+splitDownload:["⬇ تحميل الناتج ({n} صفحة)", "⬇ Download result ({n} pages)", "⬇ نتیجہ ڈاؤن لوڈ کریں ({n} صفحات)", "⬇ دانلود نتیجه ({n} صفحه)", "⬇ Télécharger le résultat ({n} pages)", "⬇ Baixar resultado ({n} páginas)", "⬇ Descargar resultado ({n} páginas)", "⬇ Ergebnis laden ({n} Seiten)", "⬇ परिणाम डाउनलोड करें ({n} पृष्ठ)", "⬇ 下载结果（{n} 页）", "⬇ Скачать результат ({n} стр.)", "⬇ Sonucu indir ({n} sayfa)"],
+splitDownloadZip:["⬇ تحميل ملفات الصفحات ({n} ملف ZIP)", "⬇ Download page files ({n} files, ZIP)", "⬇ صفحات کی فائلیں ڈاؤن لوڈ کریں ({n} فائلیں ZIP)", "⬇ دانلود فایل‌های صفحه ({n} فایل ZIP)", "⬇ Télécharger les pages ({n} fichiers ZIP)", "⬇ Baixar páginas ({n} arquivos ZIP)", "⬇ Descargar páginas ({n} archivos ZIP)", "⬇ Seitendateien laden ({n} Dateien ZIP)", "⬇ पृष्ठ फ़ाइलें डाउनलोड करें ({n} फ़ाइल ZIP)", "⬇ 下载页面文件（{n} 个文件 ZIP）", "⬇ Скачать страницы ({n} файлов ZIP)", "⬇ Sayfa dosyalarını indir ({n} dosya ZIP)"],
+splitBadRange:["اكتب صفحات صحيحة ضمن {n} صفحة، مثل 1-3,5.", "Enter valid pages within {n} pages, like 1-3,5.", "{n} صفحات کے اندر درست صفحات لکھیں، جیسے 1-3,5۔", "صفحه‌های درست در {n} صفحه بنویسید، مانند 1-3,5.", "Entrez des pages valides sur {n}, comme 1-3,5.", "Digite páginas válidas de {n}, como 1-3,5.", "Escribe páginas válidas de {n}, como 1-3,5.", "Gültige Seiten von {n} eingeben, wie 1-3,5.", "{n} पृष्ठों में सही पृष्ठ लिखें, जैसे 1-3,5।", "请输入 {n} 页内的有效页码，如 1-3,5。", "Введите верные страницы из {n}, например 1-3,5.", "{n} sayfa içinde geçerli sayfalar yazın, örn. 1-3,5."],
+splitting:["جارٍ التقسيم…", "Splitting…", "تقسیم ہو رہا ہے…", "در حال تقسیم…", "Division en cours…", "Dividindo…", "Dividiendo…", "Teilen…", "बाँटा जा रहा है…", "正在拆分…", "Разделение…", "Bölünüyor…"],
+compressTitle:["🗜️ ضغط PDF", "🗜️ Compress PDF", "🗜️ PDF کمپریس کریں", "🗜️ فشرده‌سازی PDF", "🗜️ Compresser le PDF", "🗜️ Comprimir PDF", "🗜️ Comprimir PDF", "🗜️ PDF komprimieren", "🗜️ PDF संपीड़ित करें", "🗜️ 压缩 PDF", "🗜️ Сжать PDF", "🗜️ PDF sıkıştır"],
+compressHint:["يُعاد رسم الصفحات صورًا أصغر؛ لذلك لن يبقى النص قابلًا للبحث أو النسخ في النسخة المضغوطة.", "Pages are redrawn as smaller images, so text will not stay searchable or copyable in the compressed copy.", "صفحات چھوٹی تصویروں میں بدلیں گے، اس لیے متن تلاش یا نقل کے قابل نہیں رہے گا۔", "صفحه‌ها به تصویر کوچک‌تر تبدیل می‌شوند؛ متن در نسخهٔ فشرده قابل جستجو یا کپی نیست.", "Les pages sont redessinées en images plus petites ; le texte ne sera plus cherchable ni copiable.", "As páginas viram imagens menores; o texto não ficará pesquisável nem copiável.", "Las páginas se redibujan como imágenes menores; el texto no será buscable ni copiable.", "Seiten werden als kleinere Bilder neu gezeichnet; Text bleibt nicht such- oder kopierbar.", "पृष्ठ छोटी छवियों में बनेंगे; पाठ खोजने या कॉपी करने योग्य नहीं रहेगा।", "页面将重绘为更小的图片，压缩版中的文字将无法搜索或复制。", "Страницы перерисовываются меньшими изображениями; текст нельзя будет искать или копировать.", "Sayfalar daha küçük görüntüler olarak çizilir; metin aranabilir veya kopyalanabilir kalmaz."],
+compressQualityLabel:["جودة الضغط", "Compression quality", "کمپریشن معیار", "کیفیت فشرده‌سازی", "Qualité de compression", "Qualidade da compressão", "Calidad de compresión", "Komprimierungsqualität", "संपीड़न गुणवत्ता", "压缩质量", "Качество сжатия", "Sıkıştırma kalitesi"],
+compressLight:["خفيف — جودة أعلى", "Light — higher quality", "ہلکا — بہتر معیار", "سبک — کیفیت بالاتر", "Léger — meilleure qualité", "Leve — maior qualidade", "Ligero — mayor calidad", "Leicht — höhere Qualität", "हल्का — बेहतर गुणवत्ता", "轻度 — 质量更高", "Лёгкое — качество выше", "Hafif — daha yüksek kalite"],
+compressMedium:["متوسط — متوازن", "Medium — balanced", "درمیانہ — متوازن", "متوسط — متعادل", "Moyen — équilibré", "Médio — equilibrado", "Medio — equilibrado", "Mittel — ausgewogen", "मध्यम — संतुलित", "中度 — 平衡", "Среднее — сбалансированно", "Orta — dengeli"],
+compressStrong:["قوي — حجم أصغر", "Strong — smaller size", "مضبوط — چھوٹا حجم", "قوی — حجم کوچک‌تر", "Fort — taille réduite", "Forte — tamanho menor", "Fuerte — tamaño menor", "Stark — kleiner", "मज़बूत — छोटा आकार", "强力 — 体积更小", "Сильное — размер меньше", "Güçlü — daha küçük boyut"],
+compressDo:["🗜️ اضغط الآن", "🗜️ Compress now", "🗜️ اب کمپریس کریں", "🗜️ اکنون فشرده کن", "🗜️ Compresser", "🗜️ Comprimir agora", "🗜️ Comprimir ahora", "🗜️ Jetzt komprimieren", "🗜️ अभी संपीड़ित करें", "🗜️ 立即压缩", "🗜️ Сжать", "🗜️ Şimdi sıkıştır"],
+compressing:["جارٍ الضغط… صفحة {i} من {n}", "Compressing… page {i} of {n}", "کمپریس ہو رہا ہے… صفحہ {i} از {n}", "در حال فشرده‌سازی… صفحهٔ {i} از {n}", "Compression… page {i} sur {n}", "Comprimindo… página {i} de {n}", "Comprimiendo… página {i} de {n}", "Komprimieren… Seite {i} von {n}", "संपीड़ित हो रहा है… पृष्ठ {i}/{n}", "正在压缩…第 {i}/{n} 页", "Сжатие… страница {i} из {n}", "Sıkıştırılıyor… sayfa {i}/{n}"],
+compressDone:["الحجم قبل: {before} • بعد: {after}", "Size before: {before} • after: {after}", "حجم پہلے: {before} • بعد: {after}", "حجم پیش از: {before} • پس از: {after}", "Taille avant : {before} • après : {after}", "Tamanho antes: {before} • depois: {after}", "Tamaño antes: {before} • después: {after}", "Größe vorher: {before} • nachher: {after}", "आकार पहले: {before} • बाद: {after}", "压缩前：{before} • 压缩后：{after}", "Размер до: {before} • после: {after}", "Boyut önce: {before} • sonra: {after}"],
+compressDownload:["⬇ تحميل الملف المضغوط ({size})", "⬇ Download compressed file ({size})", "⬇ کمپریس فائل ڈاؤن لوڈ کریں ({size})", "⬇ دانلود فایل فشرده ({size})", "⬇ Télécharger le fichier compressé ({size})", "⬇ Baixar arquivo comprimido ({size})", "⬇ Descargar archivo comprimido ({size})", "⬇ Komprimierte Datei laden ({size})", "⬇ संपीड़ित फ़ाइल डाउनलोड करें ({size})", "⬇ 下载压缩文件（{size}）", "⬇ Скачать сжатый файл ({size})", "⬇ Sıkıştırılmış dosyayı indir ({size})"],
+toolsFail:["تعذّر تنفيذ العملية. تأكد أن الملف PDF صحيح وغير محمي بكلمة مرور.", "Could not do this. Check the file is a valid, unprotected PDF.", "یہ نہیں ہو سکا۔ یقینی بنائیں کہ فائل درست PDF ہے۔", "انجام نشد. از سالم بودن PDF مطمئن شوید.", "Impossible. Vérifiez que le PDF est valide et sans mot de passe.", "Não foi possível. Confira se o PDF é válido e sem senha.", "No se pudo. Revisa que el PDF sea válido y sin contraseña.", "Nicht möglich. PDF muss gültig und ohne Passwort sein.", "नहीं हो सका। PDF सही और बिना पासवर्ड हो।", "无法完成。请确认 PDF 有效且无密码。", "Не удалось. PDF должен быть исправным и без пароля.", "Yapılamadı. PDF geçerli ve parolasız olmalı."],
+frBtn:["🔁 بحث واستبدال", "🔁 Find & replace", "🔁 تلاش اور تبدیلی", "🔁 جستجو و جایگزینی", "🔁 Rechercher-remplacer", "🔁 Localizar e substituir", "🔁 Buscar y reemplazar", "🔁 Suchen & ersetzen", "🔁 खोजें और बदलें", "🔁 查找替换", "🔁 Найти и заменить", "🔁 Bul ve değiştir"],
+frTitle:["🔁 بحث واستبدال في PDF", "🔁 Find & replace in PDF", "🔁 PDF میں تلاش اور تبدیلی", "🔁 جستجو و جایگزینی در PDF", "🔁 Rechercher-remplacer dans le PDF", "🔁 Localizar e substituir no PDF", "🔁 Buscar y reemplazar en PDF", "🔁 Suchen & ersetzen im PDF", "🔁 PDF में खोजें और बदलें", "🔁 在 PDF 中查找替换", "🔁 Найти и заменить в PDF", "🔁 PDF'de bul ve değiştir"],
+frHint:["يُستبدل النص في نسخة محفوظة جديدة، ويمكنك التراجع قبل الحفظ.", "Text is replaced in a newly saved copy; you can undo before saving.", "متن نئی محفوظ نقل میں بدلے گا؛ محفوظ کرنے سے پہلے واپس لے سکتے ہیں۔", "متن در نسخهٔ ذخیره‌شدهٔ جدید جایگزین می‌شود؛ پیش از ذخیره می‌توانید برگردانید.", "Le texte est remplacé dans une nouvelle copie ; annulation possible avant enregistrement.", "O texto é substituído numa cópia nova; dá para desfazer antes de salvar.", "El texto se reemplaza en una copia nueva; puedes deshacer antes de guardar.", "Text wird in einer neuen Kopie ersetzt; vor dem Speichern rückgängig möglich.", "पाठ नई प्रति में बदलेगा; सहेजने से पहले पूर्ववत कर सकते हैं।", "文字将在新保存的副本中替换；保存前可撤销。", "Текст заменяется в новой копии; до сохранения можно отменить.", "Metin yeni kaydedilen kopyada değişir; kaydetmeden geri alabilirsiniz."],
+frFind:["ابحث عن", "Find", "تلاش کریں", "جستجو", "Rechercher", "Localizar", "Buscar", "Suchen", "खोजें", "查找", "Найти", "Bul"],
+frReplaceWith:["استبدل بـ", "Replace with", "اس سے بدلیں", "جایگزین با", "Remplacer par", "Substituir por", "Reemplazar con", "Ersetzen durch", "इससे बदलें", "替换为", "Заменить на", "Şununla değiştir"],
+frCount:["وُجدت {n} نتيجة", "Found {n} matches", "{n} نتائج ملے", "{n} نتیجه یافت شد", "{n} résultats trouvés", "{n} resultados encontrados", "{n} resultados encontrados", "{n} Treffer gefunden", "{n} परिणाम मिले", "找到 {n} 处", "Найдено совпадений: {n}", "{n} sonuç bulundu"],
+frNone:["لا توجد نتائج لهذا النص.", "No matches for this text.", "اس متن کے نتائج نہیں۔", "برای این متن نتیجه‌ای نیست.", "Aucun résultat pour ce texte.", "Nenhum resultado para este texto.", "Sin resultados para este texto.", "Keine Treffer für diesen Text.", "इस पाठ के परिणाम नहीं।", "此文字无结果。", "Совпадений для этого текста нет.", "Bu metin için sonuç yok."],
+frSearching:["جارٍ البحث…", "Searching…", "تلاش ہو رہی ہے…", "در حال جستجو…", "Recherche…", "Buscando…", "Buscando…", "Suchen…", "खोजा जा रहा है…", "正在查找…", "Поиск…", "Aranıyor…"],
+frOne:["استبدال واحد", "Replace one", "ایک بدلیں", "جایگزینی یکی", "Remplacer un", "Substituir um", "Reemplazar uno", "Einen ersetzen", "एक बदलें", "替换一处", "Заменить одно", "Birini değiştir"],
+frAll:["استبدال الكل", "Replace all", "سب بدلیں", "جایگزینی همه", "Tout remplacer", "Substituir tudo", "Reemplazar todo", "Alle ersetzen", "सब बदलें", "全部替换", "Заменить все", "Tümünü değiştir"],
+frDone:["استُبدلت {n} نتيجة. اضغط حفظ لتنزيل النسخة المعدّلة.", "Replaced {n} matches. Tap Save to download the edited copy.", "{n} نتائج بدلے گئے۔ محفوظ دبائیں۔", "{n} نتیجه جایگزین شد. برای دانلود ذخیره را بزنید.", "{n} résultats remplacés. Touchez Enregistrer pour télécharger.", "{n} resultados substituídos. Toque em Salvar para baixar.", "{n} resultados reemplazados. Toca Guardar para descargar.", "{n} Treffer ersetzt. Speichern tippen zum Laden.", "{n} परिणाम बदले गए। डाउनलोड के लिए सहेजें दबाएँ।", "已替换 {n} 处。点按保存下载修改版。", "Заменено совпадений: {n}. Нажмите «Сохранить», чтобы скачать.", "{n} sonuç değiştirildi. İndirmek için Kaydet'e dokunun."],
 editCount:["التعديلات: {n}","Edits: {n}","ترمیمات: {n}","ویرایش‌ها: {n}","Modifications : {n}","Edições: {n}","Ediciones: {n}","Änderungen: {n}","संपादन: {n}","修改：{n}","Изменений: {n}","Düzenleme: {n}"],
 pdfError:["تعذّر عرض ملف PDF هذا؛ فقد يكون تالفًا أو محميًا. يمكنك تحميله وفتحه في تطبيق آخر.","This PDF could not be displayed; it may be damaged or protected. You can download it and open it in another app.","یہ PDF نہیں دکھائی جا سکی؛ خراب یا محفوظ ہو سکتی ہے۔ ڈاؤن لوڈ کر کے دوسری ایپ میں کھولیں۔","این PDF نمایش داده نشد؛ شاید خراب یا محافظت‌شده است. می‌توانید آن را بارگیری و در برنامه‌ای دیگر باز کنید.","Ce PDF n'a pas pu s'afficher ; il est peut-être endommagé ou protégé. Téléchargez-le pour l'ouvrir ailleurs.","Este PDF não pôde ser exibido; pode estar danificado ou protegido. Baixe-o e abra em outro app.","Este PDF no se pudo mostrar; puede estar dañado o protegido. Descárgalo y ábrelo en otra app.","Dieses PDF konnte nicht angezeigt werden; es ist evtl. beschädigt oder geschützt. Laden Sie es herunter und öffnen Sie es in einer anderen App.","यह PDF नहीं दिख सकी; क्षतिग्रस्त या सुरक्षित हो सकती है। डाउनलोड करके दूसरे ऐप में खोलें।","此 PDF 无法显示；可能已损坏或受保护。您可以下载后在其他应用中打开。","Этот PDF не удалось показать; он может быть повреждён или защищён. Скачайте его и откройте в другом приложении.","Bu PDF gösterilemedi; bozuk veya korumalı olabilir. İndirip başka bir uygulamada açabilirsiniz."],
 pdfPassword:["هذا الملف محمي بكلمة مرور. أدخل كلمة المرور لفتحه:","This file is password-protected. Enter the password to open it:","یہ فائل پاس ورڈ سے محفوظ ہے۔ کھولنے کے لیے پاس ورڈ لکھیں:","این فایل رمز دارد. برای باز کردن رمز را وارد کنید:","Ce fichier est protégé par mot de passe. Entrez le mot de passe :","Este arquivo tem senha. Digite a senha para abrir:","Este archivo tiene contraseña. Escribe la contraseña:","Diese Datei ist passwortgeschützt. Passwort eingeben:","यह फ़ाइल पासवर्ड से सुरक्षित है। खोलने के लिए पासवर्ड लिखें:","此文件受密码保护。请输入密码打开：","Файл защищён паролем. Введите пароль:","Bu dosya parola korumalı. Açmak için parolayı girin:"],
@@ -2442,7 +2549,10 @@ $("editModeAdd").addEventListener("click", function(){ setEditTool("add"); });
 $("editModeErase").addEventListener("click", function(){ setEditTool("erase"); });
 $("editModeSign").addEventListener("click", function(){ setEditTool("sign"); });
 $("editUndoBtn").addEventListener("click", function(){
-  pdfEdits.pop(); renderEditOverlays(); updateEditHint();
+  var last = pdfEdits.pop();
+  if(last && last.group)
+    while(pdfEdits.length && pdfEdits[pdfEdits.length - 1].group === last.group) pdfEdits.pop();
+  renderEditOverlays(); updateEditHint();
 });
 function sampleBg(holder, rx, ry){
   try{
@@ -2914,6 +3024,291 @@ $("mergeDoBtn").addEventListener("click", function(){
     $("mergeStatus").textContent = t("mergeFail");
   }).then(function(){ renderMergeList(); });
 });
+
+/* ================= أدوات PDF: تقسيم + ضغط ================= */
+var toolsFile = null, toolsBytes = null, toolsPages = 0, toolsUrls = [];
+function toolsSetDownload(id, blob, name, label){
+  var a = $(id);
+  var url = URL.createObjectURL(blob);
+  toolsUrls.push(url);
+  a.href = url; a.download = name; a.textContent = label;
+  a.classList.remove("hidden");
+}
+function toolsBaseName(){
+  return toolsFile ? toolsFile.name.replace(/\.pdf$/i, "") : "ABM";
+}
+$("pdfToolsBtn").addEventListener("click", function(){
+  $("pdfToolsSheet").classList.remove("hidden");
+});
+$("pdfToolsCloseBtn").addEventListener("click", function(){
+  $("pdfToolsSheet").classList.add("hidden");
+});
+$("toolsPickBtn").addEventListener("click", function(){ $("toolsFileInput").click(); });
+$("toolsFileInput").addEventListener("change", function(ev){
+  var f = (ev.target.files || [])[0];
+  ev.target.value = "";
+  if(!f) return;
+  toolsFile = f; toolsBytes = null; toolsPages = 0;
+  $("splitDoBtn").disabled = true; $("compressDoBtn").disabled = true;
+  $("splitDownload").classList.add("hidden");
+  $("compressDownload").classList.add("hidden");
+  $("toolsStatus").textContent = "";
+  $("toolsFileInfo").textContent = f.name + " • " + fmtSize(f.size);
+  Promise.all([ensurePdfLib(), f.arrayBuffer()]).then(function(res){
+    toolsBytes = res[1];
+    return res[0].PDFDocument.load(toolsBytes.slice(0));
+  }).then(function(doc){
+    toolsPages = doc.getPageCount();
+    $("toolsFileInfo").textContent = t("toolsFileInfo",
+      { name: f.name, n: toolsPages, size: fmtSize(f.size) });
+    $("splitDoBtn").disabled = false;
+    $("compressDoBtn").disabled = false;
+  }).catch(function(){
+    toolsFile = null; toolsBytes = null;
+    $("toolsStatus").textContent = t("toolsFail");
+  });
+});
+function parsePageRanges(text, total){
+  var out = [], seen = {};
+  var parts = String(text || "").split(",");
+  for(var i = 0; i < parts.length; i++){
+    var part = parts[i].trim();
+    if(!part) continue;
+    var m = /^(\d+)\s*(?:-\s*(\d+))?$/.exec(part);
+    if(!m) return null;
+    var a = Number(m[1]), b = m[2] ? Number(m[2]) : a;
+    if(a < 1 || b < a || b > total) return null;
+    for(var p = a; p <= b; p++) if(!seen[p]){ seen[p] = 1; out.push(p); }
+  }
+  return out.length ? out : null;
+}
+$("splitDoBtn").addEventListener("click", function(){
+  if(!toolsBytes || !toolsPages) return;
+  var each = $("splitEach").checked;
+  var pages = each ? null : parsePageRanges($("splitRange").value, toolsPages);
+  if(!each && !pages){
+    $("toolsStatus").textContent = t("splitBadRange", { n: toolsPages });
+    return;
+  }
+  var btn = $("splitDoBtn"); btn.disabled = true;
+  $("toolsStatus").textContent = t("splitting");
+  $("splitDownload").classList.add("hidden");
+  ensurePdfLib().then(function(PDFLib){
+    return PDFLib.PDFDocument.load(toolsBytes.slice(0)).then(function(src){
+      if(each){
+        var files = [], chain = Promise.resolve();
+        src.getPageIndices().forEach(function(idx){
+          chain = chain.then(function(){
+            return PDFLib.PDFDocument.create().then(function(out){
+              return out.copyPages(src, [idx]).then(function(copied){
+                out.addPage(copied[0]);
+                return out.save();
+              }).then(function(bytes){
+                files.push({ name: toolsBaseName() + "-page-" + (idx + 1) + ".pdf", data: bytes });
+              });
+            });
+          });
+        });
+        return chain.then(function(){
+          toolsSetDownload("splitDownload", zipStore(files),
+            toolsBaseName() + "-pages.zip",
+            t("splitDownloadZip", { n: files.length }));
+        });
+      }
+      return PDFLib.PDFDocument.create().then(function(out){
+        return out.copyPages(src, pages.map(function(p){ return p - 1; }))
+          .then(function(copied){
+            copied.forEach(function(pg){ out.addPage(pg); });
+            return out.save();
+          }).then(function(bytes){
+            toolsSetDownload("splitDownload",
+              new Blob([bytes], { type: "application/pdf" }),
+              toolsBaseName() + "-pages-" + pages.join("-") + ".pdf",
+              t("splitDownload", { n: pages.length }));
+          });
+      });
+    });
+  }).then(function(){
+    $("toolsStatus").textContent = "";
+  }).catch(function(){
+    $("toolsStatus").textContent = t("toolsFail");
+  }).then(function(){ btn.disabled = !toolsBytes; });
+});
+$("compressDoBtn").addEventListener("click", function(){
+  if(!toolsBytes || !toolsFile) return;
+  var q = $("compressQuality").value;
+  var conf = q === "light" ? { scale: 1.6, quality: 0.82 }
+    : q === "strong" ? { scale: 0.8, quality: 0.5 }
+    : { scale: 1.15, quality: 0.68 };
+  var btn = $("compressDoBtn"); btn.disabled = true;
+  $("compressDownload").classList.add("hidden");
+  $("toolsStatus").textContent = t("compressing", { i: 0, n: toolsPages });
+  var before = toolsFile.size;
+  Promise.all([ensurePdfJs(), ensurePdfLib()]).then(function(libs){
+    var pdfjs = libs[0], PDFLib = libs[1];
+    return pdfjs.getDocument({ data: new Uint8Array(toolsBytes.slice(0)),
+      isEvalSupported: false }).promise.then(function(doc){
+      return PDFLib.PDFDocument.create().then(function(out){
+        var chain = Promise.resolve();
+        var indices = [];
+        for(var i = 1; i <= doc.numPages; i++) indices.push(i);
+        indices.forEach(function(pageNo){
+          chain = chain.then(function(){
+            $("toolsStatus").textContent =
+              t("compressing", { i: pageNo, n: doc.numPages });
+            return doc.getPage(pageNo).then(function(page){
+              var vp1 = page.getViewport({ scale: 1 });
+              var viewport = page.getViewport({ scale: conf.scale });
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.max(1, Math.floor(viewport.width));
+              canvas.height = Math.max(1, Math.floor(viewport.height));
+              var ctx = canvas.getContext("2d");
+              ctx.fillStyle = "#ffffff";
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              return page.render({ canvasContext: ctx, viewport: viewport }).promise
+                .then(function(){
+                  return new Promise(function(resolve){
+                    canvas.toBlob(resolve, "image/jpeg", conf.quality);
+                  });
+                }).then(function(blob){
+                  return blob.arrayBuffer();
+                }).then(function(ab){
+                  return out.embedJpg(ab);
+                }).then(function(img){
+                  var pg = out.addPage([vp1.width, vp1.height]);
+                  pg.drawImage(img, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+                });
+            });
+          });
+        });
+        return chain.then(function(){ return out.save({ useObjectStreams: true }); })
+          .then(function(bytes){
+            return doc.destroy().catch(function(){}).then(function(){ return bytes; });
+          });
+      });
+    });
+  }).then(function(bytes){
+    toolsSetDownload("compressDownload",
+      new Blob([bytes], { type: "application/pdf" }),
+      toolsBaseName() + "-compressed.pdf",
+      t("compressDownload", { size: fmtSize(bytes.length) }));
+    $("toolsStatus").textContent = t("compressDone",
+      { before: fmtSize(before), after: fmtSize(bytes.length) });
+  }).catch(function(){
+    $("toolsStatus").textContent = t("toolsFail");
+  }).then(function(){ btn.disabled = !toolsBytes; });
+});
+
+/* ================= بحث واستبدال في نص PDF ================= */
+var frMatches = [], frQuery = "", frTimer = null, frSeq = 0;
+function frNorm(s){ return String(s || "").normalize("NFKC"); }
+function frMeasureFrac(text, upto){
+  var cv = frMeasureFrac._cv || (frMeasureFrac._cv =
+    document.createElement("canvas").getContext("2d"));
+  cv.font = "100px sans-serif";
+  var total = cv.measureText(text).width || 1;
+  return cv.measureText(text.slice(0, upto)).width / total;
+}
+function frFindMatches(query){
+  var q = frNorm(query).trim();
+  if(!q || !pdfState || !pdfState.doc) return Promise.resolve([]);
+  var doc = pdfState.doc, matches = [];
+  var chain = Promise.resolve();
+  var pageNos = [];
+  for(var i = 1; i <= doc.numPages; i++) pageNos.push(i);
+  pageNos.forEach(function(pageNo){
+    chain = chain.then(function(){
+      return doc.getPage(pageNo).then(function(page){
+        var vp = page.getViewport({ scale: 1 });
+        return page.getTextContent().then(function(tc){
+          tc.items.forEach(function(item){
+            if(!item.str) return;
+            var raw = item.str;
+            var norm = frNorm(raw);
+            var hay = norm.toLowerCase(), needle = q.toLowerCase();
+            var tx = window.pdfjsLib.Util.transform(vp.transform, item.transform);
+            var fontH = Math.hypot(tx[2], tx[3]);
+            if(!fontH) return;
+            var itemW = Math.abs(item.width) || fontH * raw.length * 0.5;
+            var rtl = /[\u0590-\u08FF\uFB50-\uFEFF]/.test(raw);
+            var from = 0, at;
+            while((at = hay.indexOf(needle, from)) >= 0){
+              /* مواضع تقريبية بتناسب عرض الحروف داخل عنصر النص */
+              var f0 = frMeasureFrac(norm, at);
+              var f1 = frMeasureFrac(norm, at + needle.length);
+              var x = rtl ? tx[4] + (1 - f1) * itemW : tx[4] + f0 * itemW;
+              var w = Math.max(fontH * 0.4, (f1 - f0) * itemW);
+              matches.push({ page: pageNo, x: x, w: w,
+                yTop: tx[5] - fontH, h: fontH,
+                fontSize: fontH * 0.92, rtl: rtl, word: query });
+              from = at + Math.max(1, needle.length);
+            }
+          });
+        });
+      }).catch(function(){});
+    });
+  });
+  return chain.then(function(){ return matches; });
+}
+function frUpdateCount(){
+  var query = $("frFind").value;
+  frQuery = query;
+  var seq = ++frSeq;
+  if(!query.trim()){
+    frMatches = [];
+    $("frCount").textContent = "";
+    $("frOneBtn").disabled = true; $("frAllBtn").disabled = true;
+    return;
+  }
+  $("frCount").textContent = t("frSearching");
+  frFindMatches(query).then(function(matches){
+    if(seq !== frSeq) return;
+    frMatches = matches;
+    $("frCount").textContent = matches.length
+      ? t("frCount", { n: matches.length }) : t("frNone");
+    $("frOneBtn").disabled = !matches.length;
+    $("frAllBtn").disabled = !matches.length;
+  });
+}
+function frApply(count){
+  var replacement = $("frReplace").value;
+  var chosen = frMatches.slice(0, count);
+  if(!chosen.length) return;
+  var group = "fr" + Date.now();
+  chosen.forEach(function(m){
+    var holder = viewer.querySelector('.pdf-page[data-page="' + m.page + '"]');
+    var pw = holder ? (Number(holder.dataset.pw) || 595) : 595;
+    var ph = holder ? (Number(holder.dataset.ph) || 842) : 842;
+    var bg = holder && holder.dataset.rendered
+      ? sampleBg(holder, Math.max(0, (m.x - 4) / pw), Math.max(0, (m.yTop - 2) / ph))
+      : [1, 1, 1];
+    var pad = m.fontSize * 0.30;
+    pdfEdits.push({ type: replacement ? "replace" : "erase", group: group,
+      page: m.page, x: m.x - pad, y: ph - m.yTop - m.h - pad * 0.4,
+      w: m.w + pad * 2, h: m.h + pad * 0.8, fontSize: m.fontSize,
+      bg: bg, rtl: m.rtl, word: m.word, text: replacement });
+  });
+  frMatches = frMatches.slice(chosen.length);
+  $("frCount").textContent = t("frDone", { n: chosen.length }) +
+    (frMatches.length ? " • " + t("frCount", { n: frMatches.length }) : "");
+  $("frOneBtn").disabled = !frMatches.length;
+  $("frAllBtn").disabled = !frMatches.length;
+  renderEditOverlays(); updateEditHint();
+}
+$("frOpenBtn").addEventListener("click", function(){
+  $("frModal").classList.remove("hidden");
+  frUpdateCount();
+  setTimeout(function(){ $("frFind").focus(); }, 60);
+});
+$("frCloseBtn").addEventListener("click", function(){
+  $("frModal").classList.add("hidden");
+});
+$("frFind").addEventListener("input", function(){
+  clearTimeout(frTimer);
+  frTimer = setTimeout(frUpdateCount, 350);
+});
+$("frOneBtn").addEventListener("click", function(){ frApply(1); });
+$("frAllBtn").addEventListener("click", function(){ frApply(frMatches.length); });
 
 /* ================= فتح ملف واحد ================= */
 var TEXT_EXTS = ["txt","log","md","markdown","json","csv","tsv","xml","ini","cfg","yaml","yml","srt","vtt","css","js","py","java","c","cpp","sh"];
