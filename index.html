@@ -228,15 +228,15 @@
   #viewer iframe{width:100%; height:100%; border:0; display:block; background:#fff}
   /* ===== ملء الشاشة + تعديل PDF ===== */
   #viewerWrap{position:relative}
-  #viewerTools{position:absolute; inset-inline-end:22px; bottom:calc(22px + env(safe-area-inset-bottom,0px));
-    z-index:35; display:flex; gap:10px; align-items:center}
-  #fsBtn{width:56px; height:56px; min-height:56px; border-radius:50%; padding:0;
+  #viewerTools{position:absolute; inset-inline-end:16px; bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    z-index:35; display:flex; gap:8px; align-items:center}
+  #fsBtn{width:44px; height:44px; min-height:44px; border-radius:50%; padding:0;
     background:var(--teal); color:#fff; border:2px solid rgba(255,255,255,.85);
     box-shadow:0 8px 22px rgba(10,45,60,.35); display:flex; align-items:center; justify-content:center}
-  #fsBtn svg{width:26px; height:26px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
-  #editBtn{min-height:56px; border-radius:999px; padding:8px 20px; font-size:17px; font-weight:900;
+  #fsBtn svg{width:20px; height:20px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  #editBtn{width:44px; height:44px; min-height:44px; border-radius:50%; padding:0; font-size:19px; line-height:1;
     background:var(--amber); color:var(--amber-ink); border:2px solid rgba(255,255,255,.85);
-    box-shadow:0 8px 22px rgba(10,45,60,.35)}
+    box-shadow:0 6px 16px rgba(10,45,60,.35); display:flex; align-items:center; justify-content:center}
   #viewerWrap:fullscreen{padding:0; background:var(--bg)}
   #viewerWrap.fs-fallback{position:fixed; inset:0; z-index:80; height:100dvh; padding:0; background:var(--bg)}
   #viewerWrap:fullscreen #viewer,#viewerWrap.fs-fallback #viewer{border-radius:0; border:0}
@@ -511,7 +511,7 @@
   </div>
 </div>
     <div id="viewerTools">
-      <button id="editBtn" class="hidden" type="button" data-i18n="edit">✏️ تعديل</button>
+      <button id="editBtn" class="hidden" type="button" data-i18n-aria="edit" aria-label="تعديل" title="تعديل">✏️</button>
       <button id="fsBtn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة"></button>
     </div>
   </section>
@@ -608,8 +608,8 @@ pdfPages:["عدد الصفحات: {n}","Pages: {n}","صفحات: {n}","تعدا�
 pdfPageOf:["صفحة {i} من {n}","Page {i} of {n}","صفحہ {i} از {n}","صفحهٔ {i} از {n}","Page {i} sur {n}","Página {i} de {n}","Página {i} de {n}","Seite {i} von {n}","पृष्ठ {i} / {n}","第 {i} 页，共 {n} 页","Страница {i} из {n}","Sayfa {i} / {n}"],
 fullscreen:["ملء الشاشة","Full screen","فل اسکرین","تمام صفحه","Plein écran","Tela cheia","Pantalla completa","Vollbild","फ़ुल स्क्रीन","全屏","На весь экран","Tam ekran"],
 exitFullscreen:["إنهاء ملء الشاشة","Exit full screen","فل اسکرین بند کریں","خروج از تمام صفحه","Quitter le plein écran","Sair da tela cheia","Salir de pantalla completa","Vollbild beenden","फ़ुल स्क्रीन बंद करें","退出全屏","Выйти из полноэкранного режима","Tam ekrandan çık"],
-edit:["✏️ تعديل","✏️ Edit","✏️ ترمیم","✏️ ویرایش","✏️ Modifier","✏️ Editar","✏️ Editar","✏️ Bearbeiten","✏️ संपादित करें","✏️ 编辑","✏️ Изменить","✏️ Düzenle"],
-editReplace:["✏️ تغيير كلمة","✏️ Change a word","✏️ لفظ بدلیں","✏️ تغییر کلمه","✏️ Changer un mot","✏️ Trocar palavra","✏️ Cambiar palabra","✏️ Wort ändern","✏️ शब्द बदलें","✏️ 改词","✏️ Заменить слово","✏️ Kelime değiştir"],
+edit:["تعديل","Edit","ترمیم","ویرایش","Modifier","Editar","Editar","Bearbeiten","संपादित करें","编辑","Изменить","Düzenle"],
+editReplace:["✏️ تغيير كلمة","Change a word","لفظ بدلیں","تغییر کلمه","Changer un mot","Trocar palavra","Cambiar palabra","Wort ändern","शब्द बदलें","改词","Заменить слово","Kelime değiştir"],
 editAdd:["➕ إضافة نص","➕ Add text","➕ متن شامل کریں","➕ افزودن متن","➕ Ajouter du texte","➕ Adicionar texto","➕ Añadir texto","➕ Text hinzufügen","➕ पाठ जोड़ें","➕ 添加文字","➕ Добавить текст","➕ Metin ekle"],
 editErase:["🧽 مسح","🧽 Erase","🧽 مٹائیں","🧽 پاک کردن","🧽 Effacer","🧽 Apagar","🧽 Borrar","🧽 Löschen","🧽 मिटाएँ","🧽 擦除","🧽 Стереть","🧽 Sil"],
 editUndo:["↩ تراجع","↩ Undo","↩ واپس","↩ واگرد","↩ Annuler","↩ Desfazer","↩ Deshacer","↩ Rückgängig","↩ पूर्ववत","↩ 撤销","↩ Отменить","↩ Geri al"],
@@ -2225,6 +2225,7 @@ function updateFsBtn(){
   b.innerHTML = on ? FS_COMPRESS : FS_EXPAND;
   b.setAttribute("aria-label", t(on ? "exitFullscreen" : "fullscreen"));
   b.title = t(on ? "exitFullscreen" : "fullscreen");
+  var eb = $("editBtn"); if(eb) eb.title = t("edit");
 }
 function captureRatio(){
   var max = viewer.scrollHeight - viewer.clientHeight;
