@@ -226,6 +226,43 @@
   #viewer{height:100%; overflow:auto; background:var(--surface); border:1px solid var(--line);
     border-radius:18px; box-shadow:var(--shadow); -webkit-overflow-scrolling:touch}
   #viewer iframe{width:100%; height:100%; border:0; display:block; background:#fff}
+  /* ===== ملء الشاشة + تعديل PDF ===== */
+  #viewerWrap{position:relative}
+  #viewerTools{position:absolute; inset-inline-end:22px; bottom:calc(22px + env(safe-area-inset-bottom,0px));
+    z-index:35; display:flex; gap:10px; align-items:center}
+  #fsBtn{width:56px; height:56px; min-height:56px; border-radius:50%; padding:0;
+    background:var(--teal); color:#fff; border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 8px 22px rgba(10,45,60,.35); display:flex; align-items:center; justify-content:center}
+  #fsBtn svg{width:26px; height:26px; fill:none; stroke:#fff; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round}
+  #editBtn{min-height:56px; border-radius:999px; padding:8px 20px; font-size:17px; font-weight:900;
+    background:var(--amber); color:var(--amber-ink); border:2px solid rgba(255,255,255,.85);
+    box-shadow:0 8px 22px rgba(10,45,60,.35)}
+  #viewerWrap:fullscreen{padding:0; background:var(--bg)}
+  #viewerWrap.fs-fallback{position:fixed; inset:0; z-index:80; height:100dvh; padding:0; background:var(--bg)}
+  #viewerWrap:fullscreen #viewer,#viewerWrap.fs-fallback #viewer{border-radius:0; border:0}
+  #viewerWrap:fullscreen #viewerTools,#viewerWrap.fs-fallback #viewerTools{
+    inset-inline-end:calc(16px + env(safe-area-inset-right,0px))}
+  #viewerWrap:fullscreen .media-box video,#viewerWrap.fs-fallback .media-box video{max-height:calc(100dvh - 90px)}
+  #editBar{position:absolute; top:calc(10px + env(safe-area-inset-top,0px)); inset-inline:10px; z-index:36;
+    display:flex; flex-wrap:wrap; gap:7px; align-items:center; padding:9px;
+    background:var(--surface); border:2px solid var(--amber); border-radius:16px; box-shadow:var(--shadow)}
+  #editBar button{min-height:42px; padding:6px 12px; font-size:14.5px; border-radius:12px}
+  #editBar button.active{background:var(--teal); color:#fff; border-color:var(--teal)}
+  #editBar .edit-hint{width:100%; font-size:13px; font-weight:700; color:var(--muted); line-height:1.55}
+  .pdf-edit-layer{position:absolute; inset:0; pointer-events:none; overflow:hidden}
+  .pdf-edit-box{position:absolute; display:flex; align-items:center; overflow:hidden}
+  .pdf-edit-box span{white-space:nowrap; line-height:1.15; color:#111}
+  body.pdf-editing .pdf-wrap{padding-top:185px}
+  body.pdf-editing #viewer .pdf-page{cursor:pointer; outline:2px dashed rgba(242,168,29,.65); outline-offset:-2px}
+  #editModal{position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center;
+    padding:18px; background:rgba(8,30,45,.55)}
+  #editModal .card{width:100%; max-width:420px; background:var(--surface); border-radius:18px;
+    padding:18px; box-shadow:var(--shadow)}
+  #editModal h2{margin:0 0 12px; font-size:18px; color:var(--teal-dark)}
+  #editInput{width:100%; min-height:52px; border-radius:13px; border:1.5px solid var(--line);
+    background:var(--surface2); color:var(--ink); padding:10px 14px; font-size:18px}
+  #editModal .row{display:flex; gap:8px; margin-top:13px}
+  #editModal .row button{flex:1; min-height:48px; font-size:15.5px}
   /* ===== عارض PDF: الصفحات تترسم داخل التطبيق كما هي في الملف ===== */
   .pdf-wrap{direction:ltr; padding:12px 10px 20px; margin:0 auto; box-sizing:border-box}
   .pdf-page{position:relative; background:#fff; margin:0 auto 14px; width:100%;
@@ -453,6 +490,30 @@
 
   <section id="viewerWrap" class="hidden">
     <div id="viewer"></div>
+    <div id="editBar" class="hidden" role="toolbar">
+      <button id="editModeReplace" type="button" class="active" data-i18n="editReplace">✏️ تغيير كلمة</button>
+      <button id="editModeAdd" type="button" data-i18n="editAdd">➕ إضافة نص</button>
+      <button id="editModeErase" type="button" data-i18n="editErase">🧽 مسح</button>
+      <button id="editUndoBtn" type="button" data-i18n="editUndo">↩ تراجع</button>
+      <button id="editSaveBtn" type="button" class="primary" data-i18n="editSave">💾 حفظ</button>
+      <button id="editCloseBtn" type="button" data-i18n="editClose">✕ إغلاق</button>
+      <div id="editHint" class="edit-hint"></div>
+    </div>
+<div id="editModal" class="hidden" role="dialog" aria-modal="true">
+  <div class="card">
+    <h2 id="editModalTitle"></h2>
+    <input id="editInput" type="text" autocomplete="off">
+    <div class="row">
+      <button id="editApplyBtn" type="button" class="primary" data-i18n="editApply">تطبيق</button>
+      <button id="editDeleteBtn" type="button" class="danger" data-i18n="editDeleteWord">حذف الكلمة</button>
+      <button id="editCancelBtn" type="button" data-i18n="cancel">إلغاء</button>
+    </div>
+  </div>
+</div>
+    <div id="viewerTools">
+      <button id="editBtn" class="hidden" type="button" data-i18n="edit">✏️ تعديل</button>
+      <button id="fsBtn" type="button" aria-label="ملء الشاشة" title="ملء الشاشة"></button>
+    </div>
   </section>
 </main>
 
@@ -545,6 +606,24 @@ notFound:["لم يتم العثور على «{q}» في الملف.","Couldn't f
 pdfLoading:["جارٍ تجهيز صفحات PDF…","Preparing PDF pages…","PDF صفحات تیار ہو رہے ہیں…","در حال آماده‌سازی صفحات PDF…","Préparation des pages PDF…","Preparando páginas do PDF…","Preparando páginas del PDF…","PDF-Seiten werden vorbereitet…","PDF पृष्ठ तैयार हो रहे हैं…","正在准备 PDF 页面…","Подготовка страниц PDF…","PDF sayfaları hazırlanıyor…"],
 pdfPages:["عدد الصفحات: {n}","Pages: {n}","صفحات: {n}","تعداد صفحات: {n}","Pages : {n}","Páginas: {n}","Páginas: {n}","Seiten: {n}","पृष्ठ: {n}","页数：{n}","Страниц: {n}","Sayfa sayısı: {n}"],
 pdfPageOf:["صفحة {i} من {n}","Page {i} of {n}","صفحہ {i} از {n}","صفحهٔ {i} از {n}","Page {i} sur {n}","Página {i} de {n}","Página {i} de {n}","Seite {i} von {n}","पृष्ठ {i} / {n}","第 {i} 页，共 {n} 页","Страница {i} из {n}","Sayfa {i} / {n}"],
+fullscreen:["ملء الشاشة","Full screen","فل اسکرین","تمام صفحه","Plein écran","Tela cheia","Pantalla completa","Vollbild","फ़ुल स्क्रीन","全屏","На весь экран","Tam ekran"],
+exitFullscreen:["إنهاء ملء الشاشة","Exit full screen","فل اسکرین بند کریں","خروج از تمام صفحه","Quitter le plein écran","Sair da tela cheia","Salir de pantalla completa","Vollbild beenden","फ़ुल स्क्रीन बंद करें","退出全屏","Выйти из полноэкранного режима","Tam ekrandan çık"],
+edit:["✏️ تعديل","✏️ Edit","✏️ ترمیم","✏️ ویرایش","✏️ Modifier","✏️ Editar","✏️ Editar","✏️ Bearbeiten","✏️ संपादित करें","✏️ 编辑","✏️ Изменить","✏️ Düzenle"],
+editReplace:["✏️ تغيير كلمة","✏️ Change a word","✏️ لفظ بدلیں","✏️ تغییر کلمه","✏️ Changer un mot","✏️ Trocar palavra","✏️ Cambiar palabra","✏️ Wort ändern","✏️ शब्द बदलें","✏️ 改词","✏️ Заменить слово","✏️ Kelime değiştir"],
+editAdd:["➕ إضافة نص","➕ Add text","➕ متن شامل کریں","➕ افزودن متن","➕ Ajouter du texte","➕ Adicionar texto","➕ Añadir texto","➕ Text hinzufügen","➕ पाठ जोड़ें","➕ 添加文字","➕ Добавить текст","➕ Metin ekle"],
+editErase:["🧽 مسح","🧽 Erase","🧽 مٹائیں","🧽 پاک کردن","🧽 Effacer","🧽 Apagar","🧽 Borrar","🧽 Löschen","🧽 मिटाएँ","🧽 擦除","🧽 Стереть","🧽 Sil"],
+editUndo:["↩ تراجع","↩ Undo","↩ واپس","↩ واگرد","↩ Annuler","↩ Desfazer","↩ Deshacer","↩ Rückgängig","↩ पूर्ववत","↩ 撤销","↩ Отменить","↩ Geri al"],
+editSave:["💾 حفظ","💾 Save","💾 محفوظ کریں","💾 ذخیره","💾 Enregistrer","💾 Salvar","💾 Guardar","💾 Speichern","💾 सहेजें","💾 保存","💾 Сохранить","💾 Kaydet"],
+editClose:["✕ إغلاق","✕ Close","✕ بند کریں","✕ بستن","✕ Fermer","✕ Fechar","✕ Cerrar","✕ Schließen","✕ बंद करें","✕ 关闭","✕ Закрыть","✕ Kapat"],
+editHint:["اضغط على كلمة لتغييرها أو حذفها، أو اختر «إضافة نص» ثم اضغط في أي مكان.","Tap a word to change or delete it, or choose Add text and tap anywhere.","کسی لفظ پر ٹیپ کر کے بدلیں یا حذف کریں، یا متن شامل کر کے کہیں بھی ٹیپ کریں۔","روی یک کلمه ضربه بزنید تا تغییر کند یا حذف شود، یا افزودن متن را انتخاب کنید.","Touchez un mot pour le changer ou le supprimer, ou choisissez Ajouter du texte.","Toque numa palavra para trocar ou apagar, ou escolha Adicionar texto.","Toca una palabra para cambiarla o borrarla, o elige Añadir texto.","Tippen Sie auf ein Wort, um es zu ändern oder zu löschen, oder wählen Sie Text hinzufügen.","शब्द बदलने या हटाने के लिए उस पर टैप करें, या पाठ जोड़ें चुनें।","点按词语即可修改或删除，或选择添加文字后点按任意处。","Нажмите на слово, чтобы изменить или удалить его, или выберите «Добавить текст».","Değiştirmek veya silmek için kelimeye dokunun ya da Metin ekle'yi seçin."],
+editNoText:["هذا الملف صور ممسوحة ضوئيًا بلا نص قابل للضغط؛ ما زال بإمكانك إضافة نص أو المسح.","This PDF is scanned images with no tappable text; you can still add text or erase.","یہ اسکین شدہ تصاویر ہیں، متن شامل کرنا یا مٹانا ممکن ہے۔","این PDF تصویر اسکن‌شده است؛ افزودن متن یا پاک کردن ممکن است.","PDF scanné sans texte touchable ; ajout et effacement possibles.","PDF digitalizado sem texto tocável; adicionar e apagar funcionam.","PDF escaneado sin texto tocable; añadir y borrar funcionan.","Gescanntes PDF ohne antippbaren Text; Hinzufügen und Löschen gehen.","स्कैन किया PDF है; पाठ जोड़ना और मिटाना संभव है।","扫描版 PDF 没有可点按的文字；仍可添加文字或擦除。","Сканированный PDF без текста; можно добавлять и стирать.","Taranmış PDF; metin ekleme ve silme çalışır."],
+editWordTitle:["تغيير الكلمة","Change the word","لفظ بدلیں","تغییر کلمه","Changer le mot","Trocar a palavra","Cambiar la palabra","Wort ändern","शब्द बदलें","改词","Заменить слово","Kelimeyi değiştir"],
+editAddTitle:["النص الجديد","New text","نیا متن","متن جدید","Nouveau texte","Novo texto","Texto nuevo","Neuer Text","नया पाठ","新文字","Новый текст","Yeni metin"],
+editApply:["تطبيق","Apply","لاگو کریں","اعمال","Appliquer","Aplicar","Aplicar","Anwenden","लागू करें","应用","Применить","Uygula"],
+editDeleteWord:["حذف الكلمة","Delete word","لفظ حذف کریں","حذف کلمه","Supprimer le mot","Apagar palavra","Borrar palabra","Wort löschen","शब्द हटाएँ","删除词语","Удалить слово","Kelimeyi sil"],
+editSaved:["تم حفظ الملف المعدّل. الملف الأصلي لم يتغير.","Edited PDF saved. The original is unchanged.","ترمیم شدہ فائل محفوظ ہو گئی۔ اصل فائل نہیں بدلی۔","PDF ویرایش‌شده ذخیره شد. فایل اصلی دست‌نخورده است.","PDF modifié enregistré. L'original est inchangé.","PDF editado salvo. O original não mudou.","PDF editado guardado. El original no cambió.","Bearbeitetes PDF gespeichert. Das Original ist unverändert.","संपादित PDF सहेजा गया। मूल फ़ाइल नहीं बदली।","已保存修改后的 PDF，原文件未改动。","Изменённый PDF сохранён. Оригинал не изменён.","Düzenlenmiş PDF kaydedildi. Aslı değişmedi."],
+editSaveFail:["تعذّر حفظ الملف المعدّل.","Could not save the edited PDF.","محفوظ نہیں ہو سکا۔","ذخیره نشد.","Enregistrement impossible.","Não foi possível salvar.","No se pudo guardar.","Speichern fehlgeschlagen.","सहेजा नहीं जा सका।","保存失败。","Не удалось сохранить.","Kaydedilemedi."],
+editCount:["التعديلات: {n}","Edits: {n}","ترمیمات: {n}","ویرایش‌ها: {n}","Modifications : {n}","Edições: {n}","Ediciones: {n}","Änderungen: {n}","संपादन: {n}","修改：{n}","Изменений: {n}","Düzenleme: {n}"],
 pdfError:["تعذّر عرض ملف PDF هذا؛ فقد يكون تالفًا أو محميًا. يمكنك تحميله وفتحه في تطبيق آخر.","This PDF could not be displayed; it may be damaged or protected. You can download it and open it in another app.","یہ PDF نہیں دکھائی جا سکی؛ خراب یا محفوظ ہو سکتی ہے۔ ڈاؤن لوڈ کر کے دوسری ایپ میں کھولیں۔","این PDF نمایش داده نشد؛ شاید خراب یا محافظت‌شده است. می‌توانید آن را بارگیری و در برنامه‌ای دیگر باز کنید.","Ce PDF n'a pas pu s'afficher ; il est peut-être endommagé ou protégé. Téléchargez-le pour l'ouvrir ailleurs.","Este PDF não pôde ser exibido; pode estar danificado ou protegido. Baixe-o e abra em outro app.","Este PDF no se pudo mostrar; puede estar dañado o protegido. Descárgalo y ábrelo en otra app.","Dieses PDF konnte nicht angezeigt werden; es ist evtl. beschädigt oder geschützt. Laden Sie es herunter und öffnen Sie es in einer anderen App.","यह PDF नहीं दिख सकी; क्षतिग्रस्त या सुरक्षित हो सकती है। डाउनलोड करके दूसरे ऐप में खोलें।","此 PDF 无法显示；可能已损坏或受保护。您可以下载后在其他应用中打开。","Этот PDF не удалось показать; он может быть повреждён или защищён. Скачайте его и откройте в другом приложении.","Bu PDF gösterilemedi; bozuk veya korumalı olabilir. İndirip başka bir uygulamada açabilirsiniz."],
 pdfPassword:["هذا الملف محمي بكلمة مرور. أدخل كلمة المرور لفتحه:","This file is password-protected. Enter the password to open it:","یہ فائل پاس ورڈ سے محفوظ ہے۔ کھولنے کے لیے پاس ورڈ لکھیں:","این فایل رمز دارد. برای باز کردن رمز را وارد کنید:","Ce fichier est protégé par mot de passe. Entrez le mot de passe :","Este arquivo tem senha. Digite a senha para abrir:","Este archivo tiene contraseña. Escribe la contraseña:","Diese Datei ist passwortgeschützt. Passwort eingeben:","यह फ़ाइल पासवर्ड से सुरक्षित है। खोलने के लिए पासवर्ड लिखें:","此文件受密码保护。请输入密码打开：","Файл защищён паролем. Введите пароль:","Bu dosya parola korumalı. Açmak için parolayı girin:"],
 pdfPasswordWrong:["كلمة المرور غير صحيحة. حاول مرة أخرى:","Wrong password. Try again:","غلط پاس ورڈ۔ دوبارہ کوشش کریں:","رمز نادرست است. دوباره تلاش کنید:","Mot de passe incorrect. Réessayez :","Senha incorreta. Tente de novo:","Contraseña incorrecta. Inténtalo otra vez:","Falsches Passwort. Erneut versuchen:","गलत पासवर्ड। फिर कोशिश करें:","密码不正确。请重试：","Неверный пароль. Попробуйте ещё раз:","Parola yanlış. Tekrar deneyin:"],
@@ -579,6 +658,8 @@ function applyLanguage(lang,reopen){
   var rh=$("rateHint"); if(rh && !rh.classList.contains("hidden")) rh.textContent=t("rateSoon");
   if(typeof renderRecent==="function") renderRecent();
   var sp=$("splash"); if(sp) sp.setAttribute("aria-label","ABM "+t("appTag"));
+  if(typeof updateFsBtn==="function") updateFsBtn();
+  if(typeof updateEditHint==="function") updateEditHint();
   if(reopen && currentFile && current && !viewerWrap.classList.contains("hidden")){
     savedScroll=currentScroll();
     openFile(currentFile,false);
@@ -951,8 +1032,11 @@ function showViewer(name, kind){
   viewerWrap.classList.remove("hidden");
   $("changeBtn").classList.remove("hidden");
   viewer.scrollTop = 0;
+  if(typeof onShowViewerKind==="function") onShowViewerKind(kind);
 }
 function showStart(){
+  if(typeof exitFs==="function" && typeof isFs==="function" && isFs()) exitFs();
+  if(typeof setEditMode==="function") setEditMode(false);
   renderRecent();
   startEl.classList.remove("hidden");
   toolbar.classList.add("hidden");
@@ -2014,6 +2098,7 @@ function renderPdfPage(st, pageNo, holder){
   st.doc.getPage(pageNo).then(function(page){
     if(!pdfState || pdfState.token !== st.token) return;
     var vp1 = page.getViewport({ scale: 1 });
+    holder.dataset.pw = vp1.width; holder.dataset.ph = vp1.height;
     var cssWidth = holder.clientWidth || (viewer.clientWidth - 20);
     var scale = cssWidth / vp1.width;
     var viewport = page.getViewport({ scale: scale });
@@ -2048,6 +2133,7 @@ function openPdf(file){
   setStatus(t("pdfLoading"));
   Promise.all([ensurePdfJs(), file.arrayBuffer()]).then(function(res){
     if(!pdfState || pdfState.token !== token) return null;
+    st.bytes = res[1].slice(0);
     var task = res[0].getDocument({ data: new Uint8Array(res[1]), isEvalSupported: false });
     task.onPassword = function(updatePassword, reason){
       var pw = window.prompt(t(reason === 2 ? "pdfPasswordWrong" : "pdfPassword"));
@@ -2087,6 +2173,7 @@ function openPdf(file){
           if(!pdfState || pdfState.token !== token) return;
           return doc.getPage(idx + 1).then(function(page){
             var vp = page.getViewport({ scale: 1 });
+            holder.dataset.pw = vp.width; holder.dataset.ph = vp.height;
             holder.style.aspectRatio = vp.width + " / " + vp.height;
           }).catch(function(){});
         });
@@ -2125,6 +2212,399 @@ function openPdf(file){
     if(pdfState && pdfState.token === token){ destroyPdf(); pdfFail(file); }
   });
 }
+
+
+/* ================= ملء الشاشة ================= */
+var fsFallback = false, fsPushed = false, fsRatio = null;
+var FS_EXPAND = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+var FS_COMPRESS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+function isFs(){ return document.fullscreenElement === viewerWrap || fsFallback; }
+function updateFsBtn(){
+  var b = $("fsBtn"); if(!b) return;
+  var on = isFs();
+  b.innerHTML = on ? FS_COMPRESS : FS_EXPAND;
+  b.setAttribute("aria-label", t(on ? "exitFullscreen" : "fullscreen"));
+  b.title = t(on ? "exitFullscreen" : "fullscreen");
+}
+function captureRatio(){
+  var max = viewer.scrollHeight - viewer.clientHeight;
+  fsRatio = max > 0 ? viewer.scrollTop / max : 0;
+}
+function afterFsChange(){
+  updateFsBtn();
+  setTimeout(function(){
+    if(fsRatio != null){
+      var max = viewer.scrollHeight - viewer.clientHeight;
+      if(max > 0) viewer.scrollTop = fsRatio * max;
+    }
+    refreshPdfPages();
+  }, 80);
+}
+function refreshPdfPages(){
+  if(!pdfState || !pdfState.doc) return;
+  var st = pdfState;
+  Array.prototype.forEach.call(viewer.querySelectorAll(".pdf-page"), function(holder){
+    if(holder.dataset.rendered){
+      delete holder.dataset.rendered;
+      if(st.observer){ st.observer.unobserve(holder); st.observer.observe(holder); }
+      else renderPdfPage(st, Number(holder.dataset.page), holder);
+    }
+  });
+}
+function enterFs(){
+  captureRatio();
+  function fallback(){
+    fsFallback = true;
+    viewerWrap.classList.add("fs-fallback");
+    afterFsChange();
+  }
+  try{
+    if(viewerWrap.requestFullscreen){
+      var p = viewerWrap.requestFullscreen({ navigationUI: "hide" });
+      if(p && p.catch) p.catch(fallback);
+    } else fallback();
+  }catch(e){ fallback(); }
+  if(!fsPushed){
+    try{ history.pushState({ abmFs: true }, ""); fsPushed = true; }catch(e){}
+  }
+}
+function exitFs(fromBack){
+  captureRatio();
+  if(fsFallback){
+    fsFallback = false;
+    viewerWrap.classList.remove("fs-fallback");
+    afterFsChange();
+  } else if(document.fullscreenElement){
+    var p = document.exitFullscreen();
+    if(p && p.catch) p.catch(function(){});
+    /* fullscreenchange هيعمل afterFsChange */
+  }
+  if(fsPushed && !fromBack){
+    fsPushed = false;
+    try{ history.back(); }catch(e){}
+  } else if(fromBack){ fsPushed = false; }
+  updateFsBtn();
+}
+document.addEventListener("fullscreenchange", function(){
+  if(!document.fullscreenElement && fsPushed){
+    /* الخروج بزر الرجوع في المتصفح: شيل حالة التاريخ بتاعتنا */
+    fsPushed = false;
+    try{ history.back(); }catch(e){}
+  }
+  afterFsChange();
+});
+window.addEventListener("popstate", function(){
+  if(isFs()) exitFs(true);
+  else fsPushed = false;
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && fsFallback) exitFs();
+});
+$("fsBtn").addEventListener("click", function(){ isFs() ? exitFs() : enterFs(); });
+updateFsBtn();
+
+/* ================= تعديل PDF =================
+   اضغط كلمة لتغييرها/حذفها، أو أضف نصًا في أي مكان، أو امسح.
+   التعديل يُختم على نسخة جديدة (النص المُدخل يُرسم كصورة حتى يظهر
+   العربي مشكّلًا صحيحًا)، والملف الأصلي لا يتغير أبدًا. */
+var pdfEdits = [], editOn = false, editTool = "replace", editPending = null;
+var pdfLibPromise = null;
+function ensurePdfLib(){
+  if(window.PDFLib) return Promise.resolve(window.PDFLib);
+  if(pdfLibPromise) return pdfLibPromise;
+  pdfLibPromise = new Promise(function(resolve, reject){
+    var sc = document.createElement("script");
+    sc.src = "vendor/pdf-lib.min.js";
+    sc.onload = function(){ window.PDFLib ? resolve(window.PDFLib) : reject(new Error("pdflib")); };
+    sc.onerror = function(){ pdfLibPromise = null; reject(new Error("pdflib-load")); };
+    document.head.appendChild(sc);
+  });
+  return pdfLibPromise;
+}
+function onShowViewerKind(kind){
+  $("editBtn").classList.toggle("hidden", kind !== "pdf");
+  if(kind !== "pdf") setEditMode(false);
+  pdfEdits = [];
+  updateEditHint();
+}
+function updateEditHint(){
+  var h = $("editHint"); if(!h || !pdfEdits) return;
+  var noText = editOn && !viewer.querySelector(".pdf-text span");
+  h.textContent = (noText ? t("editNoText") + " " : "") + t("editHint") +
+    (pdfEdits.length ? " • " + t("editCount", { n: pdfEdits.length }) : "");
+  $("editUndoBtn").disabled = !pdfEdits.length;
+  $("editSaveBtn").disabled = !pdfEdits.length;
+}
+function setEditMode(on){
+  editOn = !!on;
+  $("editBar").classList.toggle("hidden", !editOn);
+  document.body.classList.toggle("pdf-editing", editOn);
+  if(editOn) setEditTool("replace");
+  updateEditHint();
+}
+function setEditTool(tool){
+  editTool = tool;
+  $("editModeReplace").classList.toggle("active", tool === "replace");
+  $("editModeAdd").classList.toggle("active", tool === "add");
+  $("editModeErase").classList.toggle("active", tool === "erase");
+}
+$("editBtn").addEventListener("click", function(){ setEditMode(!editOn); });
+$("editCloseBtn").addEventListener("click", function(){ setEditMode(false); });
+$("editModeReplace").addEventListener("click", function(){ setEditTool("replace"); });
+$("editModeAdd").addEventListener("click", function(){ setEditTool("add"); });
+$("editModeErase").addEventListener("click", function(){ setEditTool("erase"); });
+$("editUndoBtn").addEventListener("click", function(){
+  pdfEdits.pop(); renderEditOverlays(); updateEditHint();
+});
+function sampleBg(holder, rx, ry){
+  try{
+    var canvas = holder.querySelector("canvas");
+    if(!canvas) return [1, 1, 1];
+    var ctx = canvas.getContext("2d");
+    var x = Math.max(0, Math.min(canvas.width - 1, Math.floor(rx * canvas.width)));
+    var y = Math.max(0, Math.min(canvas.height - 1, Math.floor(ry * canvas.height)));
+    var d = ctx.getImageData(x, y, 1, 1).data;
+    return [d[0] / 255, d[1] / 255, d[2] / 255];
+  }catch(e){ return [1, 1, 1]; }
+}
+function renderEditOverlays(){
+  Array.prototype.forEach.call(viewer.querySelectorAll(".pdf-page"), function(holder){
+    var old = holder.querySelector(".pdf-edit-layer");
+    if(old) old.remove();
+    var pageNo = Number(holder.dataset.page);
+    var mine = pdfEdits.filter(function(e){ return e.page === pageNo; });
+    if(!mine.length) return;
+    var pw = Number(holder.dataset.pw) || 595, ph = Number(holder.dataset.ph) || 842;
+    var layer = document.createElement("div");
+    layer.className = "pdf-edit-layer";
+    mine.forEach(function(e){
+      var box = document.createElement("div");
+      box.className = "pdf-edit-box";
+      box.style.left = (e.x / pw * 100) + "%";
+      box.style.top = ((ph - e.y - e.h) / ph * 100) + "%";
+      box.style.width = (e.w / pw * 100) + "%";
+      box.style.height = (e.h / ph * 100) + "%";
+      box.style.background = "rgb(" + e.bg.map(function(c){ return Math.round(c * 255); }).join(",") + ")";
+      if(e.text){
+        var sp = document.createElement("span");
+        sp.textContent = e.text;
+        sp.dir = "auto";
+        sp.style.fontSize = (e.fontSize / pw * 100) + "cqw";
+        if(e.rtl) box.style.justifyContent = "flex-end";
+        box.appendChild(sp);
+      }
+      layer.appendChild(box);
+    });
+    holder.appendChild(layer);
+  });
+}
+function spanRect(holder, sp){
+  /* top% في طبقة النص محسوبة من العرض، فالـrect الفعلي مزاح؛ صحّحه من قيم CSS */
+  var hr = holder.getBoundingClientRect();
+  var r = sp.getBoundingClientRect();
+  var top = hr.top + (parseFloat(sp.style.top) || 0) / 100 * hr.width;
+  var h = (parseFloat(sp.style.fontSize) || 0) / 100 * hr.width;
+  return { left: r.left, right: r.right, width: r.width,
+    top: top, bottom: top + h, height: h };
+}
+function wordAt(holder, clientX, clientY){
+  var spans = holder.querySelectorAll(".pdf-text span");
+  var best = null, bestDist = 1e9;
+  Array.prototype.forEach.call(spans, function(sp){
+    var r = spanRect(holder, sp);
+    if(!r.width) return;
+    var dx = clientX < r.left ? r.left - clientX : (clientX > r.right ? clientX - r.right : 0);
+    var dy = clientY < r.top ? r.top - clientY : (clientY > r.bottom ? clientY - r.bottom : 0);
+    var dist = dx + dy * 3;
+    if(dist < bestDist){ bestDist = dist; best = { span: sp, rect: r }; }
+  });
+  if(!best || bestDist > 60) return null;
+  /* العربي في PDF غالبًا حروف منفصلة (presentation forms): اجمع حروف السطر في كلمات */
+  if(best.span.textContent.trim().length <= 2 || /[\uFB50-\uFEFF]/.test(best.span.textContent)){
+    var line = [];
+    Array.prototype.forEach.call(spans, function(sp){
+      var r = spanRect(holder, sp);
+      if(r.width && Math.abs(r.top - best.rect.top) < best.rect.height * 0.6)
+        line.push({ sp: sp, rect: r });
+    });
+    line.sort(function(a, b){ return a.rect.left - b.rect.left; });
+    var clusters = [], cur = null;
+    line.forEach(function(it){
+      if(!it.sp.textContent.trim()){ cur = null; return; }
+      if(!cur || it.rect.left - cur.right > best.rect.height * 0.16){
+        cur = { items: [], left: it.rect.left, right: it.rect.right,
+          top: it.rect.top, height: it.rect.height };
+        clusters.push(cur);
+      }
+      cur.items.push(it);
+      cur.right = Math.max(cur.right, it.rect.right);
+    });
+    var chosen = null, cd = 1e9;
+    clusters.forEach(function(c){
+      var d = clientX < c.left ? c.left - clientX : (clientX > c.right ? clientX - c.right : 0);
+      if(d < cd){ cd = d; chosen = c; }
+    });
+    if(chosen && cd < 60){
+      var raw = chosen.items.map(function(it){ return it.sp.textContent; }).join("");
+      var isRtl = /[\u0590-\u08FF\uFB50-\uFEFF]/.test(raw);
+      var word = (isRtl ? raw.split("").reverse().join("") : raw)
+        .normalize("NFKC").replace(/\s+/g, "");
+      var hr2 = holder.getBoundingClientRect();
+      var pw2 = Number(holder.dataset.pw) || 595, ph2 = Number(holder.dataset.ph) || 842;
+      return { word: word, rtl: isRtl,
+        x: (chosen.left - hr2.left) / hr2.width * pw2,
+        w: (chosen.right - chosen.left) / hr2.width * pw2,
+        yTop: (chosen.top - hr2.top) / hr2.height * ph2,
+        h: chosen.height / hr2.height * ph2,
+        fontSize: chosen.height / hr2.height * ph2 * 0.92 };
+    }
+  }
+  var text = best.span.textContent.replace(/\s+$/, "");
+  var words = text.split(/\s+/).filter(Boolean);
+  if(!words.length) return null;
+  var rtl = /[\u0590-\u08FF]/.test(text);
+  var r = best.rect;
+  var rel = Math.max(0, Math.min(0.999, (clientX - r.left) / r.width));
+  if(rtl) rel = 1 - rel;
+  /* تقدير حدود الكلمة بتناسب عروض الحروف */
+  var cv = document.createElement("canvas").getContext("2d");
+  cv.font = "100px sans-serif";
+  var widths = words.map(function(w){ return cv.measureText(w).width; });
+  var spaceW = cv.measureText(" ").width;
+  var total = widths.reduce(function(a, b){ return a + b; }, 0) + spaceW * (words.length - 1);
+  var pos = rel * total, acc = 0, idx = words.length - 1, startFrac = 0, wFrac = 1;
+  for(var i = 0; i < words.length; i++){
+    if(pos <= acc + widths[i] + spaceW / 2){
+      idx = i; startFrac = acc / total; wFrac = widths[i] / total; break;
+    }
+    acc += widths[i] + spaceW;
+  }
+  var hr = holder.getBoundingClientRect();
+  var pw = Number(holder.dataset.pw) || 595, ph = Number(holder.dataset.ph) || 842;
+  var xFrac = rtl ? (1 - startFrac - wFrac) : startFrac;
+  var leftPx = r.left + xFrac * r.width;
+  return {
+    word: words[idx], rtl: rtl,
+    x: (leftPx - hr.left) / hr.width * pw,
+    w: wFrac * r.width / hr.width * pw,
+    yTop: (r.top - hr.top) / hr.height * ph,
+    h: r.height / hr.height * ph,
+    fontSize: r.height / hr.height * ph * 0.92
+  };
+}
+function openEditModal(pending, titleKey, initial, showDelete){
+  editPending = pending;
+  $("editModalTitle").textContent = t(titleKey);
+  $("editInput").value = initial || "";
+  $("editInput").dir = "auto";
+  $("editDeleteBtn").classList.toggle("hidden", !showDelete);
+  $("editModal").classList.remove("hidden");
+  setTimeout(function(){ $("editInput").focus(); $("editInput").select(); }, 60);
+}
+function closeEditModal(){
+  editPending = null;
+  $("editModal").classList.add("hidden");
+}
+function commitEdit(text){
+  if(!editPending) return;
+  var e = editPending;
+  e.text = text || "";
+  e.type = e.text ? (e.word ? "replace" : "add") : "erase";
+  pdfEdits.push(e);
+  closeEditModal();
+  renderEditOverlays();
+  updateEditHint();
+}
+$("editApplyBtn").addEventListener("click", function(){
+  commitEdit($("editInput").value.trim());
+});
+$("editDeleteBtn").addEventListener("click", function(){ commitEdit(""); });
+$("editCancelBtn").addEventListener("click", closeEditModal);
+$("editInput").addEventListener("keydown", function(e){
+  if(e.key === "Enter") commitEdit($("editInput").value.trim());
+});
+viewer.addEventListener("click", function(ev){
+  if(!editOn || !current || current.kind !== "pdf") return;
+  var holder = ev.target.closest ? ev.target.closest(".pdf-page") : null;
+  if(!holder) return;
+  var hr = holder.getBoundingClientRect();
+  var pw = Number(holder.dataset.pw) || 595, ph = Number(holder.dataset.ph) || 842;
+  var rx = (ev.clientX - hr.left) / hr.width, ry = (ev.clientY - hr.top) / hr.height;
+  var bg = sampleBg(holder, Math.max(0, rx - 0.02), Math.max(0, ry - 0.02));
+  var pageNo = Number(holder.dataset.page);
+  if(editTool === "add"){
+    var fs = 18;
+    openEditModal({ page: pageNo, x: rx * pw, y: ph - ry * ph - fs, w: pw * 0.6,
+      h: fs * 1.35, fontSize: fs, bg: bg, rtl: false }, "editAddTitle", "", false);
+    return;
+  }
+  var hit = wordAt(holder, ev.clientX, ev.clientY);
+  if(hit){
+    var pad = hit.fontSize * 0.30;
+    var pending = { page: pageNo, x: hit.x - pad, y: ph - hit.yTop - hit.h - pad * 0.4,
+      w: hit.w + pad * 2, h: hit.h + pad * 0.8, fontSize: hit.fontSize,
+      bg: bg, rtl: hit.rtl, word: hit.word };
+    if(editTool === "erase"){ editPending = pending; commitEdit(""); }
+    else openEditModal(pending, "editWordTitle", hit.word, true);
+  } else if(editTool === "erase"){
+    var ew = pw * 0.28, eh = 26;
+    editPending = { page: pageNo, x: rx * pw - ew / 2, y: ph - ry * ph - eh / 2,
+      w: ew, h: eh, fontSize: 16, bg: bg, rtl: false };
+    commitEdit("");
+  }
+});
+function textStampPng(text, fontSize){
+  var scale = 4;
+  var cv = document.createElement("canvas");
+  var ctx = cv.getContext("2d");
+  ctx.font = (fontSize * scale) + "px system-ui, 'Segoe UI', Tahoma, Arial, sans-serif";
+  var w = Math.ceil(ctx.measureText(text).width) + 8;
+  var h = Math.ceil(fontSize * 1.45 * scale);
+  cv.width = w; cv.height = h;
+  ctx = cv.getContext("2d");
+  ctx.font = (fontSize * scale) + "px system-ui, 'Segoe UI', Tahoma, Arial, sans-serif";
+  ctx.fillStyle = "#111111";
+  ctx.textBaseline = "middle";
+  ctx.direction = /[\u0590-\u08FF]/.test(text) ? "rtl" : "ltr";
+  ctx.fillText(text, ctx.direction === "rtl" ? w - 4 : 4, h / 2);
+  return { dataUrl: cv.toDataURL("image/png"), widthPt: w / scale, heightPt: h / scale };
+}
+$("editSaveBtn").addEventListener("click", function(){
+  if(!pdfEdits.length || !pdfState || !pdfState.bytes) return;
+  var btn = $("editSaveBtn");
+  btn.disabled = true;
+  ensurePdfLib().then(function(PDFLib){
+    return PDFLib.PDFDocument.load(pdfState.bytes.slice(0)).then(function(doc){
+      var pages = doc.getPages();
+      var jobs = pdfEdits.map(function(e){
+        var page = pages[e.page - 1];
+        if(!page) return Promise.resolve();
+        page.drawRectangle({ x: e.x, y: e.y, width: e.w, height: e.h,
+          color: PDFLib.rgb(e.bg[0], e.bg[1], e.bg[2]) });
+        if(!e.text) return Promise.resolve();
+        var stamp = textStampPng(e.text, e.fontSize);
+        return doc.embedPng(stamp.dataUrl).then(function(img){
+          var x = e.rtl ? (e.x + e.w - stamp.widthPt) : e.x;
+          page.drawImage(img, { x: x, y: e.y + (e.h - stamp.heightPt) / 2,
+            width: stamp.widthPt, height: stamp.heightPt });
+        });
+      });
+      return Promise.all(jobs).then(function(){ return doc.save(); });
+    });
+  }).then(function(bytes){
+    var blob = new Blob([bytes], { type: "application/pdf" });
+    var name = (currentFile ? currentFile.name.replace(/\.pdf$/i, "") : "ABM") + "-edited.pdf";
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    setStatus(t("editSaved"));
+  }).catch(function(){
+    setStatus(t("editSaveFail"));
+  }).then(function(){ updateEditHint(); });
+});
+
 
 /* ================= فتح ملف واحد ================= */
 var TEXT_EXTS = ["txt","log","md","markdown","json","csv","tsv","xml","ini","cfg","yaml","yml","srt","vtt","css","js","py","java","c","cpp","sh"];
